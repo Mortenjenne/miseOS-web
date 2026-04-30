@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import getWeekDates from './../../../utils.js';
 import menuService from '../../services/menuService';
-import Notification from '../UI/Notification/Notification';
+import Notification from '../common/Notification/Notification';
 import styles from './Menu.module.css';
 
 const Menu = () => {
