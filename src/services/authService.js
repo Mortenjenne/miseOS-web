@@ -1,7 +1,6 @@
 import apiClient from './apiClient';
 
 const login = async (credentials) => {
-
   const data = await apiClient('/auth/login', {
     method: 'POST',
     body: credentials,
@@ -17,15 +16,6 @@ const register = async (user) => {
   });
 
   return data;
-} 
+};
 
 export default { login, register };
-
-
-
-
-
-
-
-
-

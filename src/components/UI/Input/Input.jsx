@@ -1,15 +1,14 @@
-import classes from "./Input.module.css";
+import classes from './Input.module.css';
 
 const Input = ({
   label,
-  type = "text",
+  type = 'text',
   value,
   onChange,
-  placeholder = "none",
+  placeholder = 'none',
   required,
   hasError,
 }) => {
-  
   return (
     <div className={classes.inputGroup}>
       <label className={classes.labelWrapper}>
@@ -22,7 +21,7 @@ const Input = ({
           required={required}
           placeholder={placeholder}
           className={`${classes.inputField} ${
-            hasError ? classes.errorField : ""
+            hasError ? classes.errorField : ''
           }`}
         />
       </label>

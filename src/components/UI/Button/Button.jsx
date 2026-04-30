@@ -1,6 +1,6 @@
-import classes from "./Button.module.css";
+import classes from './Button.module.css';
 
-const Button = ({ name, onClick, type = "button", variant = "primary" }) => {
+const Button = ({ name, onClick, type = 'button', variant = 'primary' }) => {
   const buttonClass = `${classes.btn} ${classes[variant]}`;
 
   return (

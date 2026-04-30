@@ -1,12 +1,12 @@
-const BASE_URL = "https://miseos.corral.dk/api/v1";
+const BASE_URL = 'https://miseos.corral.dk/api/v1';
 
-const apiClient = async (endpoint, { method = "GET", body = null } = {}) => {
-  const token = localStorage.getItem("token");
+const apiClient = async (endpoint, { method = 'GET', body = null } = {}) => {
+  const token = localStorage.getItem('token');
 
   const config = {
     method,
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       ...(token && { Authorization: `Bearer ${token}` }),
     },
     ...(body && { body: JSON.stringify(body) }),
@@ -14,10 +14,10 @@ const apiClient = async (endpoint, { method = "GET", body = null } = {}) => {
 
   const response = await fetch(`${BASE_URL}${endpoint}`, config);
 
-  if (response.status === 401 && !endpoint.includes("auth/login")) {
-    localStorage.removeItem("token");
-    window.location.href = "/login";
-    throw new Error("Session udløbet. Log venligst ind igen.");
+  if (response.status === 401 && !endpoint.includes('auth/login')) {
+    localStorage.removeItem('token');
+    window.location.href = '/login';
+    throw new Error('Session udløbet. Log venligst ind igen.');
   }
 
   if (!response.ok) {

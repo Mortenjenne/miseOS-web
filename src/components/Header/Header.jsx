@@ -1,6 +1,6 @@
-import { Link, NavLink } from "react-router-dom";
-import styles from "./Header.module.css";
-import Logo from "../UI/Logo/Logo";
+import { Link, NavLink } from 'react-router-dom';
+import styles from './Header.module.css';
+import Logo from '../UI/Logo/Logo';
 
 const Header = () => {
   return (

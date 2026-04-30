@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
-import getWeekDates from "./../../../utils.js";
-import menuService from "../../services/menuService";
-import Notification from "../UI/Notification/Notification";
-import styles from "./Menu.module.css";
+import { useState, useEffect } from 'react';
+import getWeekDates from './../../../utils.js';
+import menuService from '../../services/menuService';
+import Notification from '../UI/Notification/Notification';
+import styles from './Menu.module.css';
 
 const Menu = () => {
   const [menu, setMenu] = useState(null);
@@ -11,10 +11,10 @@ const Menu = () => {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const data = await menuService.getMenuByWeek("15", "2026");
+        const data = await menuService.getMenuByWeek('15', '2026');
         setMenu(data);
       } catch (error) {
-        setErrorMessage(error.message || "Kunne ikke hente menuen");
+        setErrorMessage(error.message || 'Kunne ikke hente menuen');
       }
     };
 
@@ -38,13 +38,11 @@ const Menu = () => {
       </div>
       <div className={styles.menuGrid}></div>
       {weekDays.map((day) => {
-
-        const todayDishes = menu.menuSlots.filter(slot => slot.dayOfWeek === day.backendDay)
-
-        return (
-        <DayCard day={day} 
-        />
+        const todayDishes = menu.menuSlots.filter(
+          (slot) => slot.dayOfWeek === day.backendDay,
         );
+
+        return <DayCard day={day} />;
       })}
     </div>
   );
@@ -58,6 +56,5 @@ const DayCard = ({ day }) => {
     </div>
   );
 };
-
 
 export default Menu;

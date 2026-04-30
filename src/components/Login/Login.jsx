@@ -1,23 +1,23 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import Button from "../UI/Button/Button";
-import Input from "../UI/Input/Input";
-import Logo from "../UI/Logo/Logo";
-import Notification from "../UI/Notification/Notification";
-import authService from "../../services/authService";
-import styles from "./Login.module.css";
-import SplitLayout from "../../layouts/SplitLayout/SplitLayout";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Button from '../UI/Button/Button';
+import Input from '../UI/Input/Input';
+import Logo from '../UI/Logo/Logo';
+import Notification from '../UI/Notification/Notification';
+import authService from '../../services/authService';
+import styles from './Login.module.css';
+import SplitLayout from '../../layouts/SplitLayout/SplitLayout';
 
 const errorTranslations = {
-  "Invalid email or password": "Email eller adgangskode er forkert.",
-  "Missing email or password": "Du skal udfylde både email og adgangskode.",
+  'Invalid email or password': 'Email eller adgangskode er forkert.',
+  'Missing email or password': 'Du skal udfylde både email og adgangskode.',
 };
 
 const Login = () => {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [user, setUser] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
 
@@ -28,12 +28,12 @@ const Login = () => {
       const user = await authService.login({ email, password });
       console.log(user);
       setUser(user);
-      setEmail("");
-      setPassword("");
+      setEmail('');
+      setPassword('');
       //navigate("/dashboard");
     } catch (error) {
       setErrorMessage(
-        errorTranslations[error.message] || "Forkert email eller adgangskode",
+        errorTranslations[error.message] || 'Forkert email eller adgangskode',
       );
       setTimeout(() => {
         setErrorMessage(null);
@@ -55,7 +55,7 @@ const Login = () => {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder={"Email"}
+          placeholder={'Email'}
           required
         />
 
@@ -64,11 +64,11 @@ const Login = () => {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder={"Password"}
+          placeholder={'Password'}
           required
         />
 
-        <Button type="submit" variant="primary" name={"Log ind"} />
+        <Button type="submit" variant="primary" name={'Log ind'} />
       </form>
 
       <p className={styles.noAccount}>
