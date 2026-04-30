@@ -47,6 +47,7 @@
     --weight-bold: 600;
 
     /* SPACING */
+    --spacing-xxs: 0.2rem;
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
     --spacing-md: 1.5rem;

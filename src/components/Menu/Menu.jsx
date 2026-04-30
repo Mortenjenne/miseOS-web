@@ -42,13 +42,13 @@ const Menu = () => {
           (slot) => slot.dayOfWeek === day.backendDay,
         );
 
-        return <DayCard day={day} />;
+        return <DayColumn day={day} />;
       })}
     </div>
   );
 };
 
-const DayCard = ({ day }) => {
+const DayColumn = ({ day }) => {
   return (
     <div key={day.backendDay} className={styles.dayCard}>
       <h2>{day.dayName}</h2>
