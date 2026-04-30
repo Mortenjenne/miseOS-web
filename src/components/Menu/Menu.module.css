@@ -1,0 +1,12 @@
+.menuGrid{
+    grid-template-columns: 6fr;
+}
+
+.menuContainer {
+
+}
+
+.dayCard {
+    display: flex;
+    flex-direction: column;
+}

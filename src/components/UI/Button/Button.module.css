@@ -1,0 +1,33 @@
+.btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: white;
+  transition: background-color 0.2s ease;
+  width: max-content;
+}
+
+.primary { 
+  background-color: var(--color-primary); 
+}
+
+.primary:hover { 
+  background-color: var(--color-primary-hover); 
+}
+
+.highlight { 
+  background-color: var(--color-highlight); 
+}
+
+.highlight:hover { 
+  background-color: var(--color-highlight-hover); 
+}
+
+.danger { 
+  background-color: var(--color-danger); 
+}
+
+.danger:hover {
+   background-color: var(--color-danger-hover); 
+  }
