@@ -1,12 +1,21 @@
-.menuGrid{
-    grid-template-columns: 6fr;
-}
 
 .menuContainer {
-
+  
+  max-width: 1400px; 
+  margin: 0 auto;
+  padding: var(--spacing-lg);
 }
 
-.dayCard {
-    display: flex;
-    flex-direction: column;
+.menuContainer h1 {
+  color: var(--color-text-primary);
+  font-size: var(--text-3xl);
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+}
+
+.menuInfo p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  margin-bottom: var(--spacing-xl);
+  font-family: var(--font-primary);
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import getWeekDates from './../../../utils.js';
 import menuService from '../../services/menuService';
 import Notification from '../common/Notification/Notification';
+import MenuGrid from './MenuGrid/MenuGrid.jsx';
 import styles from './Menu.module.css';
 
 const Menu = () => {
@@ -25,8 +25,6 @@ const Menu = () => {
     return <div>Indlæser menu...</div>;
   }
 
-  const weekDays = getWeekDates(menu.year, menu.weekNumber);
-
   return (
     <div className={styles.menuContainer}>
       <Notification type="error" message={errorMessage} />
@@ -36,23 +34,7 @@ const Menu = () => {
           Menu for uge {menu.weekNumber}, {menu.year}
         </p>
       </div>
-      <div className={styles.menuGrid}></div>
-      {weekDays.map((day) => {
-        const todayDishes = menu.menuSlots.filter(
-          (slot) => slot.dayOfWeek === day.backendDay,
-        );
-
-        return <DayColumn day={day} />;
-      })}
-    </div>
-  );
-};
-
-const DayColumn = ({ day }) => {
-  return (
-    <div key={day.backendDay} className={styles.dayCard}>
-      <h2>{day.dayName}</h2>
-      <p>{day.date}</p>
+      <MenuGrid menu={menu} />
     </div>
   );
 };
