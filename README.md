@@ -1,16 +1,142 @@
-# React + Vite
+# miseOS Web Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A kitchen management platform for professional canteens — from dish proposals to published menus.
 
-Currently, two official plugins are available:
+This repository contains the React frontend for the miseOS system. It connects to a Java 17 + Javalin backend REST API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Project Status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project is currently in development.
 
-## Expanding the ESLint configuration
+- Backend system is fully implemented and deployed
+- Frontend is actively being developed
+- UI and workflow integration are ongoing
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Overview
+
+miseOS digitizes the full kitchen planning workflow:
+
+- Line cooks submit dish proposals
+- Head chefs review and approve dishes
+- Weekly menus are planned and published
+- Ingredient requests are aggregated into shopping lists
+- Multilingual menus are available for guests
+
+The name comes from "mise en place", meaning everything in its place before service.
+
+---
+
+## Frontend Scope
+
+The React application focuses on:
+
+- Role-based interface (HEAD_CHEF, SOUS_CHEF, LINE_COOK)
+- Dish suggestion workflow (create, review, approve)
+- Weekly menu management
+- Ingredient request handling
+- Shopping list overview
+- Real-time notifications via WebSocket
+- Public menu view without authentication
+
+---
+
+## Backend
+
+The backend is built with:
+
+- Java 17
+- Javalin
+- PostgreSQL
+- JWT authentication
+- Hibernate (JPA)
+- Docker and GitHub Actions CI/CD
+
+Architecture principles:
+
+- Layered structure (Controller → Service → DAO)
+- Rich domain model
+- Middleware-based security
+- Interface-driven design for testability
+- AI-assisted ingredient normalization
+- Real-time updates via WebSocket and SSE
+
+---
+
+## Tech Stack (Frontend)
+
+- React
+- React Router
+- Axios
+- Vite
+- ESLint / Prettier
+- CSS Variables
+
+---
+
+## Authentication
+
+The API uses JWT authentication.
+
+
+Authorization: Bearer <token>
+
+
+Login endpoint:
+
+
+POST /auth/login
+
+
+---
+
+## Roles
+
+| Role       | Access |
+|------------|--------|
+| HEAD_CHEF  | Full access |
+| SOUS_CHEF  | Management features |
+| LINE_COOK  | Own submissions only |
+| PUBLIC     | Read-only menu access |
+
+---
+
+## API Base URL
+
+
+https://miseos.corral.dk/api/v1
+
+
+---
+
+## Key Features (Frontend)
+
+- Dish proposal workflow
+- Weekly menu management
+- Ingredient requests
+- Shopping list overview
+- Live notifications
+- Public menu view
+
+---
+
+## Project Progress
+
+- Backend core system completed
+- Frontend in development
+
+---
+
+## Documentation
+
+Backend documentation:
+https://corral.dk/miseos-api-doc
+
+---
+
+## Architecture Note
+
+The system is designed around a structured kitchen workflow, moving from fragmented manual processes to a centralized digital system for planning, approval, and execution.
