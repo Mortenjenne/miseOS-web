@@ -1,0 +1,35 @@
+.switcherContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f3f4f6;
+  padding: var(--spacing-xs) 12px;
+  border-radius: var(--radius-xl);
+  transition: background-color 0.2s ease;
+  width: fit-content;
+}
+
+.switcherContainer:hover {
+  background-color: #e5e7eb;
+}
+
+.icon {
+  color: #4b5563;
+}
+
+.select {
+  background: transparent;
+  border: none;
+  font-size: var(--text-base);
+  font-weight: var(--weigt-bold);
+  color: #1f2937;
+  cursor: pointer;
+  outline: none;
+  appearance: none; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.select option {
+  color: #000;
+}
