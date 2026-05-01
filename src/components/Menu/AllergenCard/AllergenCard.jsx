@@ -1,6 +1,9 @@
 import styles from './AllergenCard.module.css';
 
-const AllergenCard = ({ allergens }) => {
+const AllergenCard = ( { allergens, language } ) => {
+
+  const nameKey = language === 'da' ? 'nameDA' : 'nameEN';
+
   return (
     <>
       {allergens && allergens.length > 0 && (
@@ -14,7 +17,7 @@ const AllergenCard = ({ allergens }) => {
                 </span>
                 {' '}
                 <span className={styles.allergenName}>
-                  {allergen.nameDA}
+                  {allergen[nameKey]}
                 </span>
               </li>
             ))}

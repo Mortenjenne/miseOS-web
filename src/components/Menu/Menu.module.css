@@ -12,6 +12,11 @@
   margin-bottom: var(--spacing-lg);
 }
 
+.menuHeaderBottom{
+  display: flex;
+  justify-content: space-between
+}
+
 .menuTitle {
   font-size: var(--text-3xl);
   font-weight: var(--weight-bold);

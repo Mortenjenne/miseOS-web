@@ -3,11 +3,13 @@ import menuService from '../../services/menuService';
 import Notification from '../common/Notification/Notification';
 import MenuGrid from './MenuGrid/MenuGrid.jsx';
 import WeekNavigation from '../common/WeekNavigation/WeekNavigation.jsx'
+import LanguageSwitcher from '../common/LanguageSwitcher/LanguageSwitcher.jsx';
 import { getWeekDateString } from '../../../utils.js'
 import styles from './Menu.module.css';
 
 const Menu = () => {
   const [menu, setMenu] = useState(null);
+  const [language, setLanguage] = useState('da');
   const [errorMessage, setErrorMessage] = useState(null);
 
   useEffect(() => {
@@ -56,6 +58,11 @@ const Menu = () => {
       }
   }
 
+  const handleOnChange = (event) => {
+    console.log(event.target.value);
+    setLanguage(event.target.value);
+  }
+
   if (!menu) {
     return <div>Indlæser menu...</div>;
   }
@@ -63,7 +70,10 @@ const Menu = () => {
   return (
     <div className={styles.menuContainer}>
 
-      <Notification type="error" message={errorMessage} />
+      <Notification 
+      type="error" 
+      message={errorMessage} 
+      />
 
       <header className={styles.menuHeader}>
         <h1 className={styles.menuTitle}>Ugens menu</h1>
@@ -73,13 +83,20 @@ const Menu = () => {
         handlePreviousWeek={handlePreviousWeek} 
         handleNextWeek={handleNextWeek} 
         />
+        <div className={styles.menuHeaderBottom}>
 
         <p className={styles.menuSubtitle}>
           {getWeekDateString(menu.year, menu.weekNumber)}
         </p>
+
+        <LanguageSwitcher 
+        language={language}
+        handleOnChange={handleOnChange}  
+        />
+        </div>
       </header>
 
-      <MenuGrid menu={menu} />
+      <MenuGrid menu={menu} language={language} />
     </div>
   );
 };
