@@ -2,7 +2,8 @@
 :root {
     /* Colors: Layout  */
     --color-bg-main: #f5f5f4; 
-    --color-bg-surface: #ffffff;   
+    --color-bg-surface: #ffffff;
+    --color-bg-section: #f8f7f4;   
     
     /*  Colors: Brand & Actions */
     --color-primary: #84A05A; 

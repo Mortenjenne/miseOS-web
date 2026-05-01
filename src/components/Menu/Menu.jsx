@@ -28,12 +28,14 @@ const Menu = () => {
   return (
     <div className={styles.menuContainer}>
       <Notification type="error" message={errorMessage} />
-      <h1>Ugens menu</h1>
-      <div className={styles.menuInfo}>
-        <p>
+
+      <header className={styles.menuHeader}>
+        <h1 className={styles.menuTitle}>Ugens menu</h1>
+        <p className={styles.menuSubtitle}>
           Menu for uge {menu.weekNumber}, {menu.year}
         </p>
-      </div>
+      </header>
+
       <MenuGrid menu={menu} />
     </div>
   );
