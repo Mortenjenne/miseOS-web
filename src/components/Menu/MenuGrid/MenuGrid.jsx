@@ -1,5 +1,5 @@
 import styles from './MenuGrid.module.css';
-import getWeekDates from '../../../../utils';
+import { getWeekDates } from '../../../../utils';
 import DayColumn from '../DayColumn/DayColumn';
 
 const MenuGrid = ({ menu }) => {
