@@ -1,6 +1,7 @@
 import styles from './Sidebar.module.css'
 import LogoContainer from './LogoContainer/LogoContainer';
 import Search from './Search/Search'
+import RouteSelect from './RouteSelect/RouteSelect';
 
 
 const Sidebar = () => {
@@ -9,6 +10,7 @@ const Sidebar = () => {
             <div className={styles.sidebarContainer}>
                 <LogoContainer />
                 <Search />
+                <RouteSelect />
 
             </div>
 
