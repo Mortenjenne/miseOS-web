@@ -1,0 +1,4 @@
+.container {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}

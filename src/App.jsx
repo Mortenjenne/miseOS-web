@@ -3,8 +3,10 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import Login from './components/Login/Login';
 import Menu from './components/Menu/Menu';
 import Register from './components/Register/Register';
+import Dashboard from './components/Dashboard/Dashboard'
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
+
 
 function App() {
   return (
@@ -13,6 +15,7 @@ function App() {
         <Route path="/" element={<Menu />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/takeaway" element={<Takeaway />} />
+        
       </Route>
 
       <Route path="/login" element={<Login />} />
@@ -20,5 +23,6 @@ function App() {
     </Routes>
   );
 }
+
 
 export default App;

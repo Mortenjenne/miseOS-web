@@ -1,0 +1,9 @@
+.sidebarContainer {
+    background-color: var(--color-bg-surface);
+    overflow-y: auto;
+    position: sticky;
+    top: var(--spacing-sm);
+    height: calc(100vh - 32px - 48px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
