@@ -1,28 +1,32 @@
 .switcherContainer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background-color: #f3f4f6;
+  gap: var(--spacing-xs);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
   padding: var(--spacing-xs) 12px;
   border-radius: var(--radius-xl);
-  transition: background-color 0.2s ease;
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
   width: fit-content;
 }
 
 .switcherContainer:hover {
-  background-color: #e5e7eb;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-bg-surface);
 }
 
 .icon {
-  color: #4b5563;
+  color: currentColor; 
 }
 
 .select {
   background: transparent;
   border: none;
   font-size: var(--text-base);
-  font-weight: var(--weigt-bold);
-  color: #1f2937;
+  font-weight: var(--weight-bold);
+  color: currentColor; 
   cursor: pointer;
   outline: none;
   appearance: none; 

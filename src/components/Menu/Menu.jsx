@@ -97,12 +97,13 @@ const Menu = () => {
       <header className={styles.menuHeader}>
         <h1 className={styles.menuTitle}>Ugens menu</h1>
 
-        <WeekNavigation
-          weekNumber={currentWeek.week}
-          handlePreviousWeek={handlePreviousWeek}
-          handleNextWeek={handleNextWeek}
-        />
-        <div className={styles.menuHeaderBottom}>
+        <div className={styles.controlBar}>
+          <WeekNavigation
+            weekNumber={currentWeek.week}
+            handlePreviousWeek={handlePreviousWeek}
+            handleNextWeek={handleNextWeek}
+          />
+
           <p className={styles.menuSubtitle}>
             {getWeekDateString(currentWeek.year, currentWeek.week)}
           </p>

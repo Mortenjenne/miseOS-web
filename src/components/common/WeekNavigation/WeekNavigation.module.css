@@ -1,9 +1,7 @@
 .navigationContainer {
-  margin-top: var(--spacing-md);
   display: flex;
   flex-direction: row;
   gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
 }
 
 .weekButton {
