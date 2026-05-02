@@ -4,6 +4,7 @@ const Input = ({
   label,
   type = 'text',
   value,
+  name,
   onChange,
   placeholder = 'none',
   required,
@@ -16,6 +17,7 @@ const Input = ({
 
         <input
           type={type}
+          name={name}
           value={value}
           onChange={onChange}
           required={required}
