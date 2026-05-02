@@ -1,58 +1,133 @@
 import { useState, useEffect } from 'react';
-import getWeekDates from './../../../utils.js';
 import menuService from '../../services/menuService';
-import Notification from '../UI/Notification/Notification';
+import Notification from '../common/Notification/Notification';
+import MenuGrid from './MenuGrid/MenuGrid.jsx';
+import WeekNavigation from '../common/WeekNavigation/WeekNavigation.jsx';
+import LanguageSwitcher from '../common/LanguageSwitcher/LanguageSwitcher.jsx';
+import { getWeekDateString, getCurrentWeekAndYear } from '../../../utils.js';
 import styles from './Menu.module.css';
 
 const Menu = () => {
   const [menu, setMenu] = useState(null);
+  const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
+  const [isLoading, setIsLoading] = useState(true);
+  const [language, setLanguage] = useState('da');
   const [errorMessage, setErrorMessage] = useState(null);
 
   useEffect(() => {
     const fetchMenu = async () => {
+      setErrorMessage(null);
       try {
-        const data = await menuService.getMenuByWeek('15', '2026');
+        const data = await menuService.getCurrentWeekMenu();
+
         setMenu(data);
+        setCurrentWeek({
+          week: data.weekNumber,
+          year: data.year,
+        });
       } catch (error) {
-        setErrorMessage(error.message || 'Kunne ikke hente menuen');
+        console.log(error);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchMenu();
   }, []);
 
-  if (!menu) {
-    return <div>Indlæser menu...</div>;
-  }
+  const handlePreviousWeek = () => {
+    let prevWeek = currentWeek.week - 1;
+    let prevYear = currentWeek.year;
 
-  const weekDays = getWeekDates(menu.year, menu.weekNumber);
+    if (prevWeek < 1) {
+      prevWeek = 52;
+      prevYear -= 1;
+    }
+
+    setCurrentWeek({
+      week: prevWeek,
+      year: prevYear,
+    });
+
+    updateMenu(prevWeek, prevYear);
+  };
+
+  const handleNextWeek = () => {
+    let nextWeek = currentWeek.week + 1;
+    let nextYear = currentWeek.year;
+
+    if (nextWeek > 52) {
+      nextWeek = 1;
+      nextYear += 1;
+    }
+
+    setCurrentWeek({
+      week: nextWeek,
+      year: nextYear,
+    });
+
+    updateMenu(nextWeek, nextYear);
+  };
+
+  const updateMenu = async (weekNumber, year) => {
+    setIsLoading(true);
+    setMenu(null);
+    setErrorMessage(null);
+
+    try {
+      const data = await menuService.getMenuByWeek(weekNumber, year);
+      setMenu(data);
+    } catch (error) {
+      if (error?.statusCode !== 404) {
+        setErrorMessage('Kunne ikke hente menuen. Prøv igen senere.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOnChange = (event) => {
+    setLanguage(event.target.value);
+  };
 
   return (
     <div className={styles.menuContainer}>
       <Notification type="error" message={errorMessage} />
-      <h1>Ugens menu</h1>
-      <div className={styles.menuInfo}>
-        <p>
-          Menu for uge {menu.weekNumber}, {menu.year}
-        </p>
-      </div>
-      <div className={styles.menuGrid}></div>
-      {weekDays.map((day) => {
-        const todayDishes = menu.menuSlots.filter(
-          (slot) => slot.dayOfWeek === day.backendDay,
-        );
 
-        return <DayCard day={day} />;
-      })}
-    </div>
-  );
-};
+      <header className={styles.menuHeader}>
+        <h1 className={styles.menuTitle}>Ugens menu</h1>
 
-const DayCard = ({ day }) => {
-  return (
-    <div key={day.backendDay} className={styles.dayCard}>
-      <h2>{day.dayName}</h2>
-      <p>{day.date}</p>
+        <div className={styles.controlBar}>
+          <WeekNavigation
+            weekNumber={currentWeek.week}
+            handlePreviousWeek={handlePreviousWeek}
+            handleNextWeek={handleNextWeek}
+          />
+
+          <p className={styles.menuSubtitle}>
+            {getWeekDateString(currentWeek.year, currentWeek.week)}
+          </p>
+
+          <LanguageSwitcher
+            language={language}
+            handleOnChange={handleOnChange}
+          />
+        </div>
+      </header>
+
+      {isLoading ? (
+        <div className={styles.loading}>Indlæser menu...</div>
+      ) : menu ? (
+        <MenuGrid menu={menu} language={language} />
+      ) : (
+        <div className={styles.emptyState}>
+          <h2>Ingen menu fundet</h2>
+          <p>
+            Menuen for uge {currentWeek.week} er enten ikke oprettet endnu,
+            eller venter på at blive offentliggjort af køkkenet.
+          </p>
+        </div>
+      )}
     </div>
   );
 };

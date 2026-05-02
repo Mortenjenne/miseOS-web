@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Button from '../UI/Button/Button';
-import Input from '../UI/Input/Input';
-import Logo from '../UI/Logo/Logo';
-import Notification from '../UI/Notification/Notification';
+import Button from '../common/Button/Button';
+import Input from '../common/Input/Input';
+import Logo from '../common/Logo/Logo';
+import Notification from '../common/Notification/Notification';
 import authService from '../../services/authService';
 import styles from './Login.module.css';
 import SplitLayout from '../../layouts/SplitLayout/SplitLayout';

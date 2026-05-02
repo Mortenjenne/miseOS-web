@@ -2,7 +2,8 @@
 :root {
     /* Colors: Layout  */
     --color-bg-main: #f5f5f4; 
-    --color-bg-surface: #ffffff;   
+    --color-bg-surface: #ffffff;
+    --color-bg-section: #f8f7f4;   
     
     /*  Colors: Brand & Actions */
     --color-primary: #84A05A; 
@@ -27,6 +28,7 @@
     --radius-sm: 4px;
     --radius-md: 8px; 
     --radius-lg: 12px; 
+    --radius-xl: 20px;
     --radius-pill: 9999px;
 
     /* TYPOGRAPHY */
@@ -47,6 +49,7 @@
     --weight-bold: 600;
 
     /* SPACING */
+    --spacing-xxs: 0.2rem;
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
     --spacing-md: 1.5rem;
