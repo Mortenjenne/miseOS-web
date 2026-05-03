@@ -7,3 +7,12 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
 }
+
+.sidebar {
+  width: 230px;
+  transition: width 0.3s ease;
+}
+
+.collapsed {
+  width: 60px;
+}

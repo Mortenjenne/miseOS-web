@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import styles from './RouteSelect.module.css';
 import {
+  FiGrid,
   FiZap,
   FiCompass,
   FiLayers,
@@ -18,6 +19,9 @@ import {
 const RouteSelect = () => {
   return (
     <div className={styles.routeContainer}>
+
+      <Route to="/dashboard" title="Dashboard" Icon={FiGrid} />
+
       <div className={styles.routesHeader}>
         <h4>Menu og Mad</h4>
       </div>
