@@ -1,4 +1,6 @@
 .container {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
+    height: 200vh;
+    padding-bottom: var(--spacing-md);
 }

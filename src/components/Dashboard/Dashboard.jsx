@@ -1,10 +1,11 @@
 import styles from './Dashboard.module.css'
+import TopBar from './TopBar/TopBar';
 
 const Dashboard = () => {
 
 return(
     <div className={styles.container}>
-        <h1>Hello from dashboard</h1>
+        <TopBar />
     </div>
 )
 }
