@@ -1,6 +1,7 @@
 import styles from './RequestsCard.module.css';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
+import Badge from '../../common/Badge/Badge';
 
 const RequestsCard = () => {
   return (
@@ -36,13 +37,13 @@ const RequestTable = () => {
             <td>Hvedemel</td>
             <td>10 Kg</td>
             <td>Til brød</td>
-            <td><span className={`${styles.badge} ${styles.badgePending}`}>Afventer</span></td>
+            <td><Badge status={'APPROVED'} label={'Godkendt'} /></td>
           </tr>
           <tr>
             <td>Frisk dild</td>
             <td>5 Bdt</td>
             <td>Til laks</td>
-            <td><span className={`${styles.badge} ${styles.badgeApproved}`}>Godkendt</span></td>
+            <td><Badge status={'PENDING'} label={'Afventer'}/></td>
           </tr>
         </tbody>
       </table>

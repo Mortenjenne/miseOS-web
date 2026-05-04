@@ -16,8 +16,21 @@ const Badge = ({ status, label }) => {
     DRAFT: styles.neutral
   };
 
+  const labelTranslations = {
+    PENDING: 'Afventer',
+    RESERVED: 'Reserveret',
+    APPROVED: 'Godkendt',
+    PAID: 'Betalt',
+    ENABLED: 'Aktiv',
+    REJECTED: 'Afvist',
+    CANCELLED: 'Annulleret',
+    SOLD_OUT: 'Udsolgt',
+    DISABLED: 'Deaktiveret',
+    DRAFT: 'Kladde'
+  };
+
   const colorClass = statusColorMap[status] || styles.neutral;
-  const displayLabel = label || status;
+  const displayLabel = labelTranslations[status] || status;
 
   return (
     <span className={`${styles.badge} ${colorClass}`}>
