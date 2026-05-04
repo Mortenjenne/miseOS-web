@@ -6,9 +6,9 @@ import Badge from '../../common/Badge/Badge';
 import { Link } from 'react-router-dom';
 import SeeAllLink from '../../common/SeeAllLink/SeeAllLink';
 
-const RequestsCard = () => {
+const RequestsCard = ( {cols} ) => {
   return (
-    <Card cols={8}>
+    <Card cols={cols}>
       <div className={styles.requestCard}>
         <div className={styles.header}>
           <h3 className={styles.title}>Seneste vareanmodninger</h3>

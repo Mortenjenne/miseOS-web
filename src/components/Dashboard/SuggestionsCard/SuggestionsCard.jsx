@@ -4,7 +4,7 @@ import Badge from '../../common/Badge/Badge';
 import Button from '../../common/Button/Button';
 import SeeAllLink from '../../common/SeeAllLink/SeeAllLink';
 
-const SuggestionsCard = () => {
+const SuggestionsCard = ( {cols} ) => {
   const suggestions = [
     {
       id: 1,
@@ -23,7 +23,7 @@ const SuggestionsCard = () => {
   ];
 
   return (
-    <Card cols={6}>
+    <Card cols={cols}>
       <div className={styles.cardHeader}>
         <h3 className={styles.cardTitle}>Seneste ret-forslag</h3>
         <Button name="Se alle" variant="secondary" />

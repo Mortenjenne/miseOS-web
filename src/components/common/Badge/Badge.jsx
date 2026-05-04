@@ -13,7 +13,8 @@ const Badge = ({ status, label }) => {
     CANCELLED: styles.danger,
     SOLD_OUT: styles.danger,
     DISABLED: styles.neutral,
-    DRAFT: styles.neutral
+    DRAFT: styles.neutral,
+    PUBLISHED: styles.success
   };
 
   const labelTranslations = {
@@ -26,7 +27,8 @@ const Badge = ({ status, label }) => {
     CANCELLED: 'Annulleret',
     SOLD_OUT: 'Udsolgt',
     DISABLED: 'Deaktiveret',
-    DRAFT: 'Kladde'
+    DRAFT: 'Kladde',
+    PUBLISHED: 'Udgivet'
   };
 
   const colorClass = statusColorMap[status] || styles.neutral;

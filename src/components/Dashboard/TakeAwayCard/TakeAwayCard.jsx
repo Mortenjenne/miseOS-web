@@ -3,7 +3,7 @@ import Card from '../../common/Card/Card';
 import Badge from '../../common/Badge/Badge';
 import Button from '../../common/Button/Button';
 
-const TakeawayCard = () => {
+const TakeawayCard = ( {cols} ) => {
 
   const offers = [
     { id: 1, dish: { nameDA: "Boller i karry" }, availablePortions: 6, offeredPortions: 20, soldOut: false },
@@ -11,7 +11,7 @@ const TakeawayCard = () => {
   ];
 
   return (
-    <Card cols={4}>
+    <Card cols={cols}>
       <div className={styles.cardHeader}>
         <h3 className={styles.cardTitle}>Dagens Takeaway</h3>
         <Button name="Gå til salg" variant="secondary" />
