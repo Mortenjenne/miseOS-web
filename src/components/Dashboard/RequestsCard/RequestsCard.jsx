@@ -1,20 +1,25 @@
 import styles from './RequestsCard.module.css';
+import cardStyles from '../DashboardCards.module.css';
 import Card from '../../common/Card/Card';
 import Button from '../../common/Button/Button';
 import Badge from '../../common/Badge/Badge';
+import { Link } from 'react-router-dom';
+import SeeAllLink from '../../common/SeeAllLink/SeeAllLink';
 
 const RequestsCard = () => {
   return (
-    <Card cols={6}>
+    <Card cols={8}>
       <div className={styles.requestCard}>
-        
         <div className={styles.header}>
           <h3 className={styles.title}>Seneste vareanmodninger</h3>
           <Button name={'Se alle'} variant="secondary" />
         </div>
 
         <RequestTable />
-        
+
+        <div className={cardStyles.footer}>
+            <SeeAllLink to={'/ingredient-requests'} />
+        </div>
       </div>
     </Card>
   );
@@ -37,13 +42,17 @@ const RequestTable = () => {
             <td>Hvedemel</td>
             <td>10 Kg</td>
             <td>Til brød</td>
-            <td><Badge status={'APPROVED'} label={'Godkendt'} /></td>
+            <td>
+              <Badge status={'APPROVED'} label={'Godkendt'} />
+            </td>
           </tr>
           <tr>
             <td>Frisk dild</td>
             <td>5 Bdt</td>
             <td>Til laks</td>
-            <td><Badge status={'PENDING'} label={'Afventer'}/></td>
+            <td>
+              <Badge status={'PENDING'} label={'Afventer'} />
+            </td>
           </tr>
         </tbody>
       </table>
