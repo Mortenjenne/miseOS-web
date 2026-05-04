@@ -1,0 +1,16 @@
+.statCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.title {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.value {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-primary);
+}
