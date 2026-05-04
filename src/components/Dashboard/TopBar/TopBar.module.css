@@ -1,9 +1,12 @@
 .topBarContainer {
   display: flex;
+  background-color: var(--color-bg-surface);
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--color-border);
   padding: 0 var(--spacing-md);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
   height: 80px;
 }
 
