@@ -22,7 +22,7 @@ const MenuStatusCard = ( {cols} ) => {
             <div className={styles.itemInfo}>
               <h4 className={styles.itemName}>Uge {menu.weekNumber}</h4>
               <p className={styles.itemSubtext}>
-                {menu.slotCount} stationer/retter tilføjet
+                {menu.slotCount} retter tilføjet
               </p>
             </div>
             

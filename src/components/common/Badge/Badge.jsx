@@ -1,8 +1,6 @@
-
 import styles from './Badge.module.css';
 
 const Badge = ({ status, label }) => {
-
   const statusColorMap = {
     PENDING: styles.warning,
     RESERVED: styles.warning,
@@ -14,7 +12,7 @@ const Badge = ({ status, label }) => {
     SOLD_OUT: styles.danger,
     DISABLED: styles.neutral,
     DRAFT: styles.neutral,
-    PUBLISHED: styles.success
+    PUBLISHED: styles.success,
   };
 
   const labelTranslations = {
@@ -28,16 +26,14 @@ const Badge = ({ status, label }) => {
     SOLD_OUT: 'Udsolgt',
     DISABLED: 'Deaktiveret',
     DRAFT: 'Kladde',
-    PUBLISHED: 'Udgivet'
+    PUBLISHED: 'Udgivet',
   };
 
   const colorClass = statusColorMap[status] || styles.neutral;
   const displayLabel = labelTranslations[status] || status;
 
   return (
-    <span className={`${styles.badge} ${colorClass}`}>
-      {displayLabel}
-    </span>
+    <span className={`${styles.badge} ${colorClass}`}>{displayLabel}</span>
   );
 };
 

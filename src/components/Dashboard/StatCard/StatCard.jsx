@@ -13,5 +13,4 @@ const StatCard = ({ title, value, subtext, cols }) => {
     )
 }
 
-
 export default StatCard;

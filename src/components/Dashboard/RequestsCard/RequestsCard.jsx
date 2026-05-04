@@ -12,7 +12,6 @@ const RequestsCard = ( {cols} ) => {
       <div className={styles.requestCard}>
         <div className={styles.header}>
           <h3 className={styles.title}>Seneste vareanmodninger</h3>
-          <Button name={'Se alle'} variant="secondary" />
         </div>
 
         <RequestTable />
