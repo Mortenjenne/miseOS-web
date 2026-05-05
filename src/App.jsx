@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
-import Login from './components/Login/Login';
+import LoginPage from './pages/Login/LoginPage';
 import Menu from './components/Menu/Menu';
 import RegisterPage from './pages/Register/RegisterPage';
 import Dashboard from './components/Dashboard/Dashboard';
@@ -19,7 +19,7 @@ function App() {
       </Route>
 
       <Route element={<AuthLayout />}>
-        <Route path='login' element={<Login />} />
+        <Route path='login' element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
       </Route>
 
