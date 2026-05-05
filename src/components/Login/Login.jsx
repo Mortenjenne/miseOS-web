@@ -6,7 +6,7 @@ import Logo from '../common/Logo/Logo';
 import Notification from '../common/Notification/Notification';
 import authService from '../../services/authService';
 import styles from './Login.module.css';
-import SplitLayout from '../../layouts/SplitLayout/SplitLayout';
+import SplitLayout from '../../layouts/AuthLayout/AuthLayout';
 
 const errorTranslations = {
   'Invalid email or password': 'Email eller adgangskode er forkert.',
@@ -42,7 +42,7 @@ const Login = () => {
   };
 
   return (
-    <SplitLayout>
+    <>
       <Logo size="lg" className={styles.logo} />
 
       <h1 className={styles.title}>Log ind med din email</h1>
@@ -77,7 +77,7 @@ const Login = () => {
           Opret bruger
         </Link>
       </p>
-    </SplitLayout>
+    </>
   );
 };
 

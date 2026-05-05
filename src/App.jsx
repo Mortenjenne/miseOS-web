@@ -3,26 +3,28 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import Login from './components/Login/Login';
 import Menu from './components/Menu/Menu';
 import RegisterPage from './pages/Register/RegisterPage';
-import Dashboard from './components/Dashboard/Dashboard'
+import Dashboard from './components/Dashboard/Dashboard';
+import AuthLayout from './layouts/AuthLayout/AuthLayout';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
-
 
 function App() {
   return (
     <Routes>
+
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Menu />} />
+        <Route index element={<Menu />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/takeaway" element={<Takeaway />} />
-        
       </Route>
 
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<AuthLayout />}>
+        <Route path='login' element={<Login />} />
+        <Route path="register" element={<RegisterPage />} />
+      </Route>
+
     </Routes>
   );
 }
-
 
 export default App;
