@@ -9,7 +9,7 @@ import AdminLayout from './layouts/AdminLayout/AdminLayout.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-    <AdminLayout />
+    <App />
       
     </BrowserRouter>
   </StrictMode>,

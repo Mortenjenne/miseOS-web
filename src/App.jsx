@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import Login from './components/Login/Login';
 import Menu from './components/Menu/Menu';
-import Register from './components/Register/Register';
+import RegisterPage from './pages/Register/RegisterPage';
 import Dashboard from './components/Dashboard/Dashboard'
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
@@ -19,7 +19,7 @@ function App() {
       </Route>
 
       <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/register" element={<RegisterPage />} />
     </Routes>
   );
 }

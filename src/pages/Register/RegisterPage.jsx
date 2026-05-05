@@ -1,10 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import SplitLayout from '../../layouts/SplitLayout/SplitLayout';
-import Logo from '../common/Logo/Logo';
-import RegisterForm from './RegisterForm/RegisterForm';
-import styles from './Register.module.css';
+import Logo from '../../components/common/Logo/Logo';
+import RegisterForm from '../../components/RegisterForm/RegisterForm';
+import styles from './RegisterPage.module.css';
 
-const Register = () => {
+const RegisterPage = () => {
   const navigate = useNavigate();
 
   const handleCancel = () => {
@@ -27,9 +27,8 @@ const Register = () => {
       <h2 className={styles.subTitle}>Få adgang til dit digitale køkken</h2>
 
       <RegisterForm onCancel={handleCancel} />
-      
     </SplitLayout>
   );
 };
 
-export default Register;
+export default RegisterPage;
