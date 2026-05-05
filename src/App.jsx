@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import LoginPage from './pages/Login/LoginPage';
-import Menu from './components/Menu/Menu';
+import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './pages/Register/RegisterPage';
 import Dashboard from './components/Dashboard/Dashboard';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
@@ -13,8 +13,8 @@ function App() {
     <Routes>
 
       <Route element={<PublicLayout />}>
-        <Route index element={<Menu />} />
-        <Route path="/menu" element={<Menu />} />
+        <Route index element={<MenuPage />} />
+        <Route path="/menu" element={<MenuPage />} />
         <Route path="/takeaway" element={<Takeaway />} />
       </Route>
 
