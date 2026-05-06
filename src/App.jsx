@@ -7,6 +7,7 @@ import LoginPage from './pages/Login/LoginPage';
 import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
+import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionsPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -31,7 +32,7 @@ function App() {
       <Route path="kitchen" element={<KitchenLayout />}>
         <Route index element={<MenuPage />} />
         <Route path="menu" element={<MenuPage />} />
-        {/* <Route path="suggestions" element={<DishSuggestionsPage />} /> */}
+        <Route path="suggestions" element={<KitchenSuggestionsPage />} />
         {/* <Route path="inspiration" element={<InspirationPage />} /> */}
         {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
         {/* <Route path="profile" element={<ProfilePage />} /> */}

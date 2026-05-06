@@ -6,6 +6,7 @@ import Notification from '../common/Notification/Notification';
 import authService from '../../services/authService';
 import styles from '../RegisterForm/RegisterForm.module.css';
 import { validateRegistration } from '../../utils/validators';
+import FormLayout from '../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {
   'First name must be at least 2 characters':
@@ -115,7 +116,7 @@ const RegisterForm = ({ onCancel }) => {
       <Notification message={errorMessage} type="error" />
       <Notification message={successMessage} type="success" />
 
-      <form className={styles.form} onSubmit={handleRegister}>
+      <FormLayout onSubmit={handleRegister}>
         <Input
           label="Email adresse"
           type="email"
@@ -168,15 +169,21 @@ const RegisterForm = ({ onCancel }) => {
         />
 
         <div className={styles.buttonContainer}>
-          <Button type="submit" variant="primary" name="Opret bruger" />
+          <Button 
+          type="submit" 
+          variant="primary" 
+          name="Opret bruger" 
+          />
+
           <Button
             type="button"
             onClick={onCancel}
             variant="danger"
             name="Fortryd"
           />
+          
         </div>
-      </form>
+      </FormLayout>
     </>
   );
 };
