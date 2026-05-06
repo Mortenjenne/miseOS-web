@@ -1,17 +1,21 @@
 import styles from './Search.module.css';
 import { FiSearch, FiCommand } from 'react-icons/fi';
 
-const Search = () => {
+const Search = ({ collapsed }) => {
   return (
-    <div className={styles.searchContainer}>
-      <FiSearch className={styles.icon} />
+    <>
+      {!collapsed && (
+        <div className={styles.searchContainer}>
+          <FiSearch className={styles.icon} />
 
-      <input type="text" placeholder="Søg" className={styles.input} />
+          <input type="text" placeholder="Søg" className={styles.input} />
 
-      <span className={styles.command}>
-        <FiCommand />
-      </span>
-    </div>
+          <span className={styles.command}>
+            <FiCommand />
+          </span>
+        </div>
+      )}
+    </>
   );
 };
 

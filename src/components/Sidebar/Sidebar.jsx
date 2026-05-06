@@ -1,32 +1,23 @@
-import styles from './Sidebar.module.css'
+import styles from './Sidebar.module.css';
 import LogoContainer from './LogoContainer/LogoContainer';
-import Search from './Search/Search'
+import Search from './Search/Search';
 import RouteSelect from './RouteSelect/RouteSelect';
-import SidebarFooter from './SidebarFooter/SidebarFooter'
+import SidebarFooter from './SidebarFooter/SidebarFooter';
 import { useState } from 'react';
 
-
 const Sidebar = () => {
+  const [collapsed, setCollapsed] = useState(false);
 
-    const [collapsed, setCollapsed] = useState(false);
-
-    const onToggle = () => {
-        setCollapsed(!collapsed);
-    }
-
-    return(
-        <div>
-            <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
-            <div className={styles.sidebarContainer}>
-                <LogoContainer />
-                <Search />
-                <RouteSelect />
-                <SidebarFooter collapsed={collapsed} onToggle={onToggle} />
-            </div>
-            </aside>
-            
-        </div>
-    )
-}
+  return (
+    <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
+      <div className={styles.sidebarContainer}>
+        <LogoContainer collapsed={collapsed} />
+        <Search collapsed={collapsed} />
+        <RouteSelect collapsed={collapsed} />
+        <SidebarFooter collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+      </div>
+    </aside>
+  );
+};
 
 export default Sidebar;

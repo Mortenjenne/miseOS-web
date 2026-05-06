@@ -1,10 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
+import AuthLayout from './layouts/AuthLayout/AuthLayout';
+import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import LoginPage from './pages/Login/LoginPage';
 import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './pages/Register/RegisterPage';
-import Dashboard from './components/Dashboard/Dashboard';
-import AuthLayout from './layouts/AuthLayout/AuthLayout';
+import DashboardPage from './pages/Dashboard/DashboardPage';
+
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -22,6 +24,13 @@ function App() {
         <Route path='login' element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
       </Route>
+
+
+      <Route element={<AdminLayout />}>
+        <Route path="dashboard" element={<DashboardPage />} />
+      </Route>
+
+      
 
     </Routes>
   );

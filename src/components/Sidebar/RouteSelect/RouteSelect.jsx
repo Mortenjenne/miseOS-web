@@ -16,51 +16,102 @@ import {
   FiMapPin,
 } from 'react-icons/fi';
 
-const RouteSelect = () => {
+const RouteSelect = ({ collapsed }) => {
   return (
     <div className={styles.routeContainer}>
+      <Route
+        to="/dashboard"
+        title="Dashboard"
+        Icon={FiGrid}
+        collapsed={collapsed}
+      />
 
-      <Route to="/dashboard" title="Dashboard" Icon={FiGrid} />
-
-      <div className={styles.routesHeader}>
-        <h4>Menu og Mad</h4>
-      </div>
-      <Route to="/dish-suggestions" title="Forslag" Icon={FiZap} />
+      {!collapsed && (
+        <div className={styles.routesHeader}>
+          <h4>Menu og Mad</h4>
+        </div>
+      )}
+      <Route
+        to="/dish-suggestions"
+        title="Forslag"
+        Icon={FiZap}
+        collapsed={collapsed}
+      />
       <Route
         to="/menu-inspirations"
         title="Inspiration"
         Icon={FiCompass}
+        collapsed={collapsed}
       />
-      <Route to="/dishes" title="Retter" Icon={FiLayers} />
-      <Route to="/menus" title="Ugemenuer" Icon={FiCalendar} />
-
-      <div className={styles.routesHeader}>
-        <h4>Indkøb</h4>
-      </div>
+      <Route
+        to="/dishes"
+        title="Retter"
+        Icon={FiLayers}
+        collapsed={collapsed}
+      />
+      <Route
+        to="/menus"
+        title="Ugemenuer"
+        Icon={FiCalendar}
+        collapsed={collapsed}
+      />
+      {!collapsed && (
+        <div className={styles.routesHeader}>
+          <h4>Indkøb</h4>
+        </div>
+      )}
       <Route
         to="/ingredient-requests"
         title="Vareanmodninger"
         Icon={FiClipboard}
+        collapsed={collapsed}
       />
-      <Route to="/shopping-list" title="Indkøbsliste" Icon={FiShoppingCart} />
-
-      <div className={styles.routesHeader}>
-        <h4>Takeaway</h4>
-      </div>
-      <Route to="/takeaway" title="Takeaway-tilbud" Icon={FiPackage} />
-      <Route to="/takeaway-orders" title="Takeaway-ordrer" Icon={FiFileText} />
-
-      <div className={styles.routesHeader}>
-        <h4>System</h4>
-      </div>
-      <Route to="/users" title="Brugere" Icon={FiUsers} />
-      <Route to="/stations" title="Stationer" Icon={FiMapPin} />
-      <Route to="/allergens" title="Allergener" Icon={FiAlertTriangle} />
+      <Route
+        to="/shopping-list"
+        title="Indkøbsliste"
+        Icon={FiShoppingCart}
+        collapsed={collapsed}
+      />
+      {!collapsed && (
+        <div className={styles.routesHeader}>
+          <h4>Takeaway</h4>
+        </div>
+      )}
+      <Route
+        to="/takeaway"
+        title="Takeaway-tilbud"
+        Icon={FiPackage}
+        collapsed={collapsed}
+      />
+      <Route
+        to="/takeaway-orders"
+        title="Takeaway-ordrer"
+        Icon={FiFileText}
+        collapsed={collapsed}
+      />
+      {!collapsed && (
+        <div className={styles.routesHeader}>
+          <h4>System</h4>
+        </div>
+      )}
+      <Route to="/users" title="Brugere" Icon={FiUsers} collapsed={collapsed} />
+      <Route
+        to="/stations"
+        title="Stationer"
+        Icon={FiMapPin}
+        collapsed={collapsed}
+      />
+      <Route
+        to="/allergens"
+        title="Allergener"
+        Icon={FiAlertTriangle}
+        collapsed={collapsed}
+      />
     </div>
   );
 };
 
-const Route = ({ to, Icon, title }) => {
+const Route = ({ to, Icon, title, collapsed }) => {
   return (
     <NavLink
       to={to}
@@ -69,7 +120,7 @@ const Route = ({ to, Icon, title }) => {
       }
     >
       <Icon />
-      <span>{title}</span>
+      {!collapsed && <span>{title}</span>}
     </NavLink>
   );
 };
