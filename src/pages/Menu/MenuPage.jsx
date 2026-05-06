@@ -4,7 +4,10 @@ import Notification from '../../components/common/Notification/Notification.jsx'
 import MenuGrid from '../../components/Menu/MenuGrid/MenuGrid.jsx';
 import WeekNavigation from '../../components/common/WeekNavigation/WeekNavigation.jsx';
 import LanguageSwitcher from '../../components/common/LanguageSwitcher/LanguageSwitcher.jsx';
-import { getWeekDateString, getCurrentWeekAndYear } from '../../../utils.js';
+import {
+  getWeekDateString,
+  getCurrentWeekAndYear,
+} from '../../../dateHelpers.js';
 import styles from './MenuPage.module.css';
 
 const Menu = () => {

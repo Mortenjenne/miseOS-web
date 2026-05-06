@@ -2,17 +2,102 @@ import styles from './SuggestionForm.module.css';
 import Input from '../../../../components/common/Input/Input';
 import Notification from '../../../../components/common/Notification/Notification';
 import Button from '../../../../components/common/Button/Button';
+import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import AllergenSelector from '../../../../components/common/AllergenSelector/AllergenSelector';
+import { useState } from 'react';
 
-const SuggestionForm = () => {
-    
-    return(
-        <div>
-            <form>
+const SuggestionForm = ({ allergens }) => {
+  const MOCK_ALLERGENS = [
+    { id: 1, nameDA: 'Gluten', displayNumber: 1 },
+    { id: 2, nameDA: 'Skaldyr', displayNumber: 2 },
+    { id: 3, nameDA: 'Æg', displayNumber: 3 },
+    { id: 4, nameDA: 'Fisk', displayNumber: 4 },
+    { id: 5, nameDA: 'Jordnødder', displayNumber: 5 },
+    { id: 6, nameDA: 'Soya', displayNumber: 6 },
+    { id: 7, nameDA: 'Mælk', displayNumber: 7 },
+    { id: 8, nameDA: 'Nødder', displayNumber: 8 },
+    { id: 9, nameDA: 'Selleri', displayNumber: 9 },
+    { id: 10, nameDA: 'Sennep', displayNumber: 10 },
+    { id: 11, nameDA: 'Sesam', displayNumber: 11 },
+    { id: 12, nameDA: 'Svovldioxid', displayNumber: 12 },
+    { id: 13, nameDA: 'Lupin', displayNumber: 13 },
+    { id: 14, nameDA: 'Bløddyr', displayNumber: 14 },
+  ];
 
-            </form>
-        </div>
-    )
+  const [suggestion, setSuggestion] = useState({
+    nameDA: '',
+    descriptionDA: '',
+    stationId: '',
+    allergenIds: [],
+    targetWeek: '',
+    targetYear: '',
+  });
 
-}
+  const [errors, setErrors] = useState({
+    nameDA: false,
+    descriptionDA: false,
+    stationId: false,
+    allergenIds: [],
+    targetWeek: false,
+    targetYear: false,
+  });
+
+  const handleChange = (e) => {
+    console.log(e.target)
+    const { name, value } = e.target;
+    setSuggestion((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleToggleAllergen = (id) => {
+    setSuggestion(prev => ({
+      ...prev,
+      allergenIds: prev.allergenIds.includes(id)
+        ? prev.allergenIds.filter(allergenId => allergenId !== id)
+        : [...prev.allergenIds, id]
+    }));
+  };
+
+  console.log(suggestion)
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    return null;
+  };
+
+  return (
+    <div>
+      <FormLayout onSubmit={handleSubmit}>
+        <Input
+          label="Rettens titel"
+          type="text"
+          name='nameDA'
+          value={suggestion.nameDA}
+          onChange={handleChange}
+          placeholder="Rettens titel: fx. Butter chicken"
+          hasError={errors.nameDA}
+          required
+        />
+
+        <Input
+          label="Rettens beskrivelse"
+          type="text"
+          name='descriptionDA'
+          value={suggestion.descriptionDA}
+          onChange={handleChange}
+          placeholder="Rettens titel: fx. Butter chicken"
+          hasError={errors.descriptionDA}
+          required
+        />
+
+        <AllergenSelector 
+        allergens={MOCK_ALLERGENS}
+        selectedIds={suggestion.allergenIds}
+        onToggle={handleToggleAllergen}
+        />
+
+      </FormLayout>
+    </div>
+  );
+};
 
 export default SuggestionForm;

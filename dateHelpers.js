@@ -48,6 +48,31 @@ export const getCurrentWeekAndYear = () => {
   return { week, year };
 };
 
+export const getUpcomingWeeksList = (numWeeks = 8) => {
+  const { week: startWeek, year: startYear } = getCurrentWeekAndYear();
+  const weeks = [];
+
+  let currentWeek = startWeek;
+  let currentYear = startYear;
+
+  for (let i = 0; i < numWeeks; i++) {
+    weeks.push({
+      week: currentWeek,
+      year: currentYear,
+      label: `Uge ${currentWeek} (${getWeekDateString(currentYear, currentWeek)})`
+    });
+
+    currentWeek++;
+
+    if (currentWeek > 52) {
+      currentWeek = 1;
+      currentYear++;
+    }
+  }
+
+  return weeks;
+};
+
 const getMondayOfWeek = (year, weekNumber) => {
   const firstDayOfYear = new Date(year, 0, 1);
   const monday = new Date(firstDayOfYear);

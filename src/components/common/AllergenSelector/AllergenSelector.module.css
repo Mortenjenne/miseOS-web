@@ -1,0 +1,47 @@
+.groupLabel {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.allergenBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.allergenBadge:hover {
+  border-color: var(--color-primary-light);
+}
+
+.selected {
+  background: var(--color-primary-light); /* En lys blå/grøn */
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.number {
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}

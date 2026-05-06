@@ -1,5 +1,5 @@
 import styles from './MenuGrid.module.css';
-import { getWeekDates } from '../../../../utils';
+import { getWeekDates } from '../../../../dateHelpers';
 import DayColumn from '../DayColumn/DayColumn';
 
 const MenuGrid = ({ menu, language }) => {
@@ -13,7 +13,12 @@ const MenuGrid = ({ menu, language }) => {
         );
 
         return (
-          <DayColumn key={day.backendDay} day={day} menuItems={todayDishes} language={language} />
+          <DayColumn
+            key={day.backendDay}
+            day={day}
+            menuItems={todayDishes}
+            language={language}
+          />
         );
       })}
     </div>
