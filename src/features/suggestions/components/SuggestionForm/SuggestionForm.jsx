@@ -1,9 +1,9 @@
-import styles from './SuggestionForm.module.css';
 import Input from '../../../../components/common/Input/Input';
 import Notification from '../../../../components/common/Notification/Notification';
 import Button from '../../../../components/common/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/common/AllergenSelector/AllergenSelector';
+import WeekSelector from '../../../../components/WeekSelector/WeekSelector';
 import { useState } from 'react';
 
 const SuggestionForm = ({ allergens }) => {
@@ -42,22 +42,33 @@ const SuggestionForm = ({ allergens }) => {
     targetYear: false,
   });
 
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(null);
+
   const handleChange = (e) => {
-    console.log(e.target)
+    console.log(e.target);
     const { name, value } = e.target;
     setSuggestion((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleToggleAllergen = (id) => {
-    setSuggestion(prev => ({
+    setSuggestion((prev) => ({
       ...prev,
       allergenIds: prev.allergenIds.includes(id)
-        ? prev.allergenIds.filter(allergenId => allergenId !== id)
-        : [...prev.allergenIds, id]
+        ? prev.allergenIds.filter((allergenId) => allergenId !== id)
+        : [...prev.allergenIds, id],
     }));
   };
 
-  console.log(suggestion)
+  const handleSelectedWeek = (week, year) => {
+    setSuggestion((prev) => ({
+      ...prev,
+      targetWeek: week,
+      targetYear: year,
+    }));
+  };
+
+  console.log(suggestion);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -65,12 +76,15 @@ const SuggestionForm = ({ allergens }) => {
   };
 
   return (
-    <div>
+    <>
+      <Notification message={errorMessage} type="error" />
+      <Notification message={successMessage} type="success" />
+
       <FormLayout onSubmit={handleSubmit}>
         <Input
           label="Rettens titel"
           type="text"
-          name='nameDA'
+          name="nameDA"
           value={suggestion.nameDA}
           onChange={handleChange}
           placeholder="Rettens titel: fx. Butter chicken"
@@ -81,7 +95,7 @@ const SuggestionForm = ({ allergens }) => {
         <Input
           label="Rettens beskrivelse"
           type="text"
-          name='descriptionDA'
+          name="descriptionDA"
           value={suggestion.descriptionDA}
           onChange={handleChange}
           placeholder="Rettens titel: fx. Butter chicken"
@@ -89,14 +103,23 @@ const SuggestionForm = ({ allergens }) => {
           required
         />
 
-        <AllergenSelector 
-        allergens={MOCK_ALLERGENS}
-        selectedIds={suggestion.allergenIds}
-        onToggle={handleToggleAllergen}
+        <AllergenSelector
+          allergens={MOCK_ALLERGENS}
+          selectedIds={suggestion.allergenIds}
+          onToggle={handleToggleAllergen}
         />
 
+        <WeekSelector
+          label="Vælg uge for forslaget"
+          numberOfWeeks={4}
+          selectedWeek={suggestion.targetWeek}
+          selectedYear={suggestion.targetYear}
+          onChange={handleSelectedWeek}
+        />
+
+        <Button type="submit" variant="primary" name="Opret forslag" />
       </FormLayout>
-    </div>
+    </>
   );
 };
 

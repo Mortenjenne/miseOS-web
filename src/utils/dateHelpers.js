@@ -48,7 +48,7 @@ export const getCurrentWeekAndYear = () => {
   return { week, year };
 };
 
-export const getUpcomingWeeksList = (numWeeks = 8) => {
+export const getUpcomingWeeks = (numWeeks = 8) => {
   const { week: startWeek, year: startYear } = getCurrentWeekAndYear();
   const weeks = [];
 
