@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import KitchenTopBar from './KitchenTopBar/KitchenTopBar';
+import KitchenTopBar from '../../components/KitchenTopBar/KitchenTopBar';
 import styles from './KitchenLayout.module.css';
 
 const KitchenLayout = () => {
