@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import menuService from '../../services/menuService';
-import Notification from '../common/Notification/Notification';
-import MenuGrid from './MenuGrid/MenuGrid.jsx';
-import WeekNavigation from '../common/WeekNavigation/WeekNavigation.jsx';
-import LanguageSwitcher from '../common/LanguageSwitcher/LanguageSwitcher.jsx';
+import menuService from '../../services/menuService.js';
+import Notification from '../../components/common/Notification/Notification.jsx';
+import MenuGrid from '../../components/Menu/MenuGrid/MenuGrid.jsx';
+import WeekNavigation from '../../components/common/WeekNavigation/WeekNavigation.jsx';
+import LanguageSwitcher from '../../components/common/LanguageSwitcher/LanguageSwitcher.jsx';
 import { getWeekDateString, getCurrentWeekAndYear } from '../../../utils.js';
-import styles from './Menu.module.css';
+import styles from './MenuPage.module.css';
 
 const Menu = () => {
   const [menu, setMenu] = useState(null);

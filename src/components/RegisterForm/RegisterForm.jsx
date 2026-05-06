@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Input from '../../common/Input/Input';
-import Button from '../../common/Button/Button'
-import Notification from '../../common/Notification/Notification';
-import authService from '../../../services/authService';
-import styles from '../Register.module.css';
-import { validateRegistration } from '../../../utils/validators';
+import Input from '../common/Input/Input';
+import Button from '../common/Button/Button';
+import Notification from '../common/Notification/Notification';
+import authService from '../../services/authService';
+import styles from '../RegisterForm/RegisterForm.module.css';
+import { validateRegistration } from '../../utils/validators';
 
 const errorTranslations = {
   'First name must be at least 2 characters':
@@ -21,7 +21,6 @@ const errorTranslations = {
 };
 
 const RegisterForm = ({ onCancel }) => {
-
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -50,9 +49,13 @@ const RegisterForm = ({ onCancel }) => {
   const handleRegister = async (event) => {
     event.preventDefault();
 
-    const { errors: validationErrors, message, hasErrors } = validateRegistration(formData);
+    const {
+      errors: validationErrors,
+      message,
+      hasErrors,
+    } = validateRegistration(formData);
 
-     if (hasErrors) {
+    if (hasErrors) {
       setErrors(validationErrors);
       setErrorMessage(message);
       setTimeout(() => setErrorMessage(null), 5000);
@@ -60,11 +63,10 @@ const RegisterForm = ({ onCancel }) => {
     }
 
     if (formData.password !== formData.confirmPassword) {
-
       setErrors((prev) => ({
-         ...prev, 
-         password: true 
-        }));
+        ...prev,
+        password: true,
+      }));
 
       setErrorMessage('Password skal være ens');
       setTimeout(() => setErrorMessage(null), 3000);
@@ -82,15 +84,18 @@ const RegisterForm = ({ onCancel }) => {
     const { confirmPassword, ...newUser } = formData;
 
     try {
-
       const createdUser = await authService.register(newUser);
-      setSuccessMessage(`Velkommen ${createdUser.firstName} ${createdUser.lastName}. Du viderestilles til login...`,);
+      setSuccessMessage(
+        `Velkommen ${createdUser.firstName} ${createdUser.lastName}. Du viderestilles til login...`,
+      );
       setTimeout(() => {
         navigate('/login');
       }, 2000);
     } catch (error) {
-        console.log(error)
-      const translatedMessage =errorTranslations[error.message] ||'Der opstod en fejl. Tjek dine indtastninger.';
+      console.log(error);
+      const translatedMessage =
+        errorTranslations[error.message] ||
+        'Der opstod en fejl. Tjek dine indtastninger.';
       setErrorMessage(translatedMessage);
 
       const backendMsg = (error.message || '').toLowerCase();

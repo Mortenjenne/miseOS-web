@@ -1,0 +1,24 @@
+.container {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+  padding: var(--spacing-sm);
+  gap: var(--spacing-xs);
+}
+
+.mainArea {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  background: var(--color-bg-surface);
+}
+
+.pageContent {
+  flex: 1;
+  background: var(--color-bg-main);
+  padding: var(--spacing-md);
+  overflow-y: auto;
+}

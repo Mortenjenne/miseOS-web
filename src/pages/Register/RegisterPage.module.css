@@ -1,0 +1,27 @@
+.logo {
+  align-self: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-size: var(--text-3xl);
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.alreadyUser {
+  text-align: center;
+  margin-top: -24px;
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--text-sm);
+}
+
+.loginLink {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+.loginLink:hover {
+  text-decoration: underline;
+}
