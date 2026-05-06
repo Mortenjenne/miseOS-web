@@ -7,7 +7,7 @@ import LanguageSwitcher from '../../components/common/LanguageSwitcher/LanguageS
 import {
   getWeekDateString,
   getCurrentWeekAndYear,
-} from '../../../dateHelpers.js';
+} from '../../utils/dateHelpers.js';
 import styles from './MenuPage.module.css';
 
 const Menu = () => {

@@ -1,0 +1,36 @@
+import styles from './WeekSelector.module.css';
+import { getUpcomingWeeks } from '../../../utils/dateHelpers';
+
+const WeekSelector = ({ label, selectedWeek, selectedYear, onChange, required, hasError, numberOfWeeks }) => {
+    
+  const weeks = getUpcomingWeeks(numberOfWeeks);
+
+  const onChange = (event) => {
+    const [week, year] = e.target.value.split('-').map(Number);
+    onChange(week, year);
+  }
+
+  return (
+    <div className={styles.inputGroup}>
+      <label className={styles.labelWrapper}>
+        {label && <span className={styles.labelText}>{label}</span>}
+        
+        <select
+          className={`${styles.selectField} ${hasError ? styles.errorField : ''}`}
+          value={`${selectedWeek}-${selectedYear}`}
+          onChange={onChange}
+          required={required}
+        >
+          <option value="">Vælg uge...</option>
+          {weeks.map((item) => (
+            <option key={`${item.week}-${item.year}`} value={`${item.week}-${item.year}`}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+};
+
+export default WeekSelector;
