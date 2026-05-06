@@ -4,6 +4,11 @@ import SuggestionList from '../components/SuggestionList/SuggestionList';
 import Card from '../../../components/common/Card/Card';
 
 const KitchenSuggestionsPage = () => {
+
+  const handleCreateSuggestion = async (suggestion) => {
+    console.log(suggestion);
+  };
+
   const mySuggestions = [
     { id: 1, nameDA: 'Røget Laks', targetWeek: 20, status: 'PENDING' },
     { id: 2, nameDA: 'Kylling Danois', targetWeek: 19, status: 'APPROVED' },
@@ -25,12 +30,17 @@ const KitchenSuggestionsPage = () => {
       </header>
 
       <div className={styles.contentWrapper}>
+        
         <Card>
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
-          <SuggestionForm allergens={[]} />
+          <SuggestionForm 
+          allergens={[]}
+          onSubmit={handleCreateSuggestion} 
+          />
         </Card>
+
         <Card>
           <div className={styles.cardHeader}>
             <h2>Dine seneste forslag</h2>
