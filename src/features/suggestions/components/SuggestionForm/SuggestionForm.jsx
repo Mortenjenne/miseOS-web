@@ -1,4 +1,5 @@
 import Input from '../../../../components/common/Input/Input';
+import Textarea from '../../../../components/common/Input/Textarea';
 import Notification from '../../../../components/common/Notification/Notification';
 import Button from '../../../../components/common/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
@@ -87,20 +88,20 @@ const SuggestionForm = ({ allergens }) => {
           name="nameDA"
           value={suggestion.nameDA}
           onChange={handleChange}
-          placeholder="Rettens titel: fx. Butter chicken"
+          placeholder="Fx. Butter chicken"
           hasError={errors.nameDA}
           required
         />
 
-        <Input
+        <Textarea
           label="Rettens beskrivelse"
-          type="text"
           name="descriptionDA"
           value={suggestion.descriptionDA}
           onChange={handleChange}
-          placeholder="Rettens titel: fx. Butter chicken"
+          placeholder="Fx: Cremet butter chicken med ris, stegt blomkål, sprøde cashewnødder og frisk koriander"
           hasError={errors.descriptionDA}
           required
+          maxLength={200}
         />
 
         <AllergenSelector
@@ -110,14 +111,14 @@ const SuggestionForm = ({ allergens }) => {
         />
 
         <WeekSelector
-          label="Vælg uge for forslaget"
+          label="Hvilken uge skal retten serveres?"
           numberOfWeeks={4}
           selectedWeek={suggestion.targetWeek}
           selectedYear={suggestion.targetYear}
           onChange={handleSelectedWeek}
         />
 
-        <Button type="submit" variant="primary" name="Opret forslag" />
+        <Button type="submit" variant="primary" name="Send forslag" />
       </FormLayout>
     </>
   );

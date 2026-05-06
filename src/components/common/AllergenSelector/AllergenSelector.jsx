@@ -4,7 +4,7 @@ const AllergenSelector = ({ allergens, selectedIds, onToggle }) => {
   return (
     <div>
       <label className={styles.groupLabel}>
-        Allergener (Vælg alle relevante)
+        Indeholder allergener:
       </label>
       <div className={styles.grid}>
         {allergens.map((allergen) => {

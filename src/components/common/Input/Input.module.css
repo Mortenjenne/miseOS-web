@@ -25,6 +25,11 @@
   transition: all 0.2s ease;
 }
 
+textarea.inputField {
+  min-height: 100px;
+  resize: vertical;
+}
+
 .inputField:focus {
   outline: none;
   border-color: var(--color-primary);
