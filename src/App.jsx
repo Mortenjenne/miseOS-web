@@ -3,7 +3,7 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
-import LoginPage from './pages/Login/LoginPage';
+import LoginPage from './features/auth/pages/LoginPage';
 import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';

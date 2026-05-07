@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Button from '../common/Button/Button';
-import Input from '../common/Input/Input';
-import Logo from '../common/Logo/Logo';
-import Notification from '../common/Notification/Notification';
-import { useLogin } from '../../hooks/useLogin';
-import FormLayout from '../../layouts/FormLayout/FormLayout';
+import Button from '../../../components/common/Button/Button';
+import Input from '../../../components/common/Input/Input';
+import Logo from '../../../components/common/Logo/Logo';
+import Notification from '../../../components/common/Notification/Notification';
+import { useLogin } from '../../../hooks/useLogin';
+import FormLayout from '../../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {
   'Invalid email or password': 'Email eller adgangskode er forkert.',
