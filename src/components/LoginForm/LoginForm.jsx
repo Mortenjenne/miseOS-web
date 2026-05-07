@@ -13,7 +13,8 @@ const errorTranslations = {
 };
 
 const LoginForm = () => {
-  const { email, setEmail, password, setPassword, errorMessage, handleLogin } = useLogin();
+  const { email, setEmail, password, setPassword, errorMessage, handleLogin } =
+    useLogin();
 
   return (
     <>

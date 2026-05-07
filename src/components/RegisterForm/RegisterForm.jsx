@@ -169,11 +169,7 @@ const RegisterForm = ({ onCancel }) => {
         />
 
         <div className={styles.buttonContainer}>
-          <Button 
-          type="submit" 
-          variant="primary" 
-          name="Opret bruger" 
-          />
+          <Button type="submit" variant="primary" name="Opret bruger" />
 
           <Button
             type="button"
@@ -181,7 +177,6 @@ const RegisterForm = ({ onCancel }) => {
             variant="danger"
             name="Fortryd"
           />
-          
         </div>
       </FormLayout>
     </>
