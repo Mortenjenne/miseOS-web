@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
-import SplitLayout from '../../layouts/AuthLayout/AuthLayout';
-import Logo from '../../components/common/Logo/Logo';
+import SplitLayout from '../../../../layouts/AuthLayout/AuthLayout';
+import Logo from '../../../../components/common/Logo/Logo';
 import RegisterForm from '../../components/RegisterForm/RegisterForm';
 import styles from './RegisterPage.module.css';
 
