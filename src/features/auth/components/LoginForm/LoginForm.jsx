@@ -43,7 +43,7 @@ const LoginForm = () => {
       const destination = roleRoutes[data.userRole] || '/';
       console.log(destination);
       navigate(destination);
-    } catch {
+    } catch (error) {
       setErrorMessage(
         errorTranslations[error.message] || 'Der opstod en fejl ved login.',
       );
