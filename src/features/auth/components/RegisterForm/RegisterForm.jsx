@@ -9,16 +9,11 @@ import { validateRegistration } from '../../../../utils/validators';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {
-  'First name must be at least 2 characters':
-    'Fornavn skal være mindst 2 tegn.',
-  'Last name must be at least 2 characters':
-    'Efternavn skal være mindst 2 tegn.',
-  'Password must be at least 8 characters':
-    'Adgangskoden skal være mindst 8 tegn.',
-  'Password must contain at least one uppercase letter':
-    'Adgangskoden skal indeholde mindst ét stort bogstav.',
-  'A user with this email already exists':
-    'Der findes allerede en bruger med denne email.',
+  'First name must be at least 2 characters': 'Fornavn skal være mindst 2 tegn.',
+  'Last name must be at least 2 characters': 'Efternavn skal være mindst 2 tegn.',
+  'Password must be at least 8 characters': 'Adgangskoden skal være mindst 8 tegn.',
+  'Password must contain at least one uppercase letter': 'Adgangskoden skal indeholde mindst ét stort bogstav.',
+  'A user with this email already exists': 'Der findes allerede en bruger med denne email.',
 };
 
 const RegisterForm = ({ onCancel }) => {

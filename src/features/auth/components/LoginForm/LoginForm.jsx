@@ -67,7 +67,7 @@ const LoginForm = () => {
         <Input
           label="Email adresse"
           type="email"
-          name='email'
+          name="email"
           value={credentials.email}
           onChange={handleChange}
           placeholder={'Email'}
@@ -77,7 +77,7 @@ const LoginForm = () => {
         <Input
           label="Password"
           type="password"
-          name='password'
+          name="password"
           value={credentials.password}
           onChange={handleChange}
           placeholder={'Password'}
