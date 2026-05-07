@@ -5,10 +5,12 @@ import SuggestionList from '../components/SuggestionList/SuggestionList';
 import Card from '../../../components/common/Card/Card';
 import dishSuggestionService from '../services/dishSuggestionService';
 import Notification from '../../../components/common/Notification/Notification';
+import useAllergens from '../../allergens/hooks/useAllergens';
 
 const KitchenSuggestionsPage = () => {
   const [suggestions, setSuggestion] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
+  const { allergens, loading } = useAllergens();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
@@ -27,8 +29,6 @@ const KitchenSuggestionsPage = () => {
     console.log(suggestion);
   };
 
-  console.log(suggestions)
-
   return (
     <div className={styles.pageContainer}>
       <header className={styles.header}>
@@ -45,7 +45,7 @@ const KitchenSuggestionsPage = () => {
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
-          <SuggestionForm allergens={[]} onSubmit={handleCreateSuggestion} />
+          <SuggestionForm allergens={allergens} onSubmit={handleCreateSuggestion} />
         </Card>
 
         <Card>
