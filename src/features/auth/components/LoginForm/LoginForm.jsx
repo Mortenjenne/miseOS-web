@@ -44,6 +44,7 @@ const LoginForm = () => {
       console.log(destination);
       navigate(destination);
     } catch (error) {
+       console.log('Error message from server:', error.message);
       setErrorMessage(
         errorTranslations[error.message] || 'Der opstod en fejl ved login.',
       );
