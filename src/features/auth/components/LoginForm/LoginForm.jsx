@@ -38,15 +38,9 @@ const LoginForm = () => {
       const data = await authService.login(credentials);
       console.log(data);
 
-      saveSession(
-        {
-          email: data.email,
-          role: data.role,
-        },
-        data.token,
-      );
+      saveSession(data, data.token);
 
-      const destination = roleRoutes[data.role] || '/';
+      const destination = roleRoutes[data.userRole] || '/';
       console.log(destination);
       navigate(destination);
     } catch {

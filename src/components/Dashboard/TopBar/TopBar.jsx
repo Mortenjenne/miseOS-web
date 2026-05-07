@@ -1,13 +1,7 @@
 import styles from './TopBar.module.css';
 import { FiBell } from 'react-icons/fi';
 import { useLocation } from 'react-router-dom';
-
-const mockUser = {
-  firstName: 'Morten',
-  lastName: 'Jensen',
-  role: 'HEAD_CHEF',
-  notificationCount: 3,
-};
+import { useAuth } from '../../../context/AuthContext';
 
 const roleTranslations = {
   HEAD_CHEF: 'Køkkenchef',
@@ -22,11 +16,12 @@ const routeLabels = {
 };
 
 const TopBar = () => {
-  const { firstName, lastName, role, notificationCount } = mockUser;
+  const { user } = useAuth();
   const { pathname } = useLocation();
-
-  const initials = `${firstName[0]}${lastName[0]}`;
-  const roleLabel = roleTranslations[role] || role;
+  const notificationCount = 3; 
+  
+  const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
+  const roleLabel = roleTranslations[user.userRole] || role;
   const pageTitle = routeLabels[pathname] || 'MiseOS';
 
   const rawDate = new Date().toLocaleDateString('da-DK', {
@@ -43,7 +38,7 @@ const TopBar = () => {
   return (
     <div className={styles.topBarContainer}>
       <div className={styles.welcomeContainer}>
-        <span className={styles.greeting}>Godmorgen, {firstName}!</span>
+        <span className={styles.greeting}>Godmorgen, {user.firstName}!</span>
         <span className={styles.date}>{todaysDate}</span>
       </div>
 
@@ -63,7 +58,7 @@ const TopBar = () => {
           <div className={styles.avatar}>{initials}</div>
           <div className={styles.profileInfo}>
             <span className={styles.name}>
-              {firstName} {lastName}
+              {user.firstName} {user.lastName}
             </span>
             <span className={styles.role}>{roleLabel}</span>
           </div>
