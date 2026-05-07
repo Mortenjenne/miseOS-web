@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Input from '../common/Input/Input';
-import Button from '../common/Button/Button';
-import Notification from '../common/Notification/Notification';
+import Input from '../../../../components/common/Input/Input';
+import Button from '../../../../components/common/Button/Button';
+import Notification from '../../../../components/common/Notification/Notification';
 import authService from '../../services/authService';
-import styles from '../RegisterForm/RegisterForm.module.css';
-import { validateRegistration } from '../../utils/validators';
-import FormLayout from '../../layouts/FormLayout/FormLayout';
+import styles from './RegisterForm.module.css';
+import { validateRegistration } from '../../../../utils/validators';
+import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {
   'First name must be at least 2 characters':

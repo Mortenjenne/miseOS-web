@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import Logo from '../../../components/common/Logo/Logo';
-import LoginForm from '../components/LoginForm';
+import Logo from '../../../../components/common/Logo/Logo';
+import LoginForm from '../../components/LoginForm/LoginForm';
 import styles from './LoginPage.module.css';
 
 const LoginPage = () => {
