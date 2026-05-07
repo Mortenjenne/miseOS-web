@@ -10,6 +10,13 @@
   text-align: center;
 }
 
+.subTitle{
+  font-size: var(--text-2xl);
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
 .alreadyUser {
   text-align: center;
   margin-top: -24px;

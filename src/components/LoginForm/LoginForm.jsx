@@ -4,8 +4,8 @@ import Button from '../common/Button/Button';
 import Input from '../common/Input/Input';
 import Logo from '../common/Logo/Logo';
 import Notification from '../common/Notification/Notification';
-import styles from './LoginForm.module.css';
 import { useLogin } from '../../hooks/useLogin';
+import FormLayout from '../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {
   'Invalid email or password': 'Email eller adgangskode er forkert.',
@@ -13,13 +13,14 @@ const errorTranslations = {
 };
 
 const LoginForm = () => {
-  const { email, setEmail, password, setPassword, errorMessage, handleLogin } = useLogin();
+  const { email, setEmail, password, setPassword, errorMessage, handleLogin } =
+    useLogin();
 
   return (
     <>
       <Notification message={errorMessage} type="error" />
 
-      <form className={styles.form} onSubmit={handleLogin}>
+      <FormLayout onSubmit={handleLogin}>
         <Input
           label="Email adresse"
           type="email"
@@ -39,7 +40,7 @@ const LoginForm = () => {
         />
 
         <Button type="submit" variant="primary" name={'Log ind'} />
-      </form>
+      </FormLayout>
     </>
   );
 };

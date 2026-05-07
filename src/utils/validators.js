@@ -1,3 +1,5 @@
+import fieldConfig from './config/fieldconfig';
+
 export const validateRegistration = (formData) => {
   const errors = {
     email: false,
@@ -31,4 +33,27 @@ export const validateRegistration = (formData) => {
   const hasErrors = Object.values(errors).some(Boolean);
 
   return { errors, message, hasErrors };
+};
+
+export const validateField = (field, value) => {
+  const SAFE_TEXT_REGEX = /^[\p{L}0-9\s&,.\-():]*$/u;
+
+  const config = fieldConfig[field];
+  if (!config) return '';
+
+  const trimmed = value.trim();
+
+  if (trimmed.length < config.min) {
+    return `Minimum ${config.min} tegn`;
+  }
+
+  if (trimmed.length > config.max) {
+    return `Max ${config.max} tegn`;
+  }
+
+  if (!SAFE_TEXT_REGEX.test(trimmed)) {
+    return 'Ugyldige tegn';
+  }
+
+  return '';
 };
