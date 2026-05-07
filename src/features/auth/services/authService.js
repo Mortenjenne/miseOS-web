@@ -12,7 +12,7 @@ const login = async (credentials) => {
 
   return {
     ...fullProfile,
-    token: loginData.token
+    token: loginData.token,
   };
 };
 

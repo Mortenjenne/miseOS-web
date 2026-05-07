@@ -1,6 +1,9 @@
 const BASE_URL = 'https://miseos.corral.dk/api/v1';
 
-const apiClient = async (endpoint, { method = 'GET', body = null, token: overrideToken = null } = {}) => {
+const apiClient = async (
+  endpoint,
+  { method = 'GET', body = null, token: overrideToken = null } = {},
+) => {
   const token = overrideToken ?? localStorage.getItem('token');
 
   const config = {

@@ -14,7 +14,7 @@ const SuggestionList = ({ dishSuggestions }) => {
                 Til uge {suggestion.targetWeek}
               </span>
             </div>
-            <Badge status={suggestion.status} />
+            <Badge status={suggestion.dishStatus} />
           </div>
         ))}
       </div>

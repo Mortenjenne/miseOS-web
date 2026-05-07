@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router';
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved) : null;
@@ -13,7 +12,7 @@ export const AuthProvider = ({ children }) => {
   const [authMessage, setAuthMessage] = useState(null);
   const navigate = useNavigate();
 
-    useEffect(() => {
+  useEffect(() => {
     const handleUnauthorized = () => {
       logout();
       setAuthMessage('Din session er udløbet. Log ind igen.');
@@ -47,12 +46,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, authMessage, setAuthMessage }}>
+    <AuthContext.Provider
+      value={{ user, login, logout, authMessage, setAuthMessage }}
+    >
       {children}
     </AuthContext.Provider>
   );
 };
-
-
 
 export const useAuth = () => useContext(AuthContext);

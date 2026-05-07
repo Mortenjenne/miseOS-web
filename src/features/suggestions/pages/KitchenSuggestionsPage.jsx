@@ -1,24 +1,33 @@
 import styles from './KitchenSuggestionsPage.module.css';
+import { useState, useEffect } from 'react';
 import SuggestionForm from '../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../components/SuggestionList/SuggestionList';
 import Card from '../../../components/common/Card/Card';
+import dishSuggestionService from '../services/dishSuggestionService';
+import Notification from '../../../components/common/Notification/Notification';
 
 const KitchenSuggestionsPage = () => {
+  const [suggestions, setSuggestion] = useState([]);
+  const [errorMessage, setErrorMessage] = useState(null);
+
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      try {
+        const data = await dishSuggestionService.getAll();
+        setSuggestion(data);
+      } catch (error) {
+        setTimeout( () => setErrorMessage(errorMessage), 5000);
+      }
+    };
+
+    fetchSuggestions();
+  }, []);
 
   const handleCreateSuggestion = async (suggestion) => {
     console.log(suggestion);
   };
 
-  const mySuggestions = [
-    { id: 1, nameDA: 'Røget Laks', targetWeek: 20, status: 'PENDING' },
-    { id: 2, nameDA: 'Kylling Danois', targetWeek: 19, status: 'APPROVED' },
-    {
-      id: 3,
-      nameDA: 'Brændende Kærlighed',
-      targetWeek: 19,
-      status: 'REJECTED',
-    },
-  ];
+  console.log(suggestions)
 
   return (
     <div className={styles.pageContainer}>
@@ -29,23 +38,21 @@ const KitchenSuggestionsPage = () => {
         </p>
       </header>
 
+      <Notification type="error" message={errorMessage} />
+
       <div className={styles.contentWrapper}>
-        
         <Card>
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
-          <SuggestionForm 
-          allergens={[]}
-          onSubmit={handleCreateSuggestion} 
-          />
+          <SuggestionForm allergens={[]} onSubmit={handleCreateSuggestion} />
         </Card>
 
         <Card>
           <div className={styles.cardHeader}>
             <h2>Dine seneste forslag</h2>
           </div>
-          <SuggestionList dishSuggestions={mySuggestions} />
+          <SuggestionList dishSuggestions={suggestions} />
         </Card>
       </div>
     </div>
