@@ -18,7 +18,7 @@ const KitchenSuggestionsPage = () => {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
-        setTimeout( () => setErrorMessage(errorMessage), 5000);
+        setTimeout(() => setErrorMessage(errorMessage), 5000);
       }
     };
 
@@ -26,7 +26,14 @@ const KitchenSuggestionsPage = () => {
   }, []);
 
   const handleCreateSuggestion = async (suggestion) => {
-    console.log(suggestion);
+    try {
+      const data = await dishSuggestionService.create(suggestion);
+      console.log(data);
+      setSuggestion((prev) => [...prev, data]);
+    } catch (error) {
+      setTimeout(() => setErrorMessage(error), 5000);
+      setErrorMessage(null);
+    }
   };
 
   return (
@@ -45,7 +52,10 @@ const KitchenSuggestionsPage = () => {
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
-          <SuggestionForm allergens={allergens} onSubmit={handleCreateSuggestion} />
+          <SuggestionForm
+            allergens={allergens}
+            onSubmit={handleCreateSuggestion}
+          />
         </Card>
 
         <Card>
