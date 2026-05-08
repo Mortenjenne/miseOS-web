@@ -4,7 +4,7 @@ import Button from '../../../../components/common/Button/Button';
 import AllergenCard from '../../../../components/Menu/AllergenCard/AllergenCard';
 import { getWeekDateString } from '../../../../utils/dateHelpers';
 
-const SuggestionDetail = ({ suggestion }) => {
+const SuggestionDetail = ({ suggestion, handleEdit }) => {
   return (
     <div className={styles.suggestionContainer}>
 
@@ -42,10 +42,10 @@ const SuggestionDetail = ({ suggestion }) => {
 
       <Button 
       name='Rediger forslag'
-      onClick={}
+      onClick={handleEdit}
       variant='primary' 
       />
-      
+
     </div>
   );
 };

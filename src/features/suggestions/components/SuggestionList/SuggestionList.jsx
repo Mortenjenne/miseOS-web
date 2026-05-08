@@ -1,8 +1,14 @@
 import styles from './SuggestionList.module.css';
 import Card from '../../../../components/common/Card/Card';
 import Badge from '../../../../components/common/Badge/Badge';
+import Button from '../../../../components/common/Button/Button';
 
 const SuggestionList = ({ dishSuggestions }) => {
+
+  const handleSeeMore = (id) => {
+    
+  } 
+
   return (
     <>
       <div className={styles.list}>
@@ -14,6 +20,7 @@ const SuggestionList = ({ dishSuggestions }) => {
                 Til uge {suggestion.targetWeek}
               </span>
             </div>
+            <Button name='Se mere' onClick={handleSeeMore(suggestion.id)} variant='highlight' />
             <Badge status={suggestion.dishStatus} />
           </div>
         ))}
