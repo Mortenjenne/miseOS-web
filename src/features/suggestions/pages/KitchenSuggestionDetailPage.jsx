@@ -41,14 +41,7 @@ const KitchenSuggestionDetailPage = () => {
     }
   };
 
-  if (errorMessage) {
-    return (
-      <div className={styles.pageContainer}>
-        <Notification message={errorMessage} type="error" />
-      </div>
-    );
-  }
-
+  
   if (!suggestion) {
     return (
       <div className={styles.pageContainer}>
@@ -59,10 +52,13 @@ const KitchenSuggestionDetailPage = () => {
 
   return (
     <div className={styles.pageContainer}>
+
       <header className={styles.header}>
         <h1 className={styles.title}>Menuforslag</h1>
         <p className={styles.subtitle}>Detaljer og status for dit forslag</p>
       </header>
+
+      <Notification message={errorMessage} type="error" />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
