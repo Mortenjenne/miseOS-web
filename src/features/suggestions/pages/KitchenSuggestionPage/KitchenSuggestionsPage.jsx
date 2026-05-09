@@ -11,16 +11,22 @@ import useAllergens from '../../../allergens/hooks/useAllergens';
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
   const [suggestions, setSuggestion] = useState([]);
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(
+    location.state?.successMessage ?? null,
+  );
   const { allergens, loading } = useAllergens();
 
   useEffect(() => {
+    if (location.state?.successMessage) {
+      window.history.replaceState({}, '');
+    }
     const fetchSuggestions = async () => {
       try {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
-        setTimeout(() => setErrorMessage(errorMessage), 5000);
+        setErrorMessage(error);
+        setTimeout(() => setErrorMessage(null), 5000);
       }
     };
 

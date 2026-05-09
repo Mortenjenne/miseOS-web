@@ -5,6 +5,7 @@ import dishSuggestionService from '../services/dishSuggestionService';
 import SuggestionDetail from '../components/SuggestionDetail/SuggestionDetail';
 import Notification from '../../../components/common/Notification/Notification';
 import Card from '../../../components/common/Card/Card';
+import dishSuggestionService from '../services/dishSuggestionService';
 
 const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();
@@ -27,6 +28,18 @@ const KitchenSuggestionDetailPage = () => {
 
   const handleEdit = () => {
     navigate(`/kitchen/suggestions/${id}/edit`);
+  };
+
+  const handleDelete = async () => {
+    try {
+      await dishSuggestionService.delete(id);
+      navigate('/kitchen/suggestions', {
+        state: { successMessage: 'Forslaget blev slettet.' },
+      });
+    } catch (error) {
+      setErrorMessage(error.message || 'Kunne ikke slette forslaget.');
+      setTimeout(() => setErrorMessage(null), 5000);
+    }
   };
 
   if (errorMessage) {
@@ -54,7 +67,11 @@ const KitchenSuggestionDetailPage = () => {
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
-          <SuggestionDetail suggestion={suggestion} handleEdit={handleEdit} />
+          <SuggestionDetail
+            suggestion={suggestion}
+            handleEdit={handleEdit}
+            handleDelete={handleDelete}
+          />
         </Card>
       </div>
     </div>

@@ -11,7 +11,6 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
 
   return (
     <div className={styles.container}>
-
       <button className={styles.backButton} onClick={() => navigate(-1)}>
         <FiArrowLeft />
         <span>Tilbage</span>
@@ -38,16 +37,18 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
 
       <div className={styles.group}>
         <div className={styles.metaGrid}>
-
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
-            <span className={styles.value}>{suggestion.station?.name ?? '—'}</span>
+            <span className={styles.value}>
+              {suggestion.station?.name ?? '—'}
+            </span>
           </div>
 
           <div className={styles.field}>
             <span className={styles.label}>Måluge</span>
             <span className={styles.value}>
-              Uge {suggestion.targetWeek} — {getWeekDateString(suggestion.targetYear, suggestion.targetWeek)}
+              Uge {suggestion.targetWeek} —{' '}
+              {getWeekDateString(suggestion.targetYear, suggestion.targetWeek)}
             </span>
           </div>
 
@@ -61,16 +62,19 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
           <div className={styles.field}>
             <span className={styles.label}>Vurderet af</span>
             <span className={styles.value}>
-              {suggestion.reviewedBy
-                ? `${suggestion.reviewedBy.firstName} ${suggestion.reviewedBy.lastName}`
-                : <span className={styles.muted}>Afventer</span>
-              }
+              {suggestion.reviewedBy ? (
+                `${suggestion.reviewedBy.firstName} ${suggestion.reviewedBy.lastName}`
+              ) : (
+                <span className={styles.muted}>Afventer</span>
+              )}
             </span>
           </div>
 
           <div className={styles.field}>
             <span className={styles.label}>Deadline</span>
-            <span className={`${styles.value} ${suggestion.isPastDeadline ? styles.overdue : ''}`}>
+            <span
+              className={`${styles.value} ${suggestion.isPastDeadline ? styles.overdue : ''}`}
+            >
               {formatDate(suggestion.deadline)}
               {suggestion.isPastDeadline && ' (overskredet)'}
             </span>
@@ -80,7 +84,6 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
             <span className={styles.label}>Oprettet</span>
             <span className={styles.value}>{suggestion.createdAt}</span>
           </div>
-
         </div>
       </div>
 
@@ -93,10 +96,19 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
 
       {suggestion.dishStatus === 'PENDING' && (
         <div className={styles.actions}>
-          <Button name="Rediger forslag" onClick={handleEdit} variant="primary" />
+          <Button
+            name="Rediger forslag"
+            onClick={handleEdit}
+            variant="primary"
+          />
+
+          <Button 
+          name="Slet forslag" 
+          onClick={() =>handleDelete(suggestion.id)} 
+          variant="danger" 
+          />
         </div>
       )}
-
     </div>
   );
 };
