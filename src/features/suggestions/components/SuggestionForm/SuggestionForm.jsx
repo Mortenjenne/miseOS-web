@@ -7,16 +7,32 @@ import AllergenSelector from '../../../../components/common/AllergenSelector/All
 import WeekSelector from '../../../../components/WeekSelector/WeekSelector';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validators';
+import { useAuth } from '../../../../context/AuthContext';
+
+const errorTranslations = {
+  'Deadline passed': 'Deadline er overskredet for den valgte uge.',
+};
+
+const getErrorMessage = (err) => {
+  const match = Object.keys(errorTranslations).find((key) =>
+    err.message?.includes(key),
+  );
+  return match ? errorTranslations[match] : 'Noget gik galt. Prøv igen.';
+};
 
 const SuggestionForm = ({ allergens, onSubmit }) => {
-  const [suggestion, setSuggestion] = useState({
+  const { user } = useAuth();
+
+  const emptyForm = {
     nameDA: '',
     descriptionDA: '',
-    stationId: '',
+    stationId: user.station.id,
     allergenIds: [],
     targetWeek: '',
     targetYear: '',
-  });
+  };
+
+  const [suggestion, setSuggestion] = useState(emptyForm);
 
   const [errors, setErrors] = useState({
     nameDA: false,
@@ -48,7 +64,7 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
       targetYear: year,
     }));
   };
- 
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -81,18 +97,11 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
     try {
       await onSubmit(suggestion);
       setSuccessMessage('Forslag sendt!');
-      setSuggestion({
-        nameDA: '',
-        descriptionDA: '',
-        stationId: '',
-        allergenIds: [],
-        targetWeek: '',
-        targetYear: '',
-      });
-      setTimeout(() => setSuccessMessage(null), 3000);
+      setSuggestion(emptyForm);
+      setTimeout(() => setSuccessMessage(null), 5000);
     } catch (err) {
-      setErrorMessage('Noget gik galt. Prøv igen.');
-      setTimeout(() => setErrorMessage(null), 5000);
+      setErrorMessage(getErrorMessage(err));
+      setTimeout(() => setErrorMessage(null), 10000);
     }
   };
 

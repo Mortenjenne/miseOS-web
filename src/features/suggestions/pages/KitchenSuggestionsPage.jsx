@@ -28,20 +28,13 @@ const KitchenSuggestionsPage = () => {
   }, []);
 
   const handleCreateSuggestion = async (suggestion) => {
-    try {
-      const data = await dishSuggestionService.create(suggestion);
-      console.log(data);
-      setSuggestion((prev) => [...prev, data]);
-    } catch (error) {
-      setErrorMessage(error);
-      setTimeout(() => setErrorMessage(null), 5000);
-      setErrorMessage(null);
-    }
+    const data = await dishSuggestionService.create(suggestion);
+    setSuggestion((prev) => [...prev, data]);
   };
 
-    const handleSeeMore = (id) => {
-      navigate(`/kitchen/suggestions/${id}`);
-  } 
+  const handleSeeMore = (id) => {
+    navigate(`/kitchen/suggestions/${id}`);
+  };
 
   return (
     <div className={styles.pageContainer}>
@@ -55,7 +48,7 @@ const KitchenSuggestionsPage = () => {
       <Notification type="error" message={errorMessage} />
 
       <div className={styles.contentWrapper}>
-        <Card variant='flat'>
+        <Card variant="flat">
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
@@ -65,11 +58,14 @@ const KitchenSuggestionsPage = () => {
           />
         </Card>
 
-        <Card variant='flat'>
+        <Card variant="flat">
           <div className={styles.cardHeader}>
             <h2>Dine seneste forslag</h2>
           </div>
-          <SuggestionList dishSuggestions={suggestions} handleSeeMore={handleSeeMore} />
+          <SuggestionList
+            dishSuggestions={suggestions}
+            handleSeeMore={handleSeeMore}
+          />
         </Card>
       </div>
     </div>
