@@ -1,12 +1,12 @@
 import styles from './KitchenSuggestionsPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import SuggestionForm from '../components/SuggestionForm/SuggestionForm';
-import SuggestionList from '../components/SuggestionList/SuggestionList';
-import Card from '../../../components/common/Card/Card';
-import dishSuggestionService from '../services/dishSuggestionService';
-import Notification from '../../../components/common/Notification/Notification';
-import useAllergens from '../../allergens/hooks/useAllergens';
+import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
+import SuggestionList from '../../components/SuggestionList/SuggestionList';
+import Card from '../../../../components/common/Card/Card';
+import dishSuggestionService from '../../services/dishSuggestionService';
+import Notification from '../../../../components/common/Notification/Notification';
+import useAllergens from '../../../allergens/hooks/useAllergens';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();

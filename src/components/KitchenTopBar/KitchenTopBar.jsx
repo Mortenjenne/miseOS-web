@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { FiBell, FiUser } from 'react-icons/fi';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuth } from '../../context/AuthContext';
 import Logo from '../common/Logo/Logo';
 import styles from './KitchenTopBar.module.css';
 
@@ -12,13 +12,14 @@ const roleTranslations = {
 
 const KitchenTopBar = () => {
   const { user } = useAuth();
-  const roleLabel = roleTranslations[user?.userRole] || user?.userRole;
+  const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
+  const roleLabel = roleTranslations[user.userRole] || role;
   const notificationCount = 2;
 
   return (
     <header className={styles.topBar}>
       <div className={styles.left}>
-        <Logo size="sm" />
+        <Logo size="md" />
       </div>
 
       <nav className={styles.nav}>
@@ -47,13 +48,10 @@ const KitchenTopBar = () => {
         </div>
 
         <NavLink to="/kitchen/profile" className={styles.profile}>
-          <div className={styles.avatar}>
-            {user?.firstName?.[0]}
-            {user?.lastName?.[0]}
-          </div>
+          <div className={styles.avatar}>{initials}</div>
           <div className={styles.profileInfo}>
             <span className={styles.name}>
-              {user?.firstName} {user?.lastName}
+              {user.firstName} {user.lastName}
             </span>
             <span className={styles.role}>{roleLabel}</span>
           </div>
