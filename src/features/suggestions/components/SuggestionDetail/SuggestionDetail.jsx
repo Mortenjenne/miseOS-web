@@ -1,50 +1,101 @@
 import styles from './SuggestionDetail.module.css';
 import Badge from '../../../../components/common/Badge/Badge';
 import Button from '../../../../components/common/Button/Button';
-import AllergenCard from '../../../../components/Menu/AllergenCard/AllergenCard';
-import { getWeekDateString } from '../../../../utils/dateHelpers';
+import AllergenPill from '../../../../components/common/AllergenPill/AllergenPill';
+import { getWeekDateString, formatDate } from '../../../../utils/dateHelpers';
+import { useNavigate } from 'react-router-dom';
+import { FiArrowLeft } from 'react-icons/fi';
 
 const SuggestionDetail = ({ suggestion, handleEdit }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className={styles.suggestionContainer}>
+    <div className={styles.container}>
 
-      <div className={styles.overview}>
-        <h1>{suggestion.nameDA}</h1>
-        <p>{suggestion.descriptionDA}</p>
-        <Badge status={suggestion.dishStatus} />
+      <button className={styles.backButton} onClick={() => navigate(-1)}>
+        <FiArrowLeft />
+        <span>Tilbage</span>
+      </button>
+
+      <div className={styles.header}>
+        <div className={styles.titleRow}>
+          <h1 className={styles.title}>{suggestion.nameDA}</h1>
+          <Badge status={suggestion.dishStatus} />
+        </div>
+        <p className={styles.description}>{suggestion.descriptionDA}</p>
       </div>
 
-      <div className={styles.allergenSection}>
-        <AllergenCard allergens={suggestion.allergens} />
+      {suggestion.allergens?.length > 0 && (
+        <div className={styles.group}>
+          <h3 className={styles.groupLabel}>Allergener</h3>
+          <div className={styles.allergenList}>
+            {suggestion.allergens.map((a) => (
+              <AllergenPill key={a.id} allergen={a} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className={styles.group}>
+        <div className={styles.metaGrid}>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Station</span>
+            <span className={styles.value}>{suggestion.station?.name ?? '—'}</span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Måluge</span>
+            <span className={styles.value}>
+              Uge {suggestion.targetWeek} — {getWeekDateString(suggestion.targetYear, suggestion.targetWeek)}
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Oprettet af</span>
+            <span className={styles.value}>
+              {suggestion.createdBy.firstName} {suggestion.createdBy.lastName}
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Vurderet af</span>
+            <span className={styles.value}>
+              {suggestion.reviewedBy
+                ? `${suggestion.reviewedBy.firstName} ${suggestion.reviewedBy.lastName}`
+                : <span className={styles.muted}>Afventer</span>
+              }
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Deadline</span>
+            <span className={`${styles.value} ${suggestion.isPastDeadline ? styles.overdue : ''}`}>
+              {formatDate(suggestion.deadline)}
+              {suggestion.isPastDeadline && ' (overskredet)'}
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Oprettet</span>
+            <span className={styles.value}>{suggestion.createdAt}</span>
+          </div>
+
+        </div>
       </div>
 
-      <div className={styles.userSection}>
-        <h2>Oprettet af</h2>
-        <span className={styles.userDetail}>
-          <p>{suggestion.createdBy.firstName}</p>
-          <p>{suggestion.createdBy.lastName}</p>
-        </span>
+      {suggestion.dishStatus === 'REJECTED' && suggestion.feedback && (
+        <div className={styles.group}>
+          <h3 className={styles.groupLabel}>Feedback</h3>
+          <p className={styles.feedbackText}>{suggestion.feedback}</p>
+        </div>
+      )}
 
-        <h2>Vurderet af</h2>
-        <span className={styles.userDetail}>
-          <p>{suggestion.reviewedBy.firstName}</p>
-          <p>{suggestion.reviewedBy.lastName}</p>
-        </span>
-      </div>
-
-      <div className={styles.dateInfo}>
-          <p>Forslag til uge: {suggestion.targetWeek}, {getWeekDateString(suggestion.targetWeek, suggestion.targetYear)}</p>
-          <p>Deadline: {suggestion.deadline}</p>
-          <p>Overskredet deadline: {suggestion.isPastDeadline}</p>
-          <p>Oprettet: {suggestion.createdAt}</p>
-          <p>Opdateret: {suggestion.updatedAt}</p>
-      </div>
-
-      <Button 
-      name='Rediger forslag'
-      onClick={handleEdit}
-      variant='primary' 
-      />
+      {suggestion.dishStatus === 'PENDING' && (
+        <div className={styles.actions}>
+          <Button name="Rediger forslag" onClick={handleEdit} variant="primary" />
+        </div>
+      )}
 
     </div>
   );

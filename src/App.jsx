@@ -10,6 +10,7 @@ import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionsPage';
+import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -38,6 +39,8 @@ function App() {
           <Route path="kitchen" element={<KitchenLayout />}>
             <Route index element={<MenuPage />} />
             <Route path="suggestions" element={<KitchenSuggestionsPage />} />
+            <Route path="suggestions/:id" element={<KitchenSuggestionDetailPage />} />
+            
             {/* <Route path="inspiration" element={<InspirationPage />} /> */}
             {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
             {/* <Route path="profile" element={<ProfilePage />} /> */}

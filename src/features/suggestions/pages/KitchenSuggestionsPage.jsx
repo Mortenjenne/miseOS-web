@@ -1,5 +1,6 @@
 import styles from './KitchenSuggestionsPage.module.css';
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import SuggestionForm from '../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../components/SuggestionList/SuggestionList';
 import Card from '../../../components/common/Card/Card';
@@ -8,6 +9,7 @@ import Notification from '../../../components/common/Notification/Notification';
 import useAllergens from '../../allergens/hooks/useAllergens';
 
 const KitchenSuggestionsPage = () => {
+  const navigate = useNavigate();
   const [suggestions, setSuggestion] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
   const { allergens, loading } = useAllergens();
@@ -31,10 +33,15 @@ const KitchenSuggestionsPage = () => {
       console.log(data);
       setSuggestion((prev) => [...prev, data]);
     } catch (error) {
-      setTimeout(() => setErrorMessage(error), 5000);
+      setErrorMessage(error);
+      setTimeout(() => setErrorMessage(null), 5000);
       setErrorMessage(null);
     }
   };
+
+    const handleSeeMore = (id) => {
+      navigate(`/kitchen/suggestions/${id}`);
+  } 
 
   return (
     <div className={styles.pageContainer}>
@@ -48,7 +55,7 @@ const KitchenSuggestionsPage = () => {
       <Notification type="error" message={errorMessage} />
 
       <div className={styles.contentWrapper}>
-        <Card>
+        <Card variant='flat'>
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
@@ -58,11 +65,11 @@ const KitchenSuggestionsPage = () => {
           />
         </Card>
 
-        <Card>
+        <Card variant='flat'>
           <div className={styles.cardHeader}>
             <h2>Dine seneste forslag</h2>
           </div>
-          <SuggestionList dishSuggestions={suggestions} />
+          <SuggestionList dishSuggestions={suggestions} handleSeeMore={handleSeeMore} />
         </Card>
       </div>
     </div>

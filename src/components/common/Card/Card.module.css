@@ -7,7 +7,12 @@
     transition: all 0.2s ease;
 }
 
-.card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+.default:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.flat:hover {
+  box-shadow: var(--shadow-sm);
+  transform: none;
 }
