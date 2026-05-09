@@ -1,13 +1,16 @@
 import styles from './SuggestionDetail.module.css';
+import { useState } from 'react';
 import Badge from '../../../../components/common/Badge/Badge';
 import Button from '../../../../components/common/Button/Button';
 import AllergenPill from '../../../../components/common/AllergenPill/AllergenPill';
 import { getWeekDateString, formatDate } from '../../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
+import ConfirmDialog from '../../../../components/common/ConfirmDialog/ConfirmDialog';
 
-const SuggestionDetail = ({ suggestion, handleEdit }) => {
+const SuggestionDetail = ({ suggestion, handleEdit, handleDelete }) => {
   const navigate = useNavigate();
+  const [showConfirm, setShowConfirm] = useState(false);
 
   return (
     <div className={styles.container}>
@@ -102,12 +105,20 @@ const SuggestionDetail = ({ suggestion, handleEdit }) => {
             variant="primary"
           />
 
-          <Button 
-          name="Slet forslag" 
-          onClick={() =>handleDelete(suggestion.id)} 
-          variant="danger" 
+          <Button
+            name="Slet forslag"
+            onClick={() => setShowConfirm(true)}
+            variant="danger"
           />
         </div>
+      )}
+
+      {showConfirm && (
+        <ConfirmDialog
+          message="Er du sikker på at du vil slette dette forslag?"
+          onConfirm={handleDelete}
+          onCancel={() => setShowConfirm(false)}
+        />
       )}
     </div>
   );

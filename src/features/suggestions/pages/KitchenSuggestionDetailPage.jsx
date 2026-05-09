@@ -5,7 +5,6 @@ import dishSuggestionService from '../services/dishSuggestionService';
 import SuggestionDetail from '../components/SuggestionDetail/SuggestionDetail';
 import Notification from '../../../components/common/Notification/Notification';
 import Card from '../../../components/common/Card/Card';
-import dishSuggestionService from '../services/dishSuggestionService';
 
 const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();
@@ -32,7 +31,7 @@ const KitchenSuggestionDetailPage = () => {
 
   const handleDelete = async () => {
     try {
-      await dishSuggestionService.delete(id);
+      await dishSuggestionService.remove(id);
       navigate('/kitchen/suggestions', {
         state: { successMessage: 'Forslaget blev slettet.' },
       });

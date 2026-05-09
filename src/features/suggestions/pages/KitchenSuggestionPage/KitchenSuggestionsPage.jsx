@@ -1,5 +1,5 @@
 import styles from './KitchenSuggestionsPage.module.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useNavigate } from 'react-router';
 import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
@@ -11,9 +11,8 @@ import useAllergens from '../../../allergens/hooks/useAllergens';
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
   const [suggestions, setSuggestion] = useState([]);
-  const [successMessage, setSuccessMessage] = useState(
-    location.state?.successMessage ?? null,
-  );
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(location.state?.successMessage ?? null,);
   const { allergens, loading } = useAllergens();
 
   useEffect(() => {
@@ -52,6 +51,7 @@ const KitchenSuggestionsPage = () => {
       </header>
 
       <Notification type="error" message={errorMessage} />
+      <Notification type="success" message={successMessage} />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
