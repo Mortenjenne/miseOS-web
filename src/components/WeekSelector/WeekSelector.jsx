@@ -8,6 +8,7 @@ const WeekSelector = ({
   onChange,
   required,
   hasError,
+  errorMessage,
   numberOfWeeks,
 }) => {
   const weeks = getUpcomingWeeks(numberOfWeeks);
@@ -44,6 +45,9 @@ const WeekSelector = ({
           ))}
         </select>
       </label>
+      {hasError && errorMessage && (
+        <span className={styles.errorText}>{errorMessage}</span>
+      )}
     </div>
   );
 };

@@ -7,18 +7,8 @@ import AllergenSelector from '../../../../components/common/AllergenSelector/All
 import WeekSelector from '../../../../components/WeekSelector/WeekSelector';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validators';
+import { mapError } from '../../../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
-
-const errorTranslations = {
-  'Deadline passed': 'Deadline er overskredet for den valgte uge.',
-};
-
-const getErrorMessage = (err) => {
-  const match = Object.keys(errorTranslations).find((key) =>
-    err.message?.includes(key),
-  );
-  return match ? errorTranslations[match] : 'Noget gik galt. Prøv igen.';
-};
 
 const SuggestionForm = ({ allergens, onSubmit }) => {
   const { user } = useAuth();
@@ -33,15 +23,15 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
   };
 
   const [suggestion, setSuggestion] = useState(emptyForm);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState(null);
 
   const [errors, setErrors] = useState({
-    nameDA: false,
-    descriptionDA: false,
-    targetWeek: false,
+    nameDA: '',
+    descriptionDA: '',
+    targetWeek: '',
+    general: '',
   });
-
-  const [errorMessage, setErrorMessage] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -68,48 +58,39 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const nameError = validateField('nameDA', suggestion.nameDA);
-    const descriptionError = validateField(
-      'descriptionDA',
-      suggestion.descriptionDA,
-    );
-
-    const weekError = !suggestion.targetWeek ? 'Vælg en uge' : '';
-
     const newErrors = {
-      nameDA: !!nameError,
-      descriptionDA: !!descriptionError,
-      targetWeek: !!weekError,
+      nameDA: validateField('nameDA', suggestion.nameDA),
+      descriptionDA: validateField('descriptionDA', suggestion.descriptionDA),
+      targetWeek: suggestion.targetWeek ? '' : 'Vælg en uge',
+      general: '',
     };
 
-    const firstMessage = nameError || descriptionError || weekError || null;
-
-    if (firstMessage) {
-      setErrors(newErrors);
-      setErrorMessage(firstMessage);
-      setSuccessMessage(null);
-      return;
-    }
-
-    setErrors({ nameDA: false, descriptionDA: false, targetWeek: false });
-    setErrorMessage(null);
+    setErrors(newErrors);
+    if (Object.values(newErrors).some(Boolean)) return;
 
     try {
+      setIsSubmitting(true);
       await onSubmit(suggestion);
-      setSuccessMessage('Forslag sendt!');
       setSuggestion(emptyForm);
-      setTimeout(() => setSuccessMessage(null), 5000);
-    } catch (err) {
-      setErrorMessage(getErrorMessage(err));
-      setTimeout(() => setErrorMessage(null), 10000);
+      setSuccessMessage('Forslag sendt!');
+      setTimeout(() => setSuccessMessage(null), 3000);
+    } catch (error) {
+      const message = mapError(error);
+
+      if (message.includes('Deadline')) {
+        setErrors((prev) => ({ ...prev, targetWeek: message }));
+      } else {
+        setErrors((prev) => ({ ...prev, general: message }));
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <>
-      <Notification message={errorMessage} type="error" />
+      {errors.general && <Notification message={errors.general} type="error" />}
       <Notification message={successMessage} type="success" />
-
       <FormLayout onSubmit={handleSubmit}>
         <Input
           label="Rettens titel"
@@ -118,7 +99,8 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
           value={suggestion.nameDA}
           onChange={handleChange}
           placeholder="Fx. Butter chicken"
-          hasError={errors.nameDA}
+          hasError={!!errors.nameDA}
+          errorMessage={errors.nameDA}
           required
         />
 
@@ -128,7 +110,8 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
           value={suggestion.descriptionDA}
           onChange={handleChange}
           placeholder="Fx: Cremet butter chicken med ris, stegt blomkål, sprøde cashewnødder og frisk koriander"
-          hasError={errors.descriptionDA}
+          hasError={!!errors.descriptionDA}
+          errorMessage={errors.descriptionDA}
           required
           maxLength={200}
         />
@@ -145,9 +128,15 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
           selectedWeek={suggestion.targetWeek}
           selectedYear={suggestion.targetYear}
           onChange={handleSelectedWeek}
+          hasError={!!errors.targetWeek}
+          errorMessage={errors.targetWeek}
         />
 
-        <Button type="submit" variant="primary" name="Send forslag" />
+        <Button
+          type="submit"
+          variant="primary"
+          name={isSubmitting ? 'Sender forslag....' : 'Send forslag'}
+        />
       </FormLayout>
     </>
   );

@@ -1,6 +1,6 @@
 import styles from './KitchenSuggestionsPage.module.css';
-import { useState, useEffect, use } from 'react';
-import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router';
 import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
 import Card from '../../../../components/common/Card/Card';
@@ -10,10 +10,15 @@ import useAllergens from '../../../allergens/hooks/useAllergens';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [suggestions, setSuggestion] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(location.state?.successMessage ?? null,);
-  const { allergens, loading } = useAllergens();
+  const [successMessage, setSuccessMessage] = useState(() => {
+    const msg = location.state?.successMessage ?? null;
+    if (msg) setTimeout(() => setSuccessMessage(null), 4000);
+    return msg;
+  });
+  const { allergens } = useAllergens();
 
   useEffect(() => {
     if (location.state?.successMessage) {
@@ -24,7 +29,7 @@ const KitchenSuggestionsPage = () => {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
-        setErrorMessage(error);
+        setErrorMessage(error.message || 'Kunne ikke hente forslag.');
         setTimeout(() => setErrorMessage(null), 5000);
       }
     };
