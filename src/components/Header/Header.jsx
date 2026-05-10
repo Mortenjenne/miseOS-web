@@ -18,7 +18,7 @@ const Header = () => {
             isActive ? styles.activeLink : styles.link
           }
         >
-          MENU
+          Menu
         </NavLink>
 
         <NavLink
@@ -33,7 +33,7 @@ const Header = () => {
 
       <div className={styles.actions}>
         <Link to="/login" className={styles.signInBtn}>
-          SIGN IN
+          Log ind
         </Link>
       </div>
     </header>
