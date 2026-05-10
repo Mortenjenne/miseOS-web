@@ -7,18 +7,37 @@ import Card from '../../../../components/common/Card/Card';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import Notification from '../../../../components/common/Notification/Notification';
 import useAllergens from '../../../allergens/hooks/useAllergens';
+import SearchFilterBar from '../../../../components/SearchFilterBar/SearchFilterBar';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { allergens } = useAllergens();
   const [suggestions, setSuggestion] = useState([]);
   const [errorMessage, setErrorMessage] = useState(null);
+
   const [successMessage, setSuccessMessage] = useState(() => {
     const msg = location.state?.successMessage ?? null;
     if (msg) setTimeout(() => setSuccessMessage(null), 4000);
     return msg;
   });
-  const { allergens } = useAllergens();
+
+  const [filter, setFilter] = useState({
+    status: 'ALL',
+    search: '',
+  });
+
+  const handleFilterChange = (key, value) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const filteredSuggestions = suggestions
+    .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
+    .filter((s) =>
+  s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
+  s.targetWeek.toString().includes(filter.search)
+)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   useEffect(() => {
     if (location.state?.successMessage) {
@@ -71,10 +90,13 @@ const KitchenSuggestionsPage = () => {
 
         <Card variant="flat">
           <div className={styles.cardHeader}>
-            <h2>Dine seneste forslag</h2>
+            <h2>Dine forslag</h2>
           </div>
+
+          <SearchFilterBar filter={filter} onChange={handleFilterChange} />
+
           <SuggestionList
-            dishSuggestions={suggestions}
+            dishSuggestions={filteredSuggestions}
             handleSeeMore={handleSeeMore}
           />
         </Card>
