@@ -21,9 +21,9 @@ const create = async (data) => {
   });
 };
 
-const update = async (data) => {
+const update = async (data, id) => {
   return await apiClient(`${RESOURCE}/${id}`, {
-    method: 'PATCH',
+    method: 'PUT',
     body: data,
   });
 };
