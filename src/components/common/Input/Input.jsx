@@ -1,4 +1,4 @@
-import classes from './Input.module.css';
+import styles from './Input.module.css';
 
 const Input = ({
   label,
@@ -9,11 +9,12 @@ const Input = ({
   placeholder = 'none',
   required,
   hasError,
+  errorMessage
 }) => {
   return (
-    <div className={classes.inputGroup}>
-      <label className={classes.labelWrapper}>
-        {label && <span className={classes.labelText}>{label}</span>}
+    <div className={styles.inputGroup}>
+      <label className={styles.labelWrapper}>
+        {label && <span className={styles.labelText}>{label}</span>}
 
         <input
           type={type}
@@ -22,11 +23,17 @@ const Input = ({
           onChange={onChange}
           required={required}
           placeholder={placeholder}
-          className={`${classes.inputField} ${
-            hasError ? classes.errorField : ''
+          className={`${styles.inputField} ${
+            hasError ? styles.errorField : ''
           }`}
         />
       </label>
+
+      {hasError && errorMessage && (
+        <span className={styles.errorText}>
+          {errorMessage}
+        </span>
+      )}
     </div>
   );
 };

@@ -8,6 +8,7 @@ const Textarea = ({
   placeholder = '',
   required,
   hasError,
+  errorMessage,
   maxLength,
 }) => {
   return (
@@ -33,6 +34,10 @@ const Textarea = ({
           </small>
         )}
       </label>
+
+      {hasError && errorMessage && (
+        <span className={styles.errorText}>{errorMessage}</span>
+      )}
     </div>
   );
 };

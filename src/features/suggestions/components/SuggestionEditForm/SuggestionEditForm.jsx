@@ -8,20 +8,26 @@ import Button from '../../../../components/common/Button/Button';
 import { validateField } from '../../../../utils/validators';
 import { useState } from 'react';
 
-const SuggestionEditForm = ({ suggestion, allergens, onSubmit, handleEdit }) => {
-  const [formData, setFormData] = useState({
-  nameDA: suggestion.nameDA,
-  descriptionDA: suggestion.descriptionDA,
-  allergenIds: suggestion.allergenIds || []
-});
+const SuggestionEditForm = ({
+  suggestion,
+  allergens,
+  onSubmit,
+  handleToggleEdit,
+}) => {
 
-  const [errors, setErrors] = useState({
-    nameDA: false,
-    descriptionDA: false,
+    
+  const [formData, setFormData] = useState({
+    nameDA: suggestion.nameDA,
+    descriptionDA: suggestion.descriptionDA,
+    allergenIds: suggestion.allergens?.map((a) => a.id) || [],
   });
 
-  const [errorMessage, setErrorMessage] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
+  const [errors, setErrors] = useState({
+    nameDA: '',
+    descriptionDA: '',
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -40,44 +46,28 @@ const SuggestionEditForm = ({ suggestion, allergens, onSubmit, handleEdit }) => 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const nameError = validateField('nameDA', formData.nameDA);
-    const descriptionError = validateField(
-      'descriptionDA',
-      formData.descriptionDA,
-    );
-
     const newErrors = {
-      nameDA: !!nameError,
-      descriptionDA: !!descriptionError,
+      nameDA: validateField('nameDA', formData.nameDA),
+      descriptionDA: validateField('descriptionDA', formData.descriptionDA),
     };
 
-    const firstMessage = nameError || descriptionError || null;
+    setErrors(newErrors);
 
-    if (firstMessage) {
-      setErrors(newErrors);
-      setErrorMessage(firstMessage);
-      setSuccessMessage(null);
-      return;
-    }
+    const hasErrors = Object.values(newErrors).some(Boolean);
 
-    setErrors({ nameDA: false, descriptionDA: false, targetWeek: false });
-    setErrorMessage(null);
+    if (hasErrors) return;
 
     try {
+      setIsSubmitting(true);
       await onSubmit(formData);
-      setSuccessMessage('Forslag opdateret!');
-      setTimeout(() => setSuccessMessage(null), 5000);
-    } catch (error) {
-      setErrorMessage(error.message || 'Kunne ikke opdatere forslaget.');
-      setTimeout(() => setErrorMessage(null), 10000);
+      handleToggleEdit();
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <>
-      <Notification message={errorMessage} type="error" />
-      <Notification message={successMessage} type="success" />
-
       <FormLayout onSubmit={handleSubmit}>
         <Input
           label="Rettens titel"
@@ -85,7 +75,8 @@ const SuggestionEditForm = ({ suggestion, allergens, onSubmit, handleEdit }) => 
           name="nameDA"
           value={formData.nameDA}
           onChange={handleChange}
-          hasError={errors.nameDA}
+          hasError={!!errors.nameDA}
+          errorMessage={errors.nameDA}
           required
         />
 
@@ -94,7 +85,8 @@ const SuggestionEditForm = ({ suggestion, allergens, onSubmit, handleEdit }) => 
           name="descriptionDA"
           value={formData.descriptionDA}
           onChange={handleChange}
-          hasError={errors.descriptionDA}
+          hasError={!!errors.descriptionDA}
+          errorMessage={errors.descriptionDA}
           required
           maxLength={200}
         />
@@ -104,10 +96,18 @@ const SuggestionEditForm = ({ suggestion, allergens, onSubmit, handleEdit }) => 
           selectedIds={formData.allergenIds}
           onToggle={handleToggleAllergen}
         />
-        
+
         <div className={styles.actions}>
-        <Button type="submit" variant="primary" name="Opdater forslag" />
-        <Button onClick={handleEdit} variant='highlight' name="Fortryd" />
+          <Button
+            type="submit"
+            variant="primary"
+            name={isSubmitting ? 'Opdaterer...' : 'Opdater forslag'}
+          />
+          <Button
+            onClick={handleToggleEdit}
+            variant="highlight"
+            name="Fortryd"
+          />
         </div>
       </FormLayout>
     </>

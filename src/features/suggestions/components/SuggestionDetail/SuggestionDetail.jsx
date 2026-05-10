@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import ConfirmDialog from '../../../../components/common/ConfirmDialog/ConfirmDialog';
 
-const SuggestionDetail = ({ suggestion, handleEdit, handleDelete }) => {
+const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
   const navigate = useNavigate();
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -101,7 +101,7 @@ const SuggestionDetail = ({ suggestion, handleEdit, handleDelete }) => {
         <div className={styles.actions}>
           <Button
             name="Rediger forslag"
-            onClick={handleEdit}
+            onClick={handleToggleEdit}
             variant="primary"
           />
 

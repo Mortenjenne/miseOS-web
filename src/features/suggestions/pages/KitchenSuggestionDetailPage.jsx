@@ -12,47 +12,72 @@ const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [suggestion, setSuggestion] = useState(null);
-  const { allergens } = useAllergens();
-  const [errorMessage, setErrorMessage] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [notification, setNotification] = useState(null);
+  const { allergens } = useAllergens();
 
   useEffect(() => {
     const fetchSuggestion = async () => {
       try {
         const data = await dishSuggestionService.getById(id);
+
         setSuggestion(data);
-        setIsEditing(false);
       } catch (error) {
-        setErrorMessage(error);
-        setTimeout(() => setErrorMessage(null), 5000);
+        showNotification('error', error.message || 'Kunne ikke hente forslag.');
       }
     };
+
     fetchSuggestion();
   }, [id]);
+
+  const showNotification = (type, message) => {
+    setNotification({ type, message });
+
+    setTimeout(() => {
+      setNotification(null);
+    }, 5000);
+  };
+
+  const handleToggleEdit = () => {
+    setIsEditing((prev) => !prev);
+  };
 
   const handleDelete = async () => {
     try {
       await dishSuggestionService.remove(id);
+
       navigate('/kitchen/suggestions', {
-        state: { successMessage: 'Forslaget blev slettet.' },
+        state: {
+          successMessage: 'Forslaget blev slettet.',
+        },
       });
     } catch (error) {
-      setErrorMessage(error.message || 'Kunne ikke slette forslaget.');
-      setTimeout(() => setErrorMessage(null), 5000);
+      showNotification(
+        'error',
+        error.message || 'Kunne ikke slette forslaget.',
+      );
     }
-  };
-
-  const handleEdit = () => {
-    setIsEditing((prev) => !prev);
   };
 
   const handleSubmit = async (formData) => {
     try {
-      const data = await dishSuggestionService.update(suggestion.id, formData);
-      setSuggestion(data);
+      const updatedSuggestion = await dishSuggestionService.update(
+        suggestion.id,
+        formData,
+      );
+
+      setSuggestion(updatedSuggestion);
+
+      showNotification('success', 'Forslag opdateret!');
+
+      setTimeout(() => {
+        setIsEditing(false);
+      }, 1000);
     } catch (error) {
-      setErrorMessage(error.message || 'Kunne ikke opdatere forslaget.');
-      setTimeout(() => setErrorMessage(null), 5000);
+      showNotification(
+        'error',
+        error.message || 'Kunne ikke opdatere forslaget.',
+      );
     }
   };
 
@@ -71,21 +96,23 @@ const KitchenSuggestionDetailPage = () => {
         <p className={styles.subtitle}>Detaljer og status for dit forslag</p>
       </header>
 
-      <Notification message={errorMessage} type="error" />
+      {notification && (
+        <Notification message={notification.message} type={notification.type} />
+      )}
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
           {isEditing ? (
             <SuggestionEditForm
               suggestion={suggestion}
-              onSubmit={handleSubmit}
-              handleEdit={handleEdit}
               allergens={allergens}
+              onSubmit={handleSubmit}
+              handleToggleEdit={handleToggleEdit}
             />
           ) : (
             <SuggestionDetail
               suggestion={suggestion}
-              handleEdit={handleEdit}
+              handleToggleEdit={handleToggleEdit}
               handleDelete={handleDelete}
             />
           )}
