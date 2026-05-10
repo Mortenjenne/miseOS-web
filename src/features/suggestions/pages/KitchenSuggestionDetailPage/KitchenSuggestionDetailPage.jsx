@@ -1,12 +1,12 @@
 import styles from './KitchenSuggestionDetailPage.module.css';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import dishSuggestionService from '../services/dishSuggestionService';
-import SuggestionDetail from '../components/SuggestionDetail/SuggestionDetail';
-import SuggestionEditForm from '../components/SuggestionEditForm/SuggestionEditForm';
-import Notification from '../../../components/common/Notification/Notification';
-import Card from '../../../components/common/Card/Card';
-import useAllergens from '../../allergens/hooks/useAllergens';
+import dishSuggestionService from '../../services/dishSuggestionService';
+import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
+import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
+import Notification from '../../../../components/common/Notification/Notification';
+import Card from '../../../../components/common/Card/Card';
+import useAllergens from '../../../allergens/hooks/useAllergens';
 
 const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();

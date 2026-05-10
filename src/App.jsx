@@ -10,7 +10,7 @@ import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
-import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage';
+import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
