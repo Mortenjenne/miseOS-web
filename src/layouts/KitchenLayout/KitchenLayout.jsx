@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext'
 import KitchenTopBar from '../../components/layout/KitchenTopBar/KitchenTopBar';
+import Footer from '../../components/layout/Footer/Footer';
 import styles from './KitchenLayout.module.css';
 import { useNotification } from '../../context/NotificationContext';
 import Notification from '../../components/common/Notification/Notification';
@@ -21,6 +22,7 @@ const KitchenLayout = () => {
         <Notification type={notification?.type} message={notification?.message} />
         <Outlet context={{ inspirations, setInspirations, hasGenerated, setHasGenerated, allergens }} />
       </main>
+      <Footer />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import styles from './KitchenSuggestionDetailPage.module.css';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
@@ -7,7 +7,7 @@ import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
 import Notification from '../../../../components/common/Notification/Notification';
 import Card from '../../../../components/common/Card/Card';
-import useAllergens from '../../../allergens/hooks/useAllergens';
+import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 
 const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();
@@ -15,7 +15,7 @@ const KitchenSuggestionDetailPage = () => {
   const [suggestion, setSuggestion] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const { notify } = useNotification();
-  const { allergens } = useAllergens();
+  const { allergens } = useOutletContext();
 
   useEffect(() => {
     const fetchSuggestion = async () => {
@@ -76,10 +76,10 @@ const KitchenSuggestionDetailPage = () => {
 
   return (
     <div className={styles.pageContainer}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Menuforslag</h1>
-        <p className={styles.subtitle}>Detaljer og status for dit forslag</p>
-      </header>
+      <PageHeader 
+      title='Menuforslag'
+      subtitle='Detaljer og status for dit forslag' 
+      />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">

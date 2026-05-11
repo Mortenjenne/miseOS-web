@@ -4,6 +4,7 @@ import { useNavigate, useLocation, useOutletContext } from 'react-router';
 import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
 import Card from '../../../../components/common/Card/Card';
+import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import { useNotification } from '../../../../context/NotificationContext';
@@ -62,12 +63,11 @@ const KitchenSuggestionsPage = () => {
 
   return (
     <div className={styles.pageContainer}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Menuforslag</h1>
-        <p className={styles.subtitle}>
-          Opret og følg status på dine indsendte retter
-        </p>
-      </header>
+
+      <PageHeader 
+      title='Menuforslag'
+      subtitle='Opret og følg status på dine indsendte retter' 
+      />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
