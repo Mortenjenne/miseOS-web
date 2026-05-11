@@ -14,6 +14,15 @@
   animation: slideIn 0.2s ease;
 }
 
+.inline {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  animation: none;
+  box-shadow: none;
+  margin-bottom: var(--spacing-sm);
+}
+
 @keyframes slideIn {
   from {
     opacity: 0;

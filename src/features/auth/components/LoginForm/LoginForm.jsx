@@ -22,33 +22,26 @@ const roleRoutes = {
 
 const LoginForm = () => {
   const { login: saveSession } = useAuth();
+  const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
-
   const [credentials, setCredentials] = useState({
     email: '',
     password: '',
   });
 
-  const [errorMessage, setErrorMessage] = useState(null);
-
   const handleLogin = async (event) => {
     event.preventDefault();
+    setErrorMessage(null);
 
     try {
       const data = await authService.login(credentials);
-      console.log(data);
-
       saveSession(data, data.token);
-
       const destination = roleRoutes[data.userRole] || '/';
-      console.log(destination);
       navigate(destination);
     } catch (error) {
-      console.log('Error message from server:', error.message);
       setErrorMessage(
         errorTranslations[error.message] || 'Der opstod en fejl ved login.',
       );
-      setTimeout(() => setErrorMessage(null), 5000);
     }
   };
 
@@ -62,8 +55,7 @@ const LoginForm = () => {
 
   return (
     <>
-      <Notification message={errorMessage} type="error" />
-
+      <Notification message={errorMessage} type="error" inline={true} />
       <FormLayout onSubmit={handleLogin}>
         <Input
           label="Email adresse"

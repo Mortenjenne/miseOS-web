@@ -38,13 +38,6 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  const handleUnauthorized = (error) => {
-    if (error.message === 'UNAUTHORIZED') {
-      logout();
-      setAuthMessage('Din session er udløbet. Log ind igen.');
-    }
-  };
-
   return (
     <AuthContext.Provider
       value={{ user, login, logout, authMessage, setAuthMessage }}
