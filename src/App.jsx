@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navigate } from 'react-router-dom';
+import { NotificationProvider } from './context/NotificationContext';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
@@ -19,6 +20,7 @@ const Takeaway = () => <h1>Takeaway Offers</h1>;
 function App() {
   return (
     <AuthProvider>
+      <NotificationProvider>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<MenuPage />} />
@@ -60,6 +62,7 @@ function App() {
           </Route>
         </Route>
       </Routes>
+      </NotificationProvider>
     </AuthProvider>
   );
 }
