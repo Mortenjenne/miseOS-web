@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { FiBell, FiUser } from 'react-icons/fi';
-import { useAuth } from '../../context/AuthContext';
-import Logo from '../common/Logo/Logo';
+import Logo from '../../common/Logo/Logo';
 import styles from './KitchenTopBar.module.css';
 
 const roleTranslations = {
@@ -10,8 +9,7 @@ const roleTranslations = {
   LINE_COOK: 'Kok',
 };
 
-const KitchenTopBar = () => {
-  const { user } = useAuth();
+const KitchenTopBar = ( {user} ) => {
   const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
   const roleLabel = roleTranslations[user.userRole] || role;
   const notificationCount = 2;

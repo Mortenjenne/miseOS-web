@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import Sidebar from "../../components/Sidebar/Sidebar";
+import Sidebar from "../../components//layout/Sidebar/Sidebar";
 import TopBar from "../../components/Dashboard/TopBar/TopBar";
 import styles from './AdminLayout.module.css';
 

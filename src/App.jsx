@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navigate } from 'react-router-dom';
 import { NotificationProvider } from './context/NotificationContext';
-import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import ProtectedRoute from './components/routes/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
@@ -13,7 +13,7 @@ import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
 import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
-import InspirationPage from './features/menu/pages/InspirationPage';
+import InspirationPage from './features/menu-inspirations/pages/InspirationPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 

@@ -3,7 +3,7 @@ import Textarea from '../../../../components/common/Input/Textarea';
 import Button from '../../../../components/common/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/common/AllergenSelector/AllergenSelector';
-import WeekSelector from '../../../../components/WeekSelector/WeekSelector';
+import WeekSelector from '../../../../components/forms/WeekSelector/WeekSelector';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validators';
 import { mapError } from '../../../../utils/errorMapper';

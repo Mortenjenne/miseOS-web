@@ -5,7 +5,7 @@ import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
 import Card from '../../../../components/common/Card/Card';
 import dishSuggestionService from '../../services/dishSuggestionService';
-import SearchFilterBar from '../../../../components/SearchFilterBar/SearchFilterBar';
+import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const KitchenSuggestionsPage = () => {

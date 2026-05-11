@@ -1,5 +1,5 @@
 import styles from './WeekSelector.module.css';
-import { getUpcomingWeeks } from '../../utils/dateHelpers';
+import { getUpcomingWeeks } from '../../../utils/dateHelpers';
 
 const WeekSelector = ({
   label,
