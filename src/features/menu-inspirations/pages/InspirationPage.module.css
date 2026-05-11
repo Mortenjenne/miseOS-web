@@ -6,21 +6,25 @@
   padding-bottom: var(--spacing-xxl);
 }
 
-.header {
-  text-align: center;
-  margin-bottom: var(--spacing-sm);
+.actionContainer {
+  display: flex;
+  justify-content: center;
   width: 100%;
+  margin-top: calc(var(--spacing-md) * -1);
+  margin-bottom: var(--spacing-sm);
 }
 
-.title {
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-text-primary);
-  margin: 0 0 8px 0;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 900px;
 }
 
-.subtitle {
-  color: var(--color-text-secondary);
-  font-size: var(--text-lg);
-  margin: 0;
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
