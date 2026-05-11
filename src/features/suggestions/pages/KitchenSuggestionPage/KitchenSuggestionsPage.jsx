@@ -14,6 +14,7 @@ const KitchenSuggestionsPage = () => {
   const { allergens } = useOutletContext();
   const { notify } = useNotification();
   const [suggestions, setSuggestion] = useState([]);
+  const prefill = location.state?.inspirationDish ?? null;
 
   const [filter, setFilter] = useState({
     status: 'ALL',
@@ -26,24 +27,24 @@ const KitchenSuggestionsPage = () => {
 
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
-    .filter((s) =>
-  s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
-  s.targetWeek.toString().includes(filter.search)
-)
+    .filter(
+      (s) =>
+        s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
+        s.targetWeek.toString().includes(filter.search),
+    )
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   useEffect(() => {
-      if (location.state?.successMessage) {
-    notify('success', location.state.successMessage);
-    window.history.replaceState({}, '');
-      }
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
     const fetchSuggestions = async () => {
       try {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
         notify(error.message || 'Kunne ikke hente forslag.');
-        setTimeout(() => setErrorMessage(null), 5000);
       }
     };
 
@@ -76,6 +77,7 @@ const KitchenSuggestionsPage = () => {
           <SuggestionForm
             allergens={allergens}
             onSubmit={handleCreateSuggestion}
+            prefill={prefill}
           />
         </Card>
 

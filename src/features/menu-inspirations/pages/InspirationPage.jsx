@@ -1,6 +1,7 @@
 import styles from './InspirationPage.module.css';
 import Button from '../../../components/common/Button/Button';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import inspirationService from '../services/inspirationService';
 import Notification from '../../../components/common/Notification/Notification';
 import StatusBar from '../components/StatusBar/StatusBar';
@@ -9,7 +10,9 @@ import PageHeader from '../../../components/layout/PageHeader/PageHeader';
 import { useOutletContext } from 'react-router';
 
 const InspirationPage = () => {
-  const { inspirations, setInspirations, hasGenerated, setHasGenerated } = useOutletContext();
+  const navigate = useNavigate();
+  const { inspirations, setInspirations, hasGenerated, setHasGenerated } =
+    useOutletContext();
   const [error, setError] = useState(null);
   const [statusMessages, setStatusMessages] = useState([]);
   const [statusQueue, setStatusQueue] = useState([]);
@@ -55,6 +58,13 @@ const InspirationPage = () => {
     });
   };
 
+  const handleCreateSuggestion = (dish) => {
+    console.log('Ramte her', dish)
+    navigate('/kitchen/suggestions', {
+      state: { inspirationDish: dish },
+    });
+  };
+
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -63,23 +73,18 @@ const InspirationPage = () => {
       />
 
       <div className={styles.actionContainer}>
-        {!hasGenerated && (
-          <Button
-            name={isStreaming ? 'Genererer forslag...' : 'Hent inspiration'}
-            onClick={handleShowSuggestions}
-            type="primary"
-            disabled={isStreaming}
-          />
-        )}
-
-        {hasGenerated && (
-          <Button
-            name={isStreaming ? 'Genererer forslag...' : 'Generér nye forslag'}
-            onClick={handleShowSuggestions}
-            variant="primary"
-            disabled={isStreaming}
-          />
-        )}
+        <Button
+          name={
+            isStreaming
+              ? 'Genererer forslag...'
+              : hasGenerated
+                ? 'Generér nye forslag'
+                : 'Hent inspiration'
+          }
+          onClick={handleShowSuggestions}
+          variant="primary"
+          disabled={isStreaming}
+        />
       </div>
 
       <Notification type="error" message={error} inline={true} />
@@ -92,7 +97,11 @@ const InspirationPage = () => {
 
       <div className={styles.grid}>
         {inspirations.map((dish, index) => (
-          <InspirationCard key={index} dish={dish} />
+          <InspirationCard
+            key={index}
+            dish={dish}
+            onClick={() => handleCreateSuggestion(dish)}
+          />
         ))}
       </div>
     </div>

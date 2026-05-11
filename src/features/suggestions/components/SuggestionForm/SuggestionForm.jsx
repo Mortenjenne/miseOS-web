@@ -10,13 +10,13 @@ import { mapError } from '../../../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';
 
-const SuggestionForm = ({ allergens, onSubmit }) => {
+const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
   const { user } = useAuth();
   const { notify } = useNotification();
 
   const emptyForm = {
-    nameDA: '',
-    descriptionDA: '',
+    nameDA: prefill?.nameDA ?? '',
+    descriptionDA: prefill?.descriptionDA ?? '',
     stationId: user.station.id,
     allergenIds: [],
     targetWeek: '',
