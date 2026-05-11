@@ -79,7 +79,7 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
       if (message.includes('Deadline')) {
         setErrors((prev) => ({ ...prev, targetWeek: message }));
       } else {
-        notify('error', message); 
+        notify('error', message);
       }
     } finally {
       setIsSubmitting(false);

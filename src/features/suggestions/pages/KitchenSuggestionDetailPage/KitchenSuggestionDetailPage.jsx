@@ -76,9 +76,9 @@ const KitchenSuggestionDetailPage = () => {
 
   return (
     <div className={styles.pageContainer}>
-      <PageHeader 
-      title='Menuforslag'
-      subtitle='Detaljer og status for dit forslag' 
+      <PageHeader
+        title="Menuforslag"
+        subtitle="Detaljer og status for dit forslag"
       />
 
       <div className={styles.contentWrapper}>

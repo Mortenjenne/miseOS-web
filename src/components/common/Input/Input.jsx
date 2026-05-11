@@ -9,7 +9,7 @@ const Input = ({
   placeholder = 'none',
   required,
   hasError,
-  errorMessage
+  errorMessage,
 }) => {
   return (
     <div className={styles.inputGroup}>
@@ -30,9 +30,7 @@ const Input = ({
       </label>
 
       {hasError && errorMessage && (
-        <span className={styles.errorText}>
-          {errorMessage}
-        </span>
+        <span className={styles.errorText}>{errorMessage}</span>
       )}
     </div>
   );

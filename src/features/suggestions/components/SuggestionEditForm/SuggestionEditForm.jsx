@@ -14,8 +14,6 @@ const SuggestionEditForm = ({
   onSubmit,
   handleToggleEdit,
 }) => {
-
-    
   const [formData, setFormData] = useState({
     nameDA: suggestion.nameDA,
     descriptionDA: suggestion.descriptionDA,

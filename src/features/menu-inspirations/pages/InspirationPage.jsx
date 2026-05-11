@@ -59,7 +59,7 @@ const InspirationPage = () => {
   };
 
   const handleCreateSuggestion = (dish) => {
-    console.log('Ramte her', dish)
+    console.log('Ramte her', dish);
     navigate('/kitchen/suggestions', {
       state: { inspirationDish: dish },
     });

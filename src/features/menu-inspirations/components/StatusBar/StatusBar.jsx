@@ -7,11 +7,15 @@ const StatusBar = ({ messages, isWorking }) => {
       {messages.map((msg, index) => {
         const isLast = index === messages.length - 1;
         return (
-          <div key={index} className={`${styles.item} ${isLast && isWorking ? styles.active : styles.done}`}>
-            {isLast && isWorking
-              ? <FiLoader className={styles.spinner} />
-              : <FiCheck className={styles.check} />
-            }
+          <div
+            key={index}
+            className={`${styles.item} ${isLast && isWorking ? styles.active : styles.done}`}
+          >
+            {isLast && isWorking ? (
+              <FiLoader className={styles.spinner} />
+            ) : (
+              <FiCheck className={styles.check} />
+            )}
             <span>{msg}</span>
           </div>
         );
