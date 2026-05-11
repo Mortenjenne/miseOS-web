@@ -8,12 +8,23 @@
     box-shadow: var(--shadow-sm);
     transition: all 0.2s ease;
     height: 100%;
+    cursor: pointer;
 }
 
 .card:hover {
     box-shadow: var(--shadow-md);
     border-color: var(--color-primary);
     transform: translateY(-2px);
+}
+
+.card:hover .arrow {
+    transform: translateX(4px);
+    color: var(--color-primary);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
 }
 
 .title {
@@ -27,5 +38,24 @@
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     line-height: 1.5;
-    margin: 0;
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+    margin-top: auto; 
+}
+
+.card:hover .action {
+    color: var(--color-primary);
+}
+
+.arrow {
+    transition: transform 0.2s ease, color 0.2s ease;
 }

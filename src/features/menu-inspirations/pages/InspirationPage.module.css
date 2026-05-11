@@ -10,8 +10,7 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-top: calc(var(--spacing-md) * -1);
-  margin-bottom: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
 }
 
 .grid {

@@ -59,7 +59,7 @@ const InspirationPage = () => {
     <div className={styles.pageContainer}>
       <PageHeader
         title="Menu Inspiration"
-        subtitle="Få AI-genereret inspiration til den kommende uges menu baseret på vejr og sæson."
+        subtitle="Få AI-genererede menuidéer baseret på vejr, sæson og dit køkken"
       />
 
       <div className={styles.actionContainer}>
