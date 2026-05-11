@@ -1,6 +1,7 @@
 import styles from './KitchenSuggestionDetailPage.module.css';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
@@ -13,30 +14,21 @@ const KitchenSuggestionDetailPage = () => {
   const navigate = useNavigate();
   const [suggestion, setSuggestion] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [notification, setNotification] = useState(null);
+  const { notify } = useNotification();
   const { allergens } = useAllergens();
 
   useEffect(() => {
     const fetchSuggestion = async () => {
       try {
         const data = await dishSuggestionService.getById(id);
-
         setSuggestion(data);
       } catch (error) {
-        showNotification('error', error.message || 'Kunne ikke hente forslag.');
+        notify('error', error.message || 'Kunne ikke hente forslag.');
       }
     };
 
     fetchSuggestion();
   }, [id]);
-
-  const showNotification = (type, message) => {
-    setNotification({ type, message });
-
-    setTimeout(() => {
-      setNotification(null);
-    }, 5000);
-  };
 
   const handleToggleEdit = () => {
     setIsEditing((prev) => !prev);
@@ -52,10 +44,7 @@ const KitchenSuggestionDetailPage = () => {
         },
       });
     } catch (error) {
-      showNotification(
-        'error',
-        error.message || 'Kunne ikke slette forslaget.',
-      );
+      notify('error', error.message || 'Kunne ikke slette forslaget.');
     }
   };
 
@@ -67,17 +56,13 @@ const KitchenSuggestionDetailPage = () => {
       );
 
       setSuggestion(updatedSuggestion);
-
-      showNotification('success', 'Forslag opdateret!');
+      notify('success', 'Forslag opdateret!');
 
       setTimeout(() => {
         setIsEditing(false);
       }, 1000);
     } catch (error) {
-      showNotification(
-        'error',
-        error.message || 'Kunne ikke opdatere forslaget.',
-      );
+      notify('error', error.message || 'Kunne ikke opdatere forslaget.');
     }
   };
 
@@ -95,10 +80,6 @@ const KitchenSuggestionDetailPage = () => {
         <h1 className={styles.title}>Menuforslag</h1>
         <p className={styles.subtitle}>Detaljer og status for dit forslag</p>
       </header>
-
-      {notification && (
-        <Notification message={notification.message} type={notification.type} />
-      )}
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">

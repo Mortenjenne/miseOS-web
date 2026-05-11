@@ -5,7 +5,7 @@ const NotificationContext = createContext(null);
 export const NotificationProvider = ( {children} ) => {
     const [notification, setNotification] = useState(null);
 
-    const notify = (type, message, duration = 4000) => {
+    const notify = (type, message, duration = 6000) => {
         setNotification({ type, message});
         setTimeout(() => setNotification(null), duration);
     };

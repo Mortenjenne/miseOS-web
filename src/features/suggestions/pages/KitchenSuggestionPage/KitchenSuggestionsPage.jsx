@@ -1,26 +1,19 @@
 import styles from './KitchenSuggestionsPage.module.css';
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router';
+import { useNavigate, useLocation, useOutletContext } from 'react-router';
 import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
 import Card from '../../../../components/common/Card/Card';
 import dishSuggestionService from '../../services/dishSuggestionService';
-import Notification from '../../../../components/common/Notification/Notification';
-import useAllergens from '../../../allergens/hooks/useAllergens';
 import SearchFilterBar from '../../../../components/SearchFilterBar/SearchFilterBar';
+import { useNotification } from '../../../../context/NotificationContext';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { allergens } = useAllergens();
+  const { allergens } = useOutletContext();
+  const { notify } = useNotification();
   const [suggestions, setSuggestion] = useState([]);
-  const [errorMessage, setErrorMessage] = useState(null);
-
-  const [successMessage, setSuccessMessage] = useState(() => {
-    const msg = location.state?.successMessage ?? null;
-    if (msg) setTimeout(() => setSuccessMessage(null), 4000);
-    return msg;
-  });
 
   const [filter, setFilter] = useState({
     status: 'ALL',
@@ -40,15 +33,16 @@ const KitchenSuggestionsPage = () => {
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   useEffect(() => {
-    if (location.state?.successMessage) {
-      window.history.replaceState({}, '');
-    }
+      if (location.state?.successMessage) {
+    notify('success', location.state.successMessage);
+    window.history.replaceState({}, '');
+      }
     const fetchSuggestions = async () => {
       try {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
-        setErrorMessage(error.message || 'Kunne ikke hente forslag.');
+        notify(error.message || 'Kunne ikke hente forslag.');
         setTimeout(() => setErrorMessage(null), 5000);
       }
     };
@@ -73,9 +67,6 @@ const KitchenSuggestionsPage = () => {
           Opret og følg status på dine indsendte retter
         </p>
       </header>
-
-      <Notification type="error" message={errorMessage} />
-      <Notification type="success" message={successMessage} />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">

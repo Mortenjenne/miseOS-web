@@ -1,6 +1,5 @@
 import Input from '../../../../components/common/Input/Input';
 import Textarea from '../../../../components/common/Input/Textarea';
-import Notification from '../../../../components/common/Notification/Notification';
 import Button from '../../../../components/common/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/common/AllergenSelector/AllergenSelector';
@@ -9,9 +8,11 @@ import { useState } from 'react';
 import { validateField } from '../../../../utils/validators';
 import { mapError } from '../../../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
+import { useNotification } from '../../../../context/NotificationContext';
 
 const SuggestionForm = ({ allergens, onSubmit }) => {
   const { user } = useAuth();
+  const { notify } = useNotification();
 
   const emptyForm = {
     nameDA: '',
@@ -24,7 +25,6 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
 
   const [suggestion, setSuggestion] = useState(emptyForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(null);
 
   const [errors, setErrors] = useState({
     nameDA: '',
@@ -72,15 +72,14 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
       setIsSubmitting(true);
       await onSubmit(suggestion);
       setSuggestion(emptyForm);
-      setSuccessMessage('Forslag sendt!');
-      setTimeout(() => setSuccessMessage(null), 3000);
+      notify('success', 'Forslag sendt!');
     } catch (error) {
       const message = mapError(error);
 
       if (message.includes('Deadline')) {
         setErrors((prev) => ({ ...prev, targetWeek: message }));
       } else {
-        setErrors((prev) => ({ ...prev, general: message }));
+        notify('error', message); 
       }
     } finally {
       setIsSubmitting(false);
@@ -89,8 +88,6 @@ const SuggestionForm = ({ allergens, onSubmit }) => {
 
   return (
     <>
-      {errors.general && <Notification message={errors.general} type="error" />}
-      <Notification message={successMessage} type="success" />
       <FormLayout onSubmit={handleSubmit}>
         <Input
           label="Rettens titel"
