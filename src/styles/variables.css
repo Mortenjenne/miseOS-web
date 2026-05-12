@@ -3,7 +3,8 @@
     /* Colors: Layout  */
     --color-bg-main: #f5f5f4; 
     --color-bg-surface: #ffffff;
-    --color-bg-section: #f8f7f4;   
+    --color-bg-section: #f8f7f4;
+    --color-bg-muted: #f1f0ee;   
     
     /*  Colors: Brand & Actions */
     --color-primary: #84A05A; 
@@ -63,6 +64,9 @@
 
     /* HEADER */
     --header-height: 72px;
+
+    /* Container */
+    --container-max-width: 1440px;
 }
 
 /* GLOBAL RESETS & BASE STYLES*/

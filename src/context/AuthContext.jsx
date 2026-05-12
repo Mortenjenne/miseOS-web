@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const handleUnauthorized = () => {
-      logout();
+      logOut();
       setAuthMessage('Din session er udløbet. Log ind igen.');
       navigate('/login');
     };
@@ -32,15 +32,16 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
-  const logout = () => {
+  const logOut = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
+    navigate('/');
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, login, logout, authMessage, setAuthMessage }}
+      value={{ user, login, logOut, authMessage, setAuthMessage }}
     >
       {children}
     </AuthContext.Provider>

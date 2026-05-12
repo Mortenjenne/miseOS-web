@@ -1,40 +1,70 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { FiMenu, FiX } from 'react-icons/fi';
 import styles from './Header.module.css';
+import LogIn from '../Login/Login';
+import LogOut from '../LogOut/Logout';
 import Logo from '../../common/Logo/Logo';
+import { useAuth } from '../../../context/AuthContext';
 
 const Header = () => {
+  const { user, logOut } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <header className={styles.header}>
-      <div className={styles.logoContainer}>
-        <Link to="/">
-          <Logo size="md" />
-        </Link>
-      </div>
+      <div className={styles.headerInner}>
+        <div className={styles.logoContainer}>
+          <Link to="/" onClick={closeMenu}>
+            <Logo size="md" />
+          </Link>
+        </div>
 
-      <nav className={styles.nav}>
-        <NavLink
-          to="/menu"
-          className={({ isActive }) =>
-            isActive ? styles.activeLink : styles.link
-          }
+        <button
+          className={styles.burgerBtn}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
-          Menu
-        </NavLink>
+          {isMenuOpen ? <FiX /> : <FiMenu />}
+        </button>
 
-        <NavLink
-          to="/takeaway"
-          className={({ isActive }) =>
-            isActive ? styles.activeLink : styles.link
-          }
+        <div
+          className={`${styles.menuContainer} ${isMenuOpen ? styles.menuOpen : ''}`}
         >
-          TakeAway
-        </NavLink>
-      </nav>
+          <nav className={styles.nav}>
+            <NavLink
+              to="/menu"
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                isActive ? styles.activeLink : styles.link
+              }
+            >
+              Menu
+            </NavLink>
 
-      <div className={styles.actions}>
-        <Link to="/login" className={styles.signInBtn}>
-          Log ind
-        </Link>
+            <NavLink
+              to="/takeaway"
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                isActive ? styles.activeLink : styles.link
+              }
+            >
+              TakeAway
+            </NavLink>
+          </nav>
+
+          <div className={styles.actions}>
+            {user ? (
+              <div onClick={closeMenu}>
+                <LogOut onLogOut={logOut} />
+              </div>
+            ) : (
+              <div onClick={closeMenu}>
+                <LogIn to="/login" />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );
