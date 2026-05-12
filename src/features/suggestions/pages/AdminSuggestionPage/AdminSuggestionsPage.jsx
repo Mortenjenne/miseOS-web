@@ -1,6 +1,7 @@
 import styles from './AdminSuggestionPage.module.css';
+import SuggestionsTabel from '../../components/SuggestionsTabel/SuggestionsTabel';
 
-const AdminSuggestionPage = () => {
+const AdminSuggestionPage = ( {suggestions} ) => {
   return (
     <div className={styles.pageContainer}>
       <header className={styles.header}>
@@ -10,6 +11,8 @@ const AdminSuggestionPage = () => {
         </p>
         <p className={styles.subtitle}>Den kommende uge er: 12</p>
       </header>
+
+      <SuggestionsTabel suggestions={suggestions} />
 
     </div>
   );
