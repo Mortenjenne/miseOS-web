@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
-import styles from './Header.module.css';
+import styles from './PublicHeader.module.css';
 import LogIn from '../Login/Login';
 import LogOut from '../LogOut/Logout';
 import Logo from '../../common/Logo/Logo';
 import { useAuth } from '../../../context/AuthContext';
 
-const Header = () => {
+const PublicHeader = () => {
   const { user, logOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
@@ -70,4 +70,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default PublicHeader;

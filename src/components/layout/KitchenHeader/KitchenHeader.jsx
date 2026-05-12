@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import Logo from '../../common/Logo/Logo';
 import LogOut from '../LogOut/Logout';
-import styles from './KitchenTopBar.module.css';
+import styles from './KitchenHeader.module.css';
 
 const roleTranslations = {
   HEAD_CHEF: 'Køkkenchef',
