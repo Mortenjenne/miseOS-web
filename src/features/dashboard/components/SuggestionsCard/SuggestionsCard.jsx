@@ -1,8 +1,8 @@
-import styles from '../DashboardCards.module.css';
-import Card from '../../common/Card/Card';
-import Badge from '../../common/Badge/Badge';
-import Button from '../../common/Button/Button';
-import SeeAllLink from '../../common/SeeAllLink/SeeAllLink';
+import styles from '../shared/DashboardCards.module.css';
+import Card from '../../../../components/common/Card/Card';
+import Badge from '../../../../components/common/Badge/Badge';
+import Button from '../../../../components/common/Button/Button';
+import SeeAllLink from '../../../../components/common/SeeAllLink/SeeAllLink';
 
 const SuggestionsCard = ( {cols} ) => {
   const suggestions = [

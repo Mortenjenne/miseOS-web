@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { useState } from 'react';
 import Sidebar from "../../components//layout/Sidebar/Sidebar";
-import TopBar from "../../components/Dashboard/TopBar/TopBar";
+import AdminTopBar from "../../components/layout/AdminTopBar/AdminTopBar";
 import styles from './AdminLayout.module.css';
 
 const AdminLayout = () => {
@@ -11,7 +11,7 @@ const AdminLayout = () => {
     <main className={styles.container}>
       <Sidebar />
       <div className={styles.mainArea}>
-        <TopBar />
+        <AdminTopBar />
         <div className={styles.pageContent}>
           <Outlet context={{inspirations, setInspirations, hasGenerated, setHasGenerated}} />
         </div>

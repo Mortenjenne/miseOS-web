@@ -1,4 +1,4 @@
-import styles from './TopBar.module.css';
+import styles from './AdminTopBar.module.css';
 import { FiBell } from 'react-icons/fi';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
@@ -15,7 +15,7 @@ const routeLabels = {
   '/dashboard/ugemenuer': 'Ugemenuer',
 };
 
-const TopBar = () => {
+const AdminTopBar = () => {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const notificationCount = 3; 
@@ -68,4 +68,4 @@ const TopBar = () => {
   );
 };
 
-export default TopBar;
+export default AdminTopBar;

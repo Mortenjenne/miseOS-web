@@ -10,7 +10,7 @@ import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import LoginPage from './features/auth/pages/Login/LoginPage';
 import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
-import DashboardPage from './pages/Dashboard/DashboardPage';
+import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
 import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
 import AdminSuggestionPage from './features/suggestions/pages/AdminSuggestionPage/AdminSuggestionsPage';

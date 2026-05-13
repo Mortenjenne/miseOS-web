@@ -1,9 +1,9 @@
 import styles from './DashboardPage.module.css';
-import StatCard from '../../components/Dashboard/StatCard/StatCard';
-import RequestsCard from '../../components/Dashboard/RequestsCard/RequestsCard'
-import SuggestionsCard from '../../components/Dashboard/SuggestionsCard/SuggestionsCard';
-import TakeawayCard from '../../components/Dashboard/TakeAwayCard/TakeAwayCard';
-import MenuStatusCard from '../../components/Dashboard/MenuStatusCard/MenuStatusCard';
+import StatCard from '../components/StatCard/StatCard';
+import RequestsCard from '../components/RequestsCard/RequestsCard'
+import SuggestionsCard from '../components/SuggestionsCard/SuggestionsCard';
+import TakeawayCard from '../components/TakeAwayCard/TakeAwayCard';
+import MenuStatusCard from '../components/MenuStatusCard/MenuStatusCard';
 
 const DashboardPage = () => {
   return (

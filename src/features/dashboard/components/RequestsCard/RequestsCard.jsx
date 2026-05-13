@@ -1,10 +1,10 @@
 import styles from './RequestsCard.module.css';
-import cardStyles from '../DashboardCards.module.css';
-import Card from '../../common/Card/Card';
-import Button from '../../common/Button/Button';
-import Badge from '../../common/Badge/Badge';
+import cardStyles from '../shared/DashboardCards.module.css';
+import Card from '../../../../components/common/Card/Card';
+import Button from '../../../../components/common/Button/Button';
+import Badge from '../../../../components/common/Badge/Badge';
 import { Link } from 'react-router-dom';
-import SeeAllLink from '../../common/SeeAllLink/SeeAllLink';
+import SeeAllLink from '../../../../components/common/SeeAllLink/SeeAllLink';
 
 const RequestsCard = ( {cols} ) => {
   return (
