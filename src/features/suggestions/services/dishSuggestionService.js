@@ -2,9 +2,9 @@ import apiClient from '../../../services/apiClient';
 
 const RESOURCE = '/dish-suggestions';
 
-const getAll = (params = {}) => {
-  const queryString = getQueryParams();
-  return apiClient(`/dish-suggestions${queryString ? `?${queryString}` : ''}`);
+const getAll = async (params = {}) => {
+  const queryString = getQueryParams(params);
+  return await apiClient(`/dish-suggestions${queryString ? `?${queryString}` : ''}`);
 };
 
 const getById = async (id) => {
@@ -36,15 +36,22 @@ const remove = async (id) => {
 };
 
 const removeAllergen = async (suggestionId, allergenId) => {
-  return await apiClient(`${RESOURCE}/${suggestionId}/allergens/${allergenId}`);
+  return await apiClient(`${RESOURCE}/${suggestionId}/allergens/${allergenId}`, {
+    method: 'PATCH',
+  });
 };
 
 const approveSuggestion = async (id) => {
-  return await apiClient(`${RESOURCE}/${id}/approve`);
+  return await apiClient(`${RESOURCE}/${id}/approve`, {
+    method: 'PATCH',
+  });
 };
 
-const rejectSuggestion = async (id) => {
-  return await apiClient(`${RESOURCE}/${id}/reject`);
+const rejectSuggestion = async (id, feedback) => {
+  return await apiClient(`${RESOURCE}/${id}/reject`, {
+    method: 'PATCH',
+    body: { feedback },
+  });
 };
 
 const getQueryParams = (params) => {
@@ -61,6 +68,9 @@ const getQueryParams = (params) => {
   }
   if (params.stationId) {
     query.append('stationId', params.stationId);
+  }
+    if (params.orderBy) {
+    query.append('orderBy', params.orderBy);
   }
 
   return query.toString();

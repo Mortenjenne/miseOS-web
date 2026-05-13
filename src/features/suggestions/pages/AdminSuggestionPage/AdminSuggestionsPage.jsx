@@ -1,5 +1,5 @@
 import styles from './AdminSuggestionPage.module.css';
-import SuggestionsTabel from '../../components/SuggestionsTabel/SuggestionsTabel';
+import SuggestionsTabel from '../../components/SuggestionsTable/SuggestionsTabel';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
@@ -9,14 +9,16 @@ import { useNavigate } from 'react-router';
 const AdminSuggestionPage = () => {
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { navigate } = useNavigate();
+  const navigate = useNavigate();
   const { notify } = useNotification();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
       try {
-        const data = await dishSuggestionService.getAll();
-        console.log(data);
+        const data = await dishSuggestionService.getAll({
+          status: 'PENDING',
+          orderBy: 'station'
+         });
         setSuggestions(data);
       } catch (error) {
         notify(
@@ -31,7 +33,11 @@ const AdminSuggestionPage = () => {
     fetchSuggestions();
   }, []);
 
-  console.log(suggestions);
+  const handleOnView = (id) => {
+    navigate(`/admin/dish-suggestions/${id}`);
+  }
+
+  
   if (isLoading) return <p>Henter forslag...</p>;
 
   return (
@@ -42,7 +48,10 @@ const AdminSuggestionPage = () => {
       />
       <p>Den kommende uge er: 12</p>
 
-      <SuggestionsTabel suggestions={suggestions} />
+      <SuggestionsTabel 
+      suggestions={suggestions}
+      onView={handleOnView} 
+      />
     </div>
   );
 };

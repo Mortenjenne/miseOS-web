@@ -1,8 +1,8 @@
-import styles from './SuggestionsTabel.module.css';
+import styles from './SuggestionsTable.module.css';
 import Badge from '../../../../components/common/Badge/Badge';
 import { FiEye } from 'react-icons/fi';
 
-const SuggestionsTabel = ({ suggestions }) => {
+const SuggestionsTable = ({ suggestions, onView }) => {
   return (
     <div>
       <table>
@@ -18,7 +18,11 @@ const SuggestionsTabel = ({ suggestions }) => {
         </thead>
         <tbody>
           {suggestions.map((suggestion) => (
-            <SuggestionRow key={suggestion.id} suggestion={suggestion} />
+            <SuggestionRow 
+            key={suggestion.id} 
+            suggestion={suggestion}
+            onView={onView} 
+            />
           ))}
         </tbody>
       </table>
@@ -26,7 +30,7 @@ const SuggestionsTabel = ({ suggestions }) => {
   );
 };
 
-const SuggestionRow = ({ suggestion }) => {
+const SuggestionRow = ({ suggestion, onView }) => {
   return (
     <tr>
       <td>{suggestion.nameDA}</td>
@@ -37,10 +41,12 @@ const SuggestionRow = ({ suggestion }) => {
         <Badge status={suggestion.dishStatus} />
       </td>
       <td>
+        <button onClick={() => onView(suggestion.id)}>
         <FiEye />
+        </button>
       </td>
     </tr>
   );
 };
 
-export default SuggestionsTabel;
+export default SuggestionsTable;
