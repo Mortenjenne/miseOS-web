@@ -2,8 +2,9 @@ import apiClient from '../../../services/apiClient';
 
 const RESOURCE = '/dish-suggestions';
 
-const getAll = async () => {
-  return await apiClient(RESOURCE);
+const getAll = (params = {}) => {
+  const queryString = getQueryParams();
+  return apiClient(`/dish-suggestions${queryString ? `?${queryString}` : ''}`);
 };
 
 const getById = async (id) => {
@@ -44,6 +45,25 @@ const approveSuggestion = async (id) => {
 
 const rejectSuggestion = async (id) => {
   return await apiClient(`${RESOURCE}/${id}/reject`);
+};
+
+const getQueryParams = (params) => {
+  const query = new URLSearchParams();
+
+  if (params.status) {
+    query.append('status', params.status);
+  }
+  if (params.week) {
+    query.append('week', params.week);
+  }
+  if (params.year) {
+    query.append('year', params.year);
+  }
+  if (params.stationId) {
+    query.append('stationId', params.stationId);
+  }
+
+  return query.toString();
 };
 
 export default {

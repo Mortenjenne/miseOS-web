@@ -4,19 +4,27 @@ import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
+import { useNavigate } from 'react-router';
 
 const AdminSuggestionPage = () => {
   const [suggestions, setSuggestions] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const { navigate } = useNavigate();
   const { notify } = useNotification();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
       try {
         const data = await dishSuggestionService.getAll();
-        console.log(data)
+        console.log(data);
         setSuggestions(data);
       } catch (error) {
-        notify('error', error || 'Noget gik galt ved hentning af forslag');
+        notify(
+          'error',
+          error.message || 'Noget gik galt ved hentning af forslag.',
+        );
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -24,12 +32,7 @@ const AdminSuggestionPage = () => {
   }, []);
 
   console.log(suggestions);
-
-  if(!suggestions) {
-    return (
-      <p>Henter forslag...</p>
-    )
-  }
+  if (isLoading) return <p>Henter forslag...</p>;
 
   return (
     <div className={styles.pageContainer}>
