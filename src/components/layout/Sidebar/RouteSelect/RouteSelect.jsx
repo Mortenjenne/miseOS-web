@@ -32,13 +32,13 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route
-        to="/dish-suggestions"
+        to="/admin/dish-suggestions"
         title="Forslag"
         Icon={FiZap}
         collapsed={collapsed}
       />
       <Route
-        to="/menu-inspirations"
+        to="/admin/menu-inspirations"
         title="Inspiration"
         Icon={FiCompass}
         collapsed={collapsed}

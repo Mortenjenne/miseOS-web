@@ -13,6 +13,7 @@ import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
 import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
+import AdminSuggestionPage from './features/suggestions/pages/AdminSuggestionPage/AdminSuggestionsPage';
 import InspirationPage from './features/menu-inspirations/pages/InspirationPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
@@ -38,6 +39,8 @@ function App() {
         >
           <Route element={<AdminLayout />}>
             <Route path="admin/dashboard" element={<DashboardPage />} />
+            <Route path="admin/dish-suggestions" element={<AdminSuggestionPage />} />
+            <Route path='admin/menu-inspirations' element={<InspirationPage />} />
           </Route>
         </Route>
 

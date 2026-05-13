@@ -7,12 +7,14 @@ const SuggestionsTabel = ({ suggestions }) => {
     <div>
       <table>
         <thead>
-          <th>Rettens navn</th>
-          <th>Station</th>
-          <th>Oprettet af</th>
-          <th>Uge</th>
-          <th>Status</th>
-          <th>Se mere</th>
+          <tr>
+            <th>Rettens navn</th>
+            <th>Station</th>
+            <th>Oprettet af</th>
+            <th>Uge</th>
+            <th>Status</th>
+            <th>Se mere</th>
+          </tr>
         </thead>
         <tbody>
           {suggestions.map((suggestion) => (
@@ -26,20 +28,18 @@ const SuggestionsTabel = ({ suggestions }) => {
 
 const SuggestionRow = ({ suggestion }) => {
   return (
-    <>
-      <tr>
-        <td>{suggestion.nameDA}</td>
-        <td>{suggestion.station}</td>
-        <td>{suggestion.createdBy.firstName}</td>
-        <td>{suggestion.targetWeek}</td>
-        <td>
-          <Badge status={suggestion.dishStatus} />
-        </td>
-        <td>
-          <FiEye />
-        </td>
-      </tr>
-    </>
+    <tr>
+      <td>{suggestion.nameDA}</td>
+      <td>{suggestion.station.name}</td>
+      <td>{suggestion.createdBy.firstName}</td>
+      <td>{suggestion.targetWeek}</td>
+      <td>
+        <Badge status={suggestion.dishStatus} />
+      </td>
+      <td>
+        <FiEye />
+      </td>
+    </tr>
   );
 };
 

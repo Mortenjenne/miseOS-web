@@ -1,16 +1,19 @@
 import { Outlet } from 'react-router-dom';
+import { useState } from 'react';
 import Sidebar from "../../components//layout/Sidebar/Sidebar";
 import TopBar from "../../components/Dashboard/TopBar/TopBar";
 import styles from './AdminLayout.module.css';
 
 const AdminLayout = () => {
+    const [inspirations, setInspirations] = useState([]);
+    const [hasGenerated, setHasGenerated] = useState(false);
   return (
     <main className={styles.container}>
       <Sidebar />
       <div className={styles.mainArea}>
         <TopBar />
         <div className={styles.pageContent}>
-          <Outlet />
+          <Outlet context={{inspirations, setInspirations, hasGenerated, setHasGenerated}} />
         </div>
       </div>
     </main>
