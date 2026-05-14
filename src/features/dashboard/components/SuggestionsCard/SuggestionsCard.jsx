@@ -4,24 +4,7 @@ import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 
-const SuggestionsCard = ( {cols} ) => {
-  const suggestions = [
-    {
-      id: 1,
-      nameDA: 'Røget Laks',
-      dishStatus: 'PENDING',
-      createdBy: { firstName: 'Claire' },
-      station: { name: 'Cold Kitchen' },
-    },
-    {
-      id: 2,
-      nameDA: 'Grillet Kylling',
-      dishStatus: 'APPROVED',
-      createdBy: { firstName: 'Gino' },
-      station: { name: 'Hot Kitchen' },
-    },
-  ];
-
+const SuggestionsCard = ( {cols, suggestions} ) => {
   return (
     <Card cols={cols}>
       <div className={styles.cardHeader}>
@@ -44,7 +27,7 @@ const SuggestionsCard = ( {cols} ) => {
         ))}
       </div>
       <div className={styles.footer}>
-        <SeeAllLink to={'/dish-suggestions'} />
+        <SeeAllLink to={'admin/dish-suggestions'} />
       </div>
     </Card>
   );

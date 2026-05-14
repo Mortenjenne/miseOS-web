@@ -4,7 +4,9 @@ const RESOURCE = '/dish-suggestions';
 
 const getAll = async (params = {}) => {
   const queryString = getQueryParams(params);
-  return await apiClient(`/dish-suggestions${queryString ? `?${queryString}` : ''}`);
+  return await apiClient(
+    `/dish-suggestions${queryString ? `?${queryString}` : ''}`,
+  );
 };
 
 const getById = async (id) => {
@@ -36,9 +38,12 @@ const remove = async (id) => {
 };
 
 const removeAllergen = async (suggestionId, allergenId) => {
-  return await apiClient(`${RESOURCE}/${suggestionId}/allergens/${allergenId}`, {
-    method: 'PATCH',
-  });
+  return await apiClient(
+    `${RESOURCE}/${suggestionId}/allergens/${allergenId}`,
+    {
+      method: 'PATCH',
+    },
+  );
 };
 
 const approveSuggestion = async (id) => {
@@ -69,8 +74,11 @@ const getQueryParams = (params) => {
   if (params.stationId) {
     query.append('stationId', params.stationId);
   }
-    if (params.orderBy) {
+  if (params.orderBy) {
     query.append('orderBy', params.orderBy);
+  }
+  if (params.limit) {
+    query.append('limit', params.limit);
   }
 
   return query.toString();
