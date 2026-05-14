@@ -18,7 +18,7 @@ const routeLabels = {
   '/admin/dashboard': 'Dashboard',
   '/admin/dish-suggestions': 'Ret-forslag',
   '/admin/menu-inspirations': 'Menu inspiration',
-  '/admin/menus': 'Ugemenuer',
+  '/admin/menus': 'Uge menuer',
 };
 
 const AdminTopBar = ({ totalPending }) => {
@@ -68,8 +68,5 @@ const AdminTopBar = ({ totalPending }) => {
     </div>
   );
 };
-
-const navClass = ({ isActive }) =>
-  `${styles.navLink} ${isActive ? styles.active : ''}`;
 
 export default AdminTopBar;
