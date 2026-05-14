@@ -2,6 +2,7 @@ import styles from './AdminTopBar.module.css';
 import { FiBell } from 'react-icons/fi';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
+import { getGreetingWelcomeMessage ,getTodaysFormattedDate } from '../../../utils/dateHelpers';
 
 const roleTranslations = {
   HEAD_CHEF: 'Køkkenchef',
@@ -10,46 +11,39 @@ const roleTranslations = {
 };
 
 const routeLabels = {
-  '/dashboard': 'Dashboard',
-  '/dashboard/forslag': 'Ret-forslag',
-  '/dashboard/ugemenuer': 'Ugemenuer',
+  '/admin/dashboard': 'Dashboard',
+  '/admin/dish-suggestions': 'Ret-forslag',
+  '/admin/menu-inspirations' : 'Menu inspiration',
+  '/admin/menus': 'Ugemenuer',
 };
 
-const AdminTopBar = () => {
+const AdminTopBar = ( {totalPending} ) => {
   const { user } = useAuth();
   const { pathname } = useLocation();
-  const notificationCount = 3; 
   
   const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
   const roleLabel = roleTranslations[user.userRole] || role;
   const pageTitle = routeLabels[pathname] || 'MiseOS';
+  const greeting = getGreetingWelcomeMessage();
+  const todaysDate = getTodaysFormattedDate();
 
-  const rawDate = new Date().toLocaleDateString('da-DK', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-  
-  const todaysDate =
-    rawDate.charAt(0).toUpperCase() +
-    rawDate.slice(1).replace(',', '').replace(' ', ', d. ');
+  console.log(pathname);
 
   return (
     <div className={styles.topBarContainer}>
       <div className={styles.welcomeContainer}>
-        <span className={styles.greeting}>Godmorgen, {user.firstName}!</span>
+        <span className={styles.greeting}>{`${greeting}, ${user.firstName}!`}</span>
         <span className={styles.date}>{todaysDate}</span>
       </div>
 
-      <span className={styles.pageTitle}>Dashboard</span>
+      <span className={styles.pageTitle}>{pageTitle}</span>
 
       <div className={styles.rightSection}>
         <div className={styles.bellWrapper}>
           <FiBell className={styles.bell} />
-          {notificationCount > 0 && (
+          {totalPending > 0 && (
             <span className={styles.badge}>
-              {notificationCount > 9 ? '9+' : notificationCount}
+              {totalPending > 99 ? '100+' : totalPending}
             </span>
           )}
         </div>

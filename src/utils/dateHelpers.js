@@ -82,6 +82,27 @@ export const formatDate = (date) => {
   });
 };
 
+export const getGreetingWelcomeMessage = () => {
+  const hour = new Date().getHours();
+
+  if (hour < 9) return 'Godmorgen';
+  if (hour < 12) return 'God formiddag';
+  if (hour < 17) return 'God eftermiddag';
+
+  return 'Godaften';
+};
+
+export const getTodaysFormattedDate = () => {
+  const date = new Date().toLocaleDateString('da-DK', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  return date.charAt(0).toUpperCase() + date.slice(1);
+};
+
 const getMondayOfWeek = (year, weekNumber) => {
   const firstDayOfYear = new Date(year, 0, 1);
   const monday = new Date(firstDayOfYear);
