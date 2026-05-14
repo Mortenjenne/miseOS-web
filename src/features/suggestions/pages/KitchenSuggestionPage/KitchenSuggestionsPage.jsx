@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useOutletContext } from 'react-router';
 import SuggestionForm from '../../components/SuggestionForm/SuggestionForm';
 import SuggestionList from '../../components/SuggestionList/SuggestionList';
-import Card from '../../../../components/common/Card/Card';
+import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';

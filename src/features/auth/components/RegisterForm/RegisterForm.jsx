@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Input from '../../../../components/common/Input/Input';
-import Button from '../../../../components/common/Button/Button';
+import Input from '../../../../components/ui/Input/Input';
+import Button from '../../../../components/ui/Button/Button';
 import authService from '../../services/authService';
 import styles from './RegisterForm.module.css';
 import { validateRegistration } from '../../../../utils/validators';
-import Notification from '../../../../components/common/Notification/Notification';
+import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 
 const errorTranslations = {

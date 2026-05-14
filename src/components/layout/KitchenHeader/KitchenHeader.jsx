@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { FiBell, FiMenu, FiX } from 'react-icons/fi';
 import { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-import Logo from '../../common/Logo/Logo';
+import Logo from '../../ui/Logo/Logo';
 import LogOut from '../LogOut/Logout';
 import styles from './KitchenHeader.module.css';
 

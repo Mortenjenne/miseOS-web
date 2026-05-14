@@ -1,9 +1,9 @@
 import styles from './InspirationPage.module.css';
-import Button from '../../../components/common/Button/Button';
+import Button from '../../../components/ui/Button/Button';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import inspirationService from '../services/inspirationService';
-import Notification from '../../../components/common/Notification/Notification';
+import Notification from '../../../components/ui/Notification/Notification';
 import StatusBar from '../components/StatusBar/StatusBar';
 import InspirationCard from '../components/InspirationCard/InspirationCard';
 import PageHeader from '../../../components/layout/PageHeader/PageHeader';

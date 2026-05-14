@@ -5,8 +5,8 @@ import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
-import Notification from '../../../../components/common/Notification/Notification';
-import Card from '../../../../components/common/Card/Card';
+import Notification from '../../../../components/ui/Notification/Notification';
+import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 
 const KitchenSuggestionDetailPage = () => {

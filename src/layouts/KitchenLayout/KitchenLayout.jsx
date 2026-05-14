@@ -4,7 +4,7 @@ import KitchenHeader from '../../components/layout/KitchenHeader/KitchenHeader';
 import Footer from '../../components/layout/Footer/Footer';
 import styles from './KitchenLayout.module.css';
 import { useNotification } from '../../context/NotificationContext';
-import Notification from '../../components/common/Notification/Notification';
+import Notification from '../../components/ui/Notification/Notification';
 import useAllergens from '../../features/allergens/hooks/useAllergens';
 
 const KitchenLayout = () => {

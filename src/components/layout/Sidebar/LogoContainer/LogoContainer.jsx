@@ -1,5 +1,5 @@
 import styles from './LogoContainer.module.css';
-import Logo from '../../../common/Logo/Logo';
+import Logo from '../../../ui/Logo/Logo';
 
 const LogoContainer = ({ collapsed }) => {
   return (

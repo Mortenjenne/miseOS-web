@@ -1,7 +1,7 @@
 import styles from '../shared/DashboardCards.module.css';
-import Card from '../../../../components/common/Card/Card';
-import Badge from '../../../../components/common/Badge/Badge';
-import SeeAllLink from '../../../../components/common/SeeAllLink/SeeAllLink';
+import Card from '../../../../components/ui/Card/Card';
+import Badge from '../../../../components/ui/Badge/Badge';
+import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 
 const MenuStatusCard = ( {cols} ) => {
   

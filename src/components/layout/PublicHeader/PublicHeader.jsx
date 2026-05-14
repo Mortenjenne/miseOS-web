@@ -4,7 +4,7 @@ import { FiMenu, FiX } from 'react-icons/fi';
 import styles from './PublicHeader.module.css';
 import LogIn from '../Login/Login';
 import LogOut from '../LogOut/Logout';
-import Logo from '../../common/Logo/Logo';
+import Logo from '../../ui/Logo/Logo';
 import { useAuth } from '../../../context/AuthContext';
 
 const PublicHeader = () => {

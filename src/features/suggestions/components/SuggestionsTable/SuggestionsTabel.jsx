@@ -1,5 +1,5 @@
 import styles from './SuggestionsTable.module.css';
-import Badge from '../../../../components/common/Badge/Badge';
+import Badge from '../../../../components/ui/Badge/Badge';
 import { FiEye } from 'react-icons/fi';
 
 const SuggestionsTable = ({ suggestions, onView }) => {

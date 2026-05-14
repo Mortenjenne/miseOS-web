@@ -1,5 +1,5 @@
 import styles from './StatCard.module.css';
-import Card from '../../../../components/common/Card/Card';
+import Card from '../../../../components/ui/Card/Card';
 
 const StatCard = ({ title, value, subtext, cols }) => {
     return (

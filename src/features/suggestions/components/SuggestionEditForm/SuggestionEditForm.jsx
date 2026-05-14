@@ -1,10 +1,10 @@
 import styles from './SuggestionEditForm.module.css';
-import Notification from '../../../../components/common/Notification/Notification';
+import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
-import Input from '../../../../components/common/Input/Input';
-import Textarea from '../../../../components/common/Input/Textarea';
-import AllergenSelector from '../../../../components/common/AllergenSelector/AllergenSelector';
-import Button from '../../../../components/common/Button/Button';
+import Input from '../../../../components/ui/Input/Input';
+import Textarea from '../../../../components/ui/Input/Textarea';
+import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
+import Button from '../../../../components/ui/Button/Button';
 import { validateField } from '../../../../utils/validators';
 import { useState } from 'react';
 

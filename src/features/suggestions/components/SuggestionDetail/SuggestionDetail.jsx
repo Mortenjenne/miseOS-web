@@ -1,12 +1,12 @@
 import styles from './SuggestionDetail.module.css';
 import { useState } from 'react';
-import Badge from '../../../../components/common/Badge/Badge';
-import Button from '../../../../components/common/Button/Button';
-import AllergenPill from '../../../../components/common/AllergenPill/AllergenPill';
+import Badge from '../../../../components/ui/Badge/Badge';
+import Button from '../../../../components/ui/Button/Button';
+import AllergenPill from '../../../../components/ui/AllergenPill/AllergenPill';
 import { getWeekDateString, formatDate } from '../../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import ConfirmDialog from '../../../../components/common/ConfirmDialog/ConfirmDialog';
+import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 
 const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
   const navigate = useNavigate();
