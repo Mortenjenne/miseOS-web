@@ -1,24 +1,35 @@
 import styles from './AdminSuggestionPage.module.css';
-import SuggestionsTabel from '../../components/SuggestionsTable/SuggestionsTabel';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
+import { useNavigate } from 'react-router';
+import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
+import SuggestionsTabel from '../../components/SuggestionsTable/SuggestionsTabel';
+import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
+import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
+import WeekFilter from '../../../../components/forms/WeekFilter/WeekFilter';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
-import { useNavigate } from 'react-router';
+import Card from '../../../../components/ui/Card/Card';
 
 const AdminSuggestionPage = () => {
+  const navigate = useNavigate();
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const navigate = useNavigate();
+  const [filter, setFilter] = useState({
+    status: 'PENDING',
+    search: '',
+    station: 'ALL',
+    week: 'ALL'
+  });
   const { notify } = useNotification();
+  const { week, year } = getCurrentWeekAndYear();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
       try {
         const data = await dishSuggestionService.getAll({
-          status: 'PENDING',
-          orderBy: 'station'
-         });
+          orderBy: 'station',
+        });
         setSuggestions(data);
       } catch (error) {
         notify(
@@ -33,12 +44,31 @@ const AdminSuggestionPage = () => {
     fetchSuggestions();
   }, []);
 
+  const handleFilterChange = (key, value) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
+  };
+
   const handleOnView = (id) => {
     navigate(`/admin/dish-suggestions/${id}`);
-  }
+  };
 
-  
-  if (isLoading) return <p>Henter forslag...</p>;
+  const filteredSuggestions = suggestions
+    .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
+    .filter(
+      (s) =>
+        filter.station === 'ALL' ||
+        s.station.name.toUpperCase().includes(filter.station),
+    )
+    .filter(
+      (s) =>
+        s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
+        s.createdBy.firstName
+          .toLowerCase()
+          .includes(filter.search.toLowerCase()),
+    )
+    .filter((s) => filter.week === 'ALL' || s.targetWeek === parseInt(filter.week));
+
+  if (isLoading) return <p className={styles.loading}>Henter forslag...</p>;
 
   return (
     <div className={styles.pageContainer}>
@@ -46,12 +76,40 @@ const AdminSuggestionPage = () => {
         title="Menu forslag"
         subtitle="Godkend eller afvis, forslag til den kommende uges menu"
       />
-      <p>Den kommende uge er: 12</p>
 
-      <SuggestionsTabel 
-      suggestions={suggestions}
-      onView={handleOnView} 
-      />
+      <Card variant="table">
+        <div className={styles.cardHeader}>
+          <SearchFilterBar
+            filter={filter}
+            onChange={handleFilterChange}
+            placeholder="Søg på ret-navn eller kreatør"
+            layout='row'
+          />
+
+                    <div className={styles.filterGroup}>
+            <StationFilter
+              value={filter.station}
+              onChange={(value) => handleFilterChange('station', value)}
+            />
+
+            <WeekFilter
+              value={filter.week}
+              onChange={(value) => handleFilterChange('week', value)}
+            />
+          </div>
+        </div>
+        <div className={styles.tableCount}>
+          {filteredSuggestions.length} forslag
+        </div>
+
+        <SuggestionsTabel
+          suggestions={filteredSuggestions}
+          onView={handleOnView}
+        />
+        {filteredSuggestions.length === 0 && (
+          <div className={styles.empty}>Ingen forslag matcher dit filter.</div>
+        )}
+      </Card>
     </div>
   );
 };

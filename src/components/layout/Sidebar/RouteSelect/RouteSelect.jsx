@@ -20,7 +20,7 @@ const RouteSelect = ({ collapsed }) => {
   return (
     <div className={styles.routeContainer}>
       <Route
-        to="/dashboard"
+        to="admin/dashboard"
         title="Dashboard"
         Icon={FiGrid}
         collapsed={collapsed}
@@ -44,13 +44,13 @@ const RouteSelect = ({ collapsed }) => {
         collapsed={collapsed}
       />
       <Route
-        to="/dishes"
+        to="admin/dishes"
         title="Retter"
         Icon={FiLayers}
         collapsed={collapsed}
       />
       <Route
-        to="/menus"
+        to="admin/menus"
         title="Ugemenuer"
         Icon={FiCalendar}
         collapsed={collapsed}
@@ -61,13 +61,13 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route
-        to="/ingredient-requests"
+        to="admin/ingredient-requests"
         title="Vareanmodninger"
         Icon={FiClipboard}
         collapsed={collapsed}
       />
       <Route
-        to="/shopping-list"
+        to="admin/shopping-list"
         title="Indkøbsliste"
         Icon={FiShoppingCart}
         collapsed={collapsed}
@@ -78,13 +78,13 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route
-        to="/takeaway"
+        to="admin/takeaway"
         title="Takeaway-tilbud"
         Icon={FiPackage}
         collapsed={collapsed}
       />
       <Route
-        to="/takeaway-orders"
+        to="admin/takeaway-orders"
         title="Takeaway-ordrer"
         Icon={FiFileText}
         collapsed={collapsed}
@@ -96,13 +96,13 @@ const RouteSelect = ({ collapsed }) => {
       )}
       <Route to="/users" title="Brugere" Icon={FiUsers} collapsed={collapsed} />
       <Route
-        to="/stations"
+        to="admin/stations"
         title="Stationer"
         Icon={FiMapPin}
         collapsed={collapsed}
       />
       <Route
-        to="/allergens"
+        to="admin/allergens"
         title="Allergener"
         Icon={FiAlertTriangle}
         collapsed={collapsed}

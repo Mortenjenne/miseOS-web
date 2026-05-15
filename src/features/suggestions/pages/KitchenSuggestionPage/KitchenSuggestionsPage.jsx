@@ -45,7 +45,7 @@ const KitchenSuggestionsPage = () => {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
-        notify(error.message || 'Kunne ikke hente forslag.');
+        notify('error', error.message || 'Kunne ikke hente forslag.');
       }
     };
 
@@ -85,7 +85,11 @@ const KitchenSuggestionsPage = () => {
             <h2>Dine forslag</h2>
           </div>
 
-          <SearchFilterBar filter={filter} onChange={handleFilterChange} />
+          <SearchFilterBar 
+          filter={filter}
+          onChange={handleFilterChange}
+          placeholder='Søg på ret-navn eller uge' 
+          />
 
           <SuggestionList
             dishSuggestions={filteredSuggestions}

@@ -8,9 +8,9 @@ const STATUS_OPTIONS = [
   { value: 'REJECTED', label: 'Afviste' },
 ];
 
-const SearchFilterBar = ({ filter, onChange }) => {
+const SearchFilterBar = ({ filter, onChange, placeholder='Søg...', layout='column' }) => {
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${layout === 'row' ? styles.row : ''}`}>
       <div className={styles.options}>
         {STATUS_OPTIONS.map((option) => (
           <button
@@ -28,7 +28,7 @@ const SearchFilterBar = ({ filter, onChange }) => {
         <FiSearch className={styles.searchIcon} />
         <input
           type="text"
-          placeholder="Søg på navn eller uge"
+          placeholder={placeholder}
           value={filter.search}
           onChange={(e) => onChange('search', e.target.value)}
           className={styles.searchInput}

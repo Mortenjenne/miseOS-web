@@ -11,7 +11,7 @@ import { useNotification } from '../../../context/NotificationContext';
 
 const DashboardPage = () => {
   const { snapShot } = useOutletContext();
-  const [suggestions, setSuggestions] = useState();
+  const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const { notify } = useNotification();
 
