@@ -6,6 +6,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
+  table-layout: fixed;
 }
 
 .table thead tr {
@@ -44,11 +45,28 @@
   border-bottom: none;
 }
 
+.table th:first-child,
+.table td:first-child {
+  width: 35%;
+}
+
+.table th:last-child,
+.table td:last-child {
+  width: 72px;
+  text-align: center;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 140px;
+}
+
 .nameCell {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 160px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .dishName {
@@ -62,7 +80,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 220px;
 }
 
 .overdue {
@@ -72,5 +89,14 @@
 
 .chevron {
   color: var(--color-text-muted);
-  display: block;
-}    
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.row:hover .chevron {
+  transform: translateX(2px);
+  color: var(--color-primary);
+}

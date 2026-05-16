@@ -40,9 +40,7 @@ const SuggestionsTable = ({ suggestions, onView }) => {
                       : ''
                   }
                 >
-                  {s.isPastDeadline && s.dishStatus === 'PENDING'
-                    ? `Overskredet (${formatDate(s.deadline)})`
-                    : formatDate(s.deadline)}
+                  {formatDate(s.deadline)}
                 </span>
               </td>
               <td>

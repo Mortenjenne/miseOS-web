@@ -1,11 +1,106 @@
 import styles from './AdminSuggestionDetailPage.module.css';
-import { useParams } from 'react-router';
+import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNotification } from '../../../../context/NotificationContext';
+import dishSuggestionService from '../../services/dishSuggestionService';
+import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
+import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
+import Notification from '../../../../components/ui/Notification/Notification';
+import Card from '../../../../components/ui/Card/Card';
+import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 
 const AdminSuggestionDetailPage = () => {
-    return(
-        <>
-        </>
-    )
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [suggestion, setSuggestion] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const { notify } = useNotification();
+  const { allergens } = useOutletContext();
+
+  useEffect(() => {
+    const fetchSuggestion = async () => {
+      try {
+        const data = await dishSuggestionService.getById(id);
+        setSuggestion(data);
+      } catch (error) {
+        notify('error', error.message || 'Kunne ikke hente forslag.');
+      }
+    };
+
+    fetchSuggestion();
+  }, [id]);
+
+  const handleToggleEdit = () => {
+    setIsEditing((prev) => !prev);
+  };
+
+  const handleDelete = async () => {
+    try {
+      await dishSuggestionService.remove(id);
+
+      navigate('/kitchen/suggestions', {
+        state: {
+          successMessage: 'Forslaget blev slettet.',
+        },
+      });
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke slette forslaget.');
+    }
+  };
+
+  const handleSubmit = async (formData) => {
+    try {
+      const updatedSuggestion = await dishSuggestionService.update(
+        suggestion.id,
+        formData,
+      );
+
+      setSuggestion(updatedSuggestion);
+      notify('success', 'Forslag opdateret!');
+
+      setTimeout(() => {
+        setIsEditing(false);
+      }, 1000);
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke opdatere forslaget.');
+    }
+  };
+
+  if (!suggestion) {
+    return (
+      <div className={styles.pageContainer}>
+        <p className={styles.loading}>Henter forslag...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.pageContainer}>
+      <PageHeader
+        title="Menuforslag"
+        subtitle="Detaljer og status for dit forslag"
+      />
+
+      <div className={styles.contentWrapper}>
+        <Card variant="flat">
+          {isEditing ? (
+            <SuggestionEditForm
+              suggestion={suggestion}
+              allergens={allergens}
+              onSubmit={handleSubmit}
+              handleToggleEdit={handleToggleEdit}
+            />
+          ) : (
+            <SuggestionDetail
+              suggestion={suggestion}
+              handleToggleEdit={handleToggleEdit}
+              handleDelete={handleDelete}
+            />
+          )}
+        </Card>
+      </div>
+    </div>
+  );
 };
 
 export default AdminSuggestionDetailPage;

@@ -10,13 +10,13 @@ const AdminLayout = () => {
   const { notify } = useNotification();
   const [inspirations, setInspirations] = useState([]);
   const [hasGenerated, setHasGenerated] = useState(false);
-  const [snapShot, setSnapShot] = useState([
+  const [snapShot, setSnapShot] = useState(
     {
       pendingDishSuggestions: '',
       pendingIngredientRequests: '',
       totalPending: '',
     },
-  ]);
+  );
 
   useEffect(() => {
     const fetchSnapShot = async () => {
