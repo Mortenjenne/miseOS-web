@@ -83,4 +83,7 @@ const KitchenTopBar = () => {
   );
 };
 
+const navClass = ({ isActive }) =>
+  `${styles.navLink} ${isActive ? styles.active : ''}`;
+
 export default KitchenTopBar;

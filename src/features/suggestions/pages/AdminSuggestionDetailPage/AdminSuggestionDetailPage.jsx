@@ -3,8 +3,7 @@ import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
-import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
-import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
+import AdminSuggestionDetail from '../../components/AdminSuggestionDetail/AdminSuggestionDetail';
 import Notification from '../../../../components/ui/Notification/Notification';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
@@ -13,7 +12,6 @@ const AdminSuggestionDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [suggestion, setSuggestion] = useState(null);
-  const [isEditing, setIsEditing] = useState(false);
   const { notify } = useNotification();
   const { allergens } = useOutletContext();
 
@@ -28,41 +26,38 @@ const AdminSuggestionDetailPage = () => {
     };
 
     fetchSuggestion();
-  }, [id]);
+  }, [id, notify]);
 
-  const handleToggleEdit = () => {
-    setIsEditing((prev) => !prev);
-  };
-
-  const handleDelete = async () => {
+  const handleUpdate = async (formData) => {
     try {
-      await dishSuggestionService.remove(id);
-
-      navigate('/kitchen/suggestions', {
-        state: {
-          successMessage: 'Forslaget blev slettet.',
-        },
-      });
+      const updated = await dishSuggestionService.update(suggestion.id, formData);
+      setSuggestion(updated);
+      notify('success', 'Forslag opdateret.');
     } catch (error) {
-      notify('error', error.message || 'Kunne ikke slette forslaget.');
+      notify('error', error.message || 'Kunne ikke opdatere forslaget.');
+      throw error;
     }
   };
 
-  const handleSubmit = async (formData) => {
+  const handleApprove = async () => {
     try {
-      const updatedSuggestion = await dishSuggestionService.update(
-        suggestion.id,
-        formData,
-      );
-
-      setSuggestion(updatedSuggestion);
-      notify('success', 'Forslag opdateret!');
-
-      setTimeout(() => {
-        setIsEditing(false);
-      }, 1000);
+      const data = await dishSuggestionService.approveSuggestion(suggestion.id);
+      setSuggestion(data);
+      notify('success', `"${suggestion.nameDA}" er godkendt`);
+      setTimeout(() => navigate('/admin/dish-suggestions'), 1500);
     } catch (error) {
-      notify('error', error.message || 'Kunne ikke opdatere forslaget.');
+      notify('error', error.message || 'Kunne ikke godkende forslaget');
+    }
+  };
+
+  const handleReject = async (feedback) => {
+    try {
+      const data = await dishSuggestionService.rejectSuggestion(suggestion.id, feedback);
+      setSuggestion(data);
+      notify('success', `"${suggestion.nameDA}" er afvist`);
+      setTimeout(() => navigate('/admin/dish-suggestions'), 1500);
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke afvise forslaget.');
     }
   };
 
@@ -76,27 +71,17 @@ const AdminSuggestionDetailPage = () => {
 
   return (
     <div className={styles.pageContainer}>
-      <PageHeader
-        title="Menuforslag"
-        subtitle="Detaljer og status for dit forslag"
-      />
+      <PageHeader title="Menuforslag" subtitle="Gennemse og vurder forslag" />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
-          {isEditing ? (
-            <SuggestionEditForm
-              suggestion={suggestion}
-              allergens={allergens}
-              onSubmit={handleSubmit}
-              handleToggleEdit={handleToggleEdit}
-            />
-          ) : (
-            <SuggestionDetail
-              suggestion={suggestion}
-              handleToggleEdit={handleToggleEdit}
-              handleDelete={handleDelete}
-            />
-          )}
+          <AdminSuggestionDetail
+            suggestion={suggestion}
+            onUpdate={handleUpdate}
+            onApprove={handleApprove}
+            onReject={handleReject}
+            allergens={allergens}
+          />
         </Card>
       </div>
     </div>

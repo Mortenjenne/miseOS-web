@@ -58,7 +58,6 @@ const SuggestionEditForm = ({
     try {
       setIsSubmitting(true);
       await onSubmit(formData);
-      handleToggleEdit();
     } finally {
       setIsSubmitting(false);
     }
@@ -103,7 +102,7 @@ const SuggestionEditForm = ({
           />
           <Button
             onClick={handleToggleEdit}
-            variant="highlight"
+            variant="secondary"
             name="Fortryd"
           />
         </div>

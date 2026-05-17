@@ -1,16 +1,13 @@
-import styles from './SuggestionDetail.module.css';
-import { useState } from 'react';
-import Badge from '../../../../components/ui/Badge/Badge';
-import Button from '../../../../components/ui/Button/Button';
-import AllergenPill from '../../../../components/ui/AllergenPill/AllergenPill';
-import { getWeekDateString, formatDate } from '../../../../utils/dateHelpers';
+import styles from './SuggestionDetailLayout.module.css';
+import Badge from '../../../components/ui/Badge/Badge';
+import AllergenPill from '../../../components/ui/AllergenPill/AllergenPill';
+import { getWeekDateString, formatDate } from '../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 
-const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
+const SuggestionDetailLayout = ({ suggestion, children }) => {
   const navigate = useNavigate();
-  const [showConfirm, setShowConfirm] = useState(false);
+  const isPending = suggestion.dishStatus === 'PENDING';
 
   return (
     <div className={styles.container}>
@@ -46,7 +43,6 @@ const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
               {suggestion.station?.name ?? '—'}
             </span>
           </div>
-
           <div className={styles.field}>
             <span className={styles.label}>Måluge</span>
             <span className={styles.value}>
@@ -54,14 +50,12 @@ const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
               {getWeekDateString(suggestion.targetYear, suggestion.targetWeek)}
             </span>
           </div>
-
           <div className={styles.field}>
             <span className={styles.label}>Oprettet af</span>
             <span className={styles.value}>
               {suggestion.createdBy.firstName} {suggestion.createdBy.lastName}
             </span>
           </div>
-
           <div className={styles.field}>
             <span className={styles.label}>Vurderet af</span>
             <span className={styles.value}>
@@ -72,17 +66,15 @@ const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
               )}
             </span>
           </div>
-
           <div className={styles.field}>
             <span className={styles.label}>Deadline</span>
             <span
-              className={`${styles.value} ${suggestion.isPastDeadline ? styles.overdue : ''}`}
+              className={`${styles.value} ${suggestion.isPastDeadline && isPending ? styles.overdue : ''}`}
             >
               {formatDate(suggestion.deadline)}
-              {suggestion.isPastDeadline && ' (overskredet)'}
+              {suggestion.isPastDeadline && isPending && ' (overskredet)'}
             </span>
           </div>
-
           <div className={styles.field}>
             <span className={styles.label}>Oprettet</span>
             <span className={styles.value}>{suggestion.createdAt}</span>
@@ -97,31 +89,9 @@ const SuggestionDetail = ({ suggestion, handleToggleEdit, handleDelete }) => {
         </div>
       )}
 
-      {suggestion.dishStatus === 'PENDING' && (
-        <div className={styles.actions}>
-          <Button
-            name="Rediger forslag"
-            onClick={handleToggleEdit}
-            variant="primary"
-          />
-
-          <Button
-            name="Slet forslag"
-            onClick={() => setShowConfirm(true)}
-            variant="danger"
-          />
-        </div>
-      )}
-
-      {showConfirm && (
-        <ConfirmDialog
-          message="Er du sikker på at du vil slette dette forslag?"
-          onConfirm={handleDelete}
-          onCancel={() => setShowConfirm(false)}
-        />
-      )}
+      {children && <div className={styles.actionsGroup}>{children}</div>}
     </div>
   );
 };
 
-export default SuggestionDetail;
+export default SuggestionDetailLayout;

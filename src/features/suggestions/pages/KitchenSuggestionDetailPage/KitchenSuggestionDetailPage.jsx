@@ -3,7 +3,7 @@ import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
-import SuggestionDetail from '../../components/SuggestionDetail/SuggestionDetail';
+import SuggestionDetail from '../../components/KitchenSuggestionDetail/KitchenSuggestionDetail';
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
 import Notification from '../../../../components/ui/Notification/Notification';
 import Card from '../../../../components/ui/Card/Card';
@@ -57,10 +57,7 @@ const KitchenSuggestionDetailPage = () => {
 
       setSuggestion(updatedSuggestion);
       notify('success', 'Forslag opdateret!');
-
-      setTimeout(() => {
-        setIsEditing(false);
-      }, 1000);
+      setIsEditing(false);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke opdatere forslaget.');
     }

@@ -5,18 +5,20 @@ import Sidebar from '../../components//layout/Sidebar/Sidebar';
 import AdminTopBar from '../../components/layout/AdminTopBar/AdminTopBar';
 import notificationService from '../../features/notifications/services/notificationService';
 import { useNotification } from '../../context/NotificationContext';
+import useAllergens from '../../features/allergens/hooks/useAllergens';
+import Notification from '../../components/ui/Notification/Notification';
 
 const AdminLayout = () => {
+  const { notification } = useNotification();
   const { notify } = useNotification();
+  const { allergens } = useAllergens();
   const [inspirations, setInspirations] = useState([]);
   const [hasGenerated, setHasGenerated] = useState(false);
-  const [snapShot, setSnapShot] = useState(
-    {
-      pendingDishSuggestions: '',
-      pendingIngredientRequests: '',
-      totalPending: '',
-    },
-  );
+  const [snapShot, setSnapShot] = useState({
+    pendingDishSuggestions: '',
+    pendingIngredientRequests: '',
+    totalPending: '',
+  });
 
   useEffect(() => {
     const fetchSnapShot = async () => {
@@ -29,20 +31,25 @@ const AdminLayout = () => {
     };
     fetchSnapShot();
   }, []);
-  
+
   return (
     <main className={styles.container}>
       <Sidebar />
       <div className={styles.mainArea}>
         <AdminTopBar totalPending={snapShot.totalPending} />
         <div className={styles.pageContent}>
+          <Notification
+            type={notification?.type}
+            message={notification?.message}
+          />
           <Outlet
             context={{
+              allergens,
               inspirations,
               setInspirations,
               hasGenerated,
               setHasGenerated,
-              snapShot
+              snapShot,
             }}
           />
         </div>

@@ -32,8 +32,6 @@ const DashboardPage = () => {
     fetchSuggestions();
   },[]);
 
-  console.log(suggestions)
-
   return (
     <div className={styles.contentArea}>
       <StatCard title="Ventende forslag" value={snapShot.pendingDishSuggestions} subtext="Kræver din godkendelse" cols={4} />

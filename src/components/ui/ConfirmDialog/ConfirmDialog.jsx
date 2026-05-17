@@ -8,7 +8,7 @@ const ConfirmDialog = ({ message, onConfirm, onCancel }) => {
         <p className={styles.message}>{message}</p>
         <div className={styles.actions}>
           <Button name="Fortryd" onClick={onCancel} variant="secondary" />
-          <Button name="Ja, slet" onClick={onConfirm} variant="danger" />
+          <Button name="Ja, bekræft" onClick={onConfirm} variant="danger" />
         </div>
       </div>
     </div>
