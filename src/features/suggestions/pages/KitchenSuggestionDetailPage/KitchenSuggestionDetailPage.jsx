@@ -5,7 +5,6 @@ import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SuggestionDetail from '../../components/KitchenSuggestionDetail/KitchenSuggestionDetail';
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
-import Notification from '../../../../components/ui/Notification/Notification';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 

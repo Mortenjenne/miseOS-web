@@ -1,5 +1,4 @@
 import styles from './SuggestionEditForm.module.css';
-import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';

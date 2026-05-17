@@ -1,9 +1,7 @@
 import styles from './RequestsCard.module.css';
 import cardStyles from '../shared/DashboardCards.module.css';
 import Card from '../../../../components/ui/Card/Card';
-import Button from '../../../../components/ui/Button/Button';
 import Badge from '../../../../components/ui/Badge/Badge';
-import { Link } from 'react-router-dom';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 
 const RequestsCard = ( {cols} ) => {
@@ -58,7 +56,5 @@ const RequestTable = () => {
     </div>
   );
 };
-
-const Request = ({ request }) => {};
 
 export default RequestsCard;

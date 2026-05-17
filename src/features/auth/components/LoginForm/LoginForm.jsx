@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '../../../../context/AuthContext';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';
-import Logo from '../../../../components/ui/Logo/Logo';
 import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import authService from '../../services/authService';

@@ -2,7 +2,6 @@ import styles from './AdminSuggestionPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import { useNavigate } from 'react-router';
-import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
 import SuggestionsTabel from '../../components/SuggestionsTable/SuggestionsTabel';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
@@ -19,10 +18,9 @@ const AdminSuggestionPage = () => {
     status: 'PENDING',
     search: '',
     station: 'ALL',
-    week: 'ALL'
+    week: 'ALL',
   });
   const { notify } = useNotification();
-  const { week, year } = getCurrentWeekAndYear();
 
   useEffect(() => {
     const fetchSuggestions = async () => {
@@ -66,7 +64,9 @@ const AdminSuggestionPage = () => {
           .toLowerCase()
           .includes(filter.search.toLowerCase()),
     )
-    .filter((s) => filter.week === 'ALL' || s.targetWeek === parseInt(filter.week));
+    .filter(
+      (s) => filter.week === 'ALL' || s.targetWeek === parseInt(filter.week),
+    );
 
   if (isLoading) return <p className={styles.loading}>Henter forslag...</p>;
 
@@ -83,10 +83,10 @@ const AdminSuggestionPage = () => {
             filter={filter}
             onChange={handleFilterChange}
             placeholder="Søg på ret-navn eller kreatør"
-            layout='row'
+            layout="row"
           />
 
-                    <div className={styles.filterGroup}>
+          <div className={styles.filterGroup}>
             <StationFilter
               value={filter.station}
               onChange={(value) => handleFilterChange('station', value)}

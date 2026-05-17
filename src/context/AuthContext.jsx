@@ -33,6 +33,19 @@ export const AuthProvider = ({ children }) => {
 
   const [authMessage, setAuthMessage] = useState(null);
 
+    const login = (userData, token) => {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
+  };
+
+  const logOut = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+    navigate('/');
+  };
+
   useEffect(() => {
     const handleUnauthorized = () => {
       logOut();
@@ -46,19 +59,6 @@ export const AuthProvider = ({ children }) => {
       window.removeEventListener('auth:unauthorized', handleUnauthorized);
     };
   }, []);
-
-  const login = (userData, token) => {
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userData));
-    setUser(userData);
-  };
-
-  const logOut = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    navigate('/');
-  };
 
   return (
     <AuthContext.Provider

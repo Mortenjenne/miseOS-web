@@ -1,7 +1,5 @@
 import styles from './SuggestionList.module.css';
-import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
-import Button from '../../../../components/ui/Button/Button';
 import { FiChevronRight } from 'react-icons/fi';
 
 const SuggestionList = ({ dishSuggestions, handleSeeMore }) => {

@@ -85,10 +85,10 @@ const KitchenSuggestionsPage = () => {
             <h2>Dine forslag</h2>
           </div>
 
-          <SearchFilterBar 
-          filter={filter}
-          onChange={handleFilterChange}
-          placeholder='Søg på ret-navn eller uge' 
+          <SearchFilterBar
+            filter={filter}
+            onChange={handleFilterChange}
+            placeholder="Søg på ret-navn eller uge"
           />
 
           <SuggestionList

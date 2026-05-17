@@ -41,7 +41,7 @@ const removeAllergen = async (suggestionId, allergenId) => {
   return await apiClient(
     `${RESOURCE}/${suggestionId}/allergens/${allergenId}`,
     {
-      method: 'PATCH',
+      method: 'DELETE',
     },
   );
 };

@@ -3,6 +3,7 @@ import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
+import { formatStationName } from '../../../../utils/formatters';
 
 const SuggestionsCard = ( {cols, suggestions} ) => {
   return (
@@ -18,7 +19,7 @@ const SuggestionsCard = ( {cols, suggestions} ) => {
             <div className={styles.itemInfo}>
               <h4 className={styles.itemName}>{suggestion.nameDA}</h4>
               <p className={styles.itemSubtext}>
-                {suggestion.station.name} · Foreslået af{' '}
+                {formatStationName(suggestion?.station.name)} · Foreslået af{' '}
                 {suggestion.createdBy.firstName}
               </p>
             </div>

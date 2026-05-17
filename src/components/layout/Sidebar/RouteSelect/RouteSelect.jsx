@@ -11,7 +11,6 @@ import {
   FiShoppingCart,
   FiAlertTriangle,
   FiPackage,
-  FiHome,
   FiFileText,
   FiMapPin,
 } from 'react-icons/fi';

@@ -17,6 +17,7 @@ const roleTranslations = {
 const routeLabels = {
   '/admin/dashboard': 'Dashboard',
   '/admin/dish-suggestions': 'Ret-forslag',
+  '/admin/dish-suggestions/:id': 'Ret-forslag detajler',
   '/admin/menu-inspirations': 'Menu inspiration',
   '/admin/menus': 'Uge menuer',
 };

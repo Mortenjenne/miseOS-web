@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import AdminSuggestionDetail from '../../components/AdminSuggestionDetail/AdminSuggestionDetail';
-import Notification from '../../../../components/ui/Notification/Notification';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 
@@ -30,7 +29,10 @@ const AdminSuggestionDetailPage = () => {
 
   const handleUpdate = async (formData) => {
     try {
-      const updated = await dishSuggestionService.update(suggestion.id, formData);
+      const updated = await dishSuggestionService.update(
+        suggestion.id,
+        formData,
+      );
       setSuggestion(updated);
       notify('success', 'Forslag opdateret.');
     } catch (error) {
@@ -52,7 +54,10 @@ const AdminSuggestionDetailPage = () => {
 
   const handleReject = async (feedback) => {
     try {
-      const data = await dishSuggestionService.rejectSuggestion(suggestion.id, feedback);
+      const data = await dishSuggestionService.rejectSuggestion(
+        suggestion.id,
+        feedback,
+      );
       setSuggestion(data);
       notify('success', `"${suggestion.nameDA}" er afvist`);
       setTimeout(() => navigate('/admin/dish-suggestions'), 1500);
