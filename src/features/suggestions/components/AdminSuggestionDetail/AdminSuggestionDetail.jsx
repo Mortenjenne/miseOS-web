@@ -25,6 +25,11 @@ const AdminSuggestionDetail = ({
       setFeedbackError('Feedback skal være mindst 5 tegn.');
       return;
     }
+
+    if (feedback.trim().length > 200) {
+      setFeedbackError('Feedback må max være 200 tegn');
+      return;
+    }
     onReject(feedback);
     setShowRejectForm(false);
   };

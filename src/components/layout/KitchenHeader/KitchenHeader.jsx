@@ -17,7 +17,7 @@ const KitchenTopBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
-  const roleLabel = roleTranslations[user.userRole] || role;
+  const roleLabel = roleTranslations[user.userRole] || user.userRole;
   const notificationCount = 2;
 
   const closeMenu = () => setIsMenuOpen(false);
