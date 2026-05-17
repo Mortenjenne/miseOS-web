@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService.js';
-import Notification from '../../components/common/Notification/Notification.jsx';
+import Notification from '../../components/ui/Notification/Notification.jsx';
 import MenuGrid from '../../components/Menu/MenuGrid/MenuGrid.jsx';
-import WeekNavigation from '../../components/common/WeekNavigation/WeekNavigation.jsx';
-import LanguageSwitcher from '../../components/common/LanguageSwitcher/LanguageSwitcher.jsx';
+import WeekNavigation from '../../components/ui/WeekNavigation/WeekNavigation.jsx';
+import LanguageSwitcher from '../../components/ui/LanguageSwitcher/LanguageSwitcher.jsx';
 import {
   getWeekDateString,
   getCurrentWeekAndYear,

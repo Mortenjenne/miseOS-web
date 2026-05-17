@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useAuth } from '../../../../context/AuthContext';
-import { Link, useNavigate } from 'react-router-dom';
-import Button from '../../../../components/common/Button/Button';
-import Input from '../../../../components/common/Input/Input';
-import Logo from '../../../../components/common/Logo/Logo';
-import Notification from '../../../../components/common/Notification/Notification';
+import { useNavigate } from 'react-router-dom';
+import Button from '../../../../components/ui/Button/Button';
+import Input from '../../../../components/ui/Input/Input';
+import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import authService from '../../services/authService';
 
@@ -22,32 +21,26 @@ const roleRoutes = {
 
 const LoginForm = () => {
   const { login: saveSession } = useAuth();
+  const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
-
   const [credentials, setCredentials] = useState({
     email: '',
     password: '',
   });
 
-  const [errorMessage, setErrorMessage] = useState(null);
-
   const handleLogin = async (event) => {
     event.preventDefault();
+    setErrorMessage(null);
 
     try {
       const data = await authService.login(credentials);
-      console.log(data);
-
       saveSession(data, data.token);
-
       const destination = roleRoutes[data.userRole] || '/';
-      console.log(destination);
       navigate(destination);
     } catch (error) {
       setErrorMessage(
         errorTranslations[error.message] || 'Der opstod en fejl ved login.',
       );
-      setTimeout(() => setErrorMessage(null), 5000);
     }
   };
 
@@ -61,8 +54,7 @@ const LoginForm = () => {
 
   return (
     <>
-      <Notification message={errorMessage} type="error" />
-
+      <Notification message={errorMessage} type="error" inline={true} />
       <FormLayout onSubmit={handleLogin}>
         <Input
           label="Email adresse"

@@ -7,15 +7,12 @@ const login = async (credentials) => {
   });
 
   const fullProfile = await apiClient('/users/me', {
-    method: 'GET',
-    headers: {
-      'Authorization': `Bearer ${loginData.token}`
-    }
+    token: loginData.token,
   });
 
   return {
     ...fullProfile,
-    token: loginData.token
+    token: loginData.token,
   };
 };
 

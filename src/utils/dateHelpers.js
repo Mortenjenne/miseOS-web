@@ -43,7 +43,8 @@ export const getCurrentWeekAndYear = () => {
   const firstDayNr = (firstThursday.getDay() + 6) % 7;
   firstThursday.setDate(firstThursday.getDate() - firstDayNr + 3);
 
-  const week = 1 + Math.round((target - firstThursday) / (7 * 24 * 60 * 60 * 1000));
+  const week =
+    1 + Math.round((target - firstThursday) / (7 * 24 * 60 * 60 * 1000));
 
   return { week, year };
 };
@@ -59,7 +60,7 @@ export const getUpcomingWeeks = (numWeeks = 8) => {
     weeks.push({
       week: currentWeek,
       year: currentYear,
-      label: `Uge ${currentWeek} (${getWeekDateString(currentYear, currentWeek)})`
+      label: `Uge ${currentWeek} (${getWeekDateString(currentYear, currentWeek)})`,
     });
 
     currentWeek++;
@@ -71,6 +72,35 @@ export const getUpcomingWeeks = (numWeeks = 8) => {
   }
 
   return weeks;
+};
+
+export const formatDate = (date) => {
+  return new Date(date).toLocaleDateString('da-DK', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+};
+
+export const getGreetingWelcomeMessage = () => {
+  const hour = new Date().getHours();
+
+  if (hour < 9) return 'Godmorgen';
+  if (hour < 12) return 'God formiddag';
+  if (hour < 17) return 'God eftermiddag';
+
+  return 'Godaften';
+};
+
+export const getTodaysFormattedDate = () => {
+  const date = new Date().toLocaleDateString('da-DK', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  return date.charAt(0).toUpperCase() + date.slice(1);
 };
 
 const getMondayOfWeek = (year, weekNumber) => {
@@ -85,6 +115,3 @@ const getMondayOfWeek = (year, weekNumber) => {
 
   return monday;
 };
-
-
-

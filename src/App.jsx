@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import { Navigate } from 'react-router-dom';
+import { NotificationProvider } from './context/NotificationContext';
+import ProtectedRoute from './components/routes/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
@@ -8,42 +10,75 @@ import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import LoginPage from './features/auth/pages/Login/LoginPage';
 import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
-import DashboardPage from './pages/Dashboard/DashboardPage';
-import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionsPage';
+import DashboardPage from './features/dashboard/pages/DashboardPage';
+import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
+import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
+import AdminSuggestionPage from './features/suggestions/pages/AdminSuggestionPage/AdminSuggestionsPage';
+import AdminSuggestionDetailPage from './features/suggestions/pages/AdminSuggestionDetailPage/AdminSuggestionDetailPage';
+import InspirationPage from './features/menu-inspirations/pages/InspirationPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
 function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route element={<PublicLayout />}>
-          <Route index element={<MenuPage />} />
-          <Route path="/menu" element={<MenuPage />} />
-          <Route path="/takeaway" element={<Takeaway />} />
-        </Route>
-
-        <Route element={<AuthLayout />}>
-          <Route path="login" element={<LoginPage />} />
-          <Route path="register" element={<RegisterPage />} />
-        </Route>
-
-        <Route element={<ProtectedRoute allowedRoles={['HEAD_CHEF', 'SOUS_CHEF']} />} >
-          <Route element={<AdminLayout />}>
-            <Route path="admin/dashboard" element={<DashboardPage />} />
-          </Route>
-        </Route>
-
-        <Route element={<ProtectedRoute allowedRoles={['HEAD_CHEF', 'SOUS_CHEF', 'LINE_COOK']} />} >
-          <Route path="kitchen" element={<KitchenLayout />}>
+      <NotificationProvider>
+        <Routes>
+          <Route element={<PublicLayout />}>
             <Route index element={<MenuPage />} />
-            <Route path="suggestions" element={<KitchenSuggestionsPage />} />
-            {/* <Route path="inspiration" element={<InspirationPage />} /> */}
-            {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
-            {/* <Route path="profile" element={<ProfilePage />} /> */}
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/takeaway" element={<Takeaway />} />
           </Route>
-        </Route>
-      </Routes>
+
+          <Route element={<AuthLayout />}>
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+          </Route>
+
+          <Route
+            element={
+              <ProtectedRoute allowedRoles={['HEAD_CHEF', 'SOUS_CHEF']} />
+            }
+          >
+            <Route element={<AdminLayout />}>
+              <Route path="admin/dashboard" element={<DashboardPage />} />
+              <Route
+                path="admin/dish-suggestions"
+                element={<AdminSuggestionPage />}
+              />
+              <Route
+                path="admin/dish-suggestions/:id"
+                element={<AdminSuggestionDetailPage />}
+              />
+              <Route
+                path="admin/menu-inspirations"
+                element={<InspirationPage />}
+              />
+            </Route>
+          </Route>
+
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={['HEAD_CHEF', 'SOUS_CHEF', 'LINE_COOK']}
+              />
+            }
+          >
+            <Route path="kitchen" element={<KitchenLayout />}>
+              <Route index element={<Navigate to="menu" replace />} />
+              <Route path="menu" element={<MenuPage />} />
+              <Route path="suggestions" element={<KitchenSuggestionsPage />} />
+              <Route
+                path="suggestions/:id"
+                element={<KitchenSuggestionDetailPage />}
+              />
+              <Route path="inspiration" element={<InspirationPage />} />
+              {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
+              {/* <Route path="profile" element={<ProfilePage />} /> */}
+            </Route>
+          </Route>
+        </Routes>
+      </NotificationProvider>
     </AuthProvider>
   );
 }
