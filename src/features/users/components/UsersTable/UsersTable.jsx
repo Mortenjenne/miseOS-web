@@ -1,7 +1,10 @@
 import styles from './UsersTable.module.css';
 import { FiChevronRight } from 'react-icons/fi';
 import { formatDate } from '../../../../utils/dateHelpers';
-import { formatStationName } from '../../../../utils/formatters';
+import {
+  formatStationName,
+  formatUserRole,
+} from '../../../../utils/formatters';
 
 const UsersTable = ({ users, onView }) => {
   return (
@@ -20,11 +23,16 @@ const UsersTable = ({ users, onView }) => {
           {users.map((u) => (
             <tr key={u.id} className={styles.row} onClick={() => onView(u.id)}>
               <td>
-                <span className={styles.name}>
-                  {u.firstName} {u.lastName}
-                </span>
+                <div className={styles.nameCell}>
+                  <div
+                    className={styles.avatar}
+                  >{`${u.firstName.charAt(0)}${u.lastName.charAt(0)}`}</div>
+                  <span className={styles.name}>
+                    {u.firstName} {u.lastName}
+                  </span>
+                </div>
               </td>
-              <td>{u.userRole}</td>
+              <td>{formatUserRole(u.userRole)}</td>
               <td>{formatStationName(u.station?.name)}</td>
               <td>{u.email}</td>
               <td>

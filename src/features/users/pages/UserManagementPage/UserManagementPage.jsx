@@ -7,6 +7,7 @@ import userService from '../../services/userService';
 import Card from '../../../../components/ui/Card/Card';
 import UsersTable from '../../components/UsersTable/UsersTable';
 import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
+import RoleFilter from '../../../../components/forms/RoleFilter/RoleFilter';
 import { FiSearch } from 'react-icons/fi';
 
 const UserManagementPage = () => {
@@ -17,6 +18,7 @@ const UserManagementPage = () => {
   const [filter, setFilter] = useState({
     search: '',
     station: 'ALL',
+    role: 'ALL',
   });
 
   useEffect(() => {
@@ -26,7 +28,7 @@ const UserManagementPage = () => {
         const data = await userService.getAll();
         setUsers(data);
       } catch (error) {
-        notitfy(
+        notify(
           'error',
           error.message || 'Noget gik galt ved henting af brugerene',
         );
@@ -53,17 +55,17 @@ const UserManagementPage = () => {
 
       return (
         fullName.includes(search) ||
-        u.email.toLowerCase().includes(search) ||
-        u.userRole.toLowerCase().includes(search)
+        u.email.toLowerCase().includes(search)
       );
     })
     .filter(
       (u) =>
         filter.station === 'ALL' ||
         u.station?.name?.toUpperCase().includes(filter.station),
-    );
+    )
+    .filter((u) => filter.role === 'ALL' || u.userRole === filter.role);
 
-  if (isLoading) return <p className={styles.loading}>Henter forslag...</p>;
+  if (isLoading) return <p className={styles.loading}>Henter brugere...</p>;
 
   return (
     <div className={styles.pageContainer}>
@@ -78,7 +80,7 @@ const UserManagementPage = () => {
             <FiSearch className={styles.searchIcon} />
             <input
               type="text"
-              placeholder="Søg efter navn, email eller rolle"
+              placeholder="Søg efter navn eller email"
               value={filter.search}
               onChange={(e) => handleFilterChange('search', e.target.value)}
               className={styles.searchInput}
@@ -90,9 +92,19 @@ const UserManagementPage = () => {
               value={filter.station}
               onChange={(value) => handleFilterChange('station', value)}
             />
+
+            <RoleFilter
+              value={filter.role}
+              onChange={(value) => handleFilterChange('role', value)}
+            />
           </div>
         </div>
-        <div className={styles.tableCount}>{users.length} brugere</div>
+
+        <div className={styles.tableCount}>
+          Viser {filteredUsers.length}{' '}
+          {filteredUsers.length === 1 ? 'bruger' : 'brugere'}
+          {filteredUsers.length !== users.length && ` (ud af ${users.length})`}
+        </div>
 
         <UsersTable users={filteredUsers} onView={handleOnView} />
         {filteredUsers.length === 0 && (
