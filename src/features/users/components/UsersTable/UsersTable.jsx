@@ -1,6 +1,7 @@
 import styles from './UsersTable.module.css';
 import { FiChevronRight } from 'react-icons/fi';
 import { formatDate } from '../../../../utils/dateHelpers';
+import Avatar from '../../../../components/ui/Avatar/Avatar';
 import {
   formatStationName,
   formatUserRole,
@@ -24,9 +25,11 @@ const UsersTable = ({ users, onView }) => {
             <tr key={u.id} className={styles.row} onClick={() => onView(u.id)}>
               <td>
                 <div className={styles.nameCell}>
-                  <div
-                    className={styles.avatar}
-                  >{`${u.firstName.charAt(0)}${u.lastName.charAt(0)}`}</div>
+                  <Avatar 
+                  firstName={u?.firstName}
+                  lastName={u?.lastName}
+                  size='sm' 
+                  />
                   <span className={styles.name}>
                     {u.firstName} {u.lastName}
                   </span>

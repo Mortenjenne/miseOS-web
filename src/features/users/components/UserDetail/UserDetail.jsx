@@ -6,8 +6,11 @@ import {
   formatStationName,
   formatUserRole,
 } from '../../../../utils/formatters';
+import { useNavigate } from 'react-router';
 
 const UserDetail = ({ user, children }) => {
+  const navigate = useNavigate();
+
   return (
     <div className={styles.container}>
       <button className={styles.backButton} onClick={() => navigate(-1)}>
