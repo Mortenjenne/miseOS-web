@@ -1,5 +1,6 @@
 import styles from './UserDetailPage.module.css';
-import { useNavigate, useParams } from 'react-router-dom';
+import selectStyles from '../../../../components/forms/shared/selectStyles.module.css';
+import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import userService from '../../services/userService';
@@ -8,7 +9,13 @@ import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
-import { formatUserRole } from '../../../../utils/formatters';
+import {
+  formatUserRole,
+  formatStationName,
+} from '../../../../utils/formatters';
+import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import StationSelect from '../../../../components/forms/StationSelect/StationSelect';
+import RoleSelect from '../../../../components/forms/RoleSelect/RoleSelect';
 
 const UserDetailPage = () => {
   const { id } = useParams();
@@ -16,6 +23,9 @@ const UserDetailPage = () => {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [activeAction, setActiveAction] = useState('');
+  const [selectedValue, setSelectedValue] = useState(null);
+  const { stations } = useOutletContext();
   const { notify } = useNotification();
 
   useEffect(() => {
@@ -46,34 +56,51 @@ const UserDetailPage = () => {
     }
   };
 
-  const handleAssignStation = async (stationId) => {
+  const handleAssignStation = async () => {
+    if (!selectedValue) {
+      notify('error', 'Vælg en station');
+      return;
+    }
+
     try {
-      const data = await userService.assignStation(user.id, stationId);
+      const data = await userService.assignStation(user.id, selectedValue);
       setUser(data);
       notify(
         'success',
-        `${data.firstName} ${data.lastName} blev tildelt rollen: ${formatUserRole(data.station.name)}`,
+        `${data.firstName} ${data.lastName} blev tilknyttet ${data.station.name} parti`,
       );
     } catch (error) {
       notify(
         'error',
         error.message || 'Kunne ikke tilknytte brugeren til stationen',
       );
+    } finally {
+      setActiveAction(null);
     }
   };
 
-  const handleAssignRole = async (role) => {
+  const handleAssignRole = async () => {
+    if (!selectedValue) {
+      notify('error', 'Vælg en rolle');
+      return;
+    }
+
     try {
-      const data = await userService.assignRole(user.id, role);
+      const data = await userService.assignRole(user.id, {
+        userRole: selectedValue,
+      });
+      setUser(data);
       notify(
         'success',
-        `${data.firstName} ${data.lastName} blev tilknyttet ${data.userRole} parti`,
+        `${data.firstName} ${data.lastName} blev tildelt rollen: ${formatUserRole(data.userRole)}`,
       );
     } catch (error) {
       notify(
         'error',
-        error.message || 'Kunne ikke tilknytte brugeren til stationen',
+        error.message || 'Kunne ikke tilknytte rollen til brugeren',
       );
+    } finally {
+      setActiveAction(null);
     }
   };
 
@@ -100,23 +127,111 @@ const UserDetailPage = () => {
               name="Slet bruger"
               onClick={() => setShowConfirm(true)}
             />
-            <Button
-              variant="primary"
-              name="Rediger profil"
-              onClick={() => console.log('Rediger')}
-            />
-            {showConfirm && (
-              <ConfirmDialog
-                message={`Slet "${user.firstName} ${user.firstName}"?`}
-                onConfirm={() => {
-                  handleDelete();
-                  setShowConfirm(false);
+            <div className={styles.positiveActions}>
+              <Button
+                variant="secondary"
+                name="Skift rolle"
+                onClick={() => {
+                  setSelectedValue(user.userRole);
+                  setActiveAction('ROLE');
                 }}
-                onCancel={() => setShowConfirm(false)}
+                disabled={activeAction === 'ROLE'}
               />
-            )}
+              <Button
+                variant="secondary"
+                name="Skift station"
+                onClick={() => {
+                  setSelectedValue(user.station?.id || '');
+                  setActiveAction('STATION');
+                }}
+                disabled={activeAction === 'STATION'}
+              />
+            </div>
           </UserDetail>
         </Card>
+
+        {activeAction === 'ROLE' && (
+          <Card variant="flat">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleAssignRole();
+              }}
+            >
+              <div className={styles.actionCardHeader}>
+                <h3 className={styles.actionTitle}>
+                  Vælg ny rolle til {user.firstName}
+                </h3>
+              </div>
+
+              <RoleSelect value={selectedValue} onChange={setSelectedValue} />
+
+              <div className={styles.actionsGroup}>
+                <Button
+                  variant="secondary"
+                  type="button"
+                  name="Fortryd"
+                  onClick={() => setActiveAction(null)}
+                />
+                <Button
+                  variant="primary"
+                  type="submit"
+                  name="Gem rolle"
+                  disabled={!selectedValue}
+                />
+              </div>
+            </form>
+          </Card>
+        )}
+
+        {activeAction === 'STATION' && (
+          <Card variant="flat">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleAssignStation();
+              }}
+            >
+              <div className={styles.actionCardHeader}>
+                <h3 className={styles.actionTitle}>
+                  Vælg ny station til {user.firstName}
+                </h3>
+              </div>
+
+              <StationSelect
+                stations={stations}
+                value={selectedValue}
+                onChange={setSelectedValue}
+              />
+
+              <div className={styles.actionsGroup}>
+                <Button
+                  variant="secondary"
+                  type="button"
+                  name="Fortryd"
+                  onClick={() => setActiveAction(null)}
+                />
+                <Button
+                  variant="primary"
+                  type="submit"
+                  name="Gem station"
+                  disabled={!selectedValue}
+                />
+              </div>
+            </form>
+          </Card>
+        )}
+
+        {showConfirm && (
+          <ConfirmDialog
+            message={`Slet "${user.firstName} ${user.lastName}"?`}
+            onConfirm={() => {
+              handleDelete();
+              setShowConfirm(false);
+            }}
+            onCancel={() => setShowConfirm(false)}
+          />
+        )}
       </div>
     </div>
   );
