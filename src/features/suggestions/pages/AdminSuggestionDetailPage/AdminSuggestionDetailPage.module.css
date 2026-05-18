@@ -6,3 +6,9 @@
   max-width: 760px;
   width: 100%;
 }
+
+.contentWrapper {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}

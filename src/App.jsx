@@ -17,6 +17,7 @@ import AdminSuggestionPage from './features/suggestions/pages/AdminSuggestionPag
 import AdminSuggestionDetailPage from './features/suggestions/pages/AdminSuggestionDetailPage/AdminSuggestionDetailPage';
 import InspirationPage from './features/menu-inspirations/pages/InspirationPage';
 import UserManagementPage from './features/users/pages/UserManagementPage/UserManagementPage';
+import UserDetailPage from './features/users/pages/UserDetailPage/UserDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -58,6 +59,10 @@ function App() {
               <Route 
               path="admin/users" 
               element={<UserManagementPage />} 
+              />
+                            <Route 
+              path="admin/users/:id" 
+              element={<UserDetailPage />} 
               />
             </Route>
           </Route>

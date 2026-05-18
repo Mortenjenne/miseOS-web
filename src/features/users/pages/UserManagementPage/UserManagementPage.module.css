@@ -61,5 +61,5 @@
   letter-spacing: 0.05em;
   color: var(--color-text-muted);
   border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg-main);
+  background-color: var(--color-bg-surface);
 }
