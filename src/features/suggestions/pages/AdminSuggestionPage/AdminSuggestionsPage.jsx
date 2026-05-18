@@ -1,7 +1,7 @@
 import styles from './AdminSuggestionPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate } from 'react-router';
+import { useNavigate, useOutletContext } from 'react-router';
 import SuggestionsTabel from '../../components/SuggestionsTable/SuggestionsTabel';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
@@ -9,9 +9,13 @@ import WeekFilter from '../../../../components/forms/WeekFilter/WeekFilter';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
+import { formatStationName, createStationOptions } from '../../../../utils/formatters';
+import { useOutlet } from 'react-router';
 
 const AdminSuggestionPage = () => {
   const navigate = useNavigate();
+  const { stations } = useOutletContext();
+  const stationOptions = createStationOptions(stations);
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState({
@@ -88,6 +92,7 @@ const AdminSuggestionPage = () => {
 
           <div className={styles.filterGroup}>
             <StationFilter
+              stationOptions={stationOptions}
               value={filter.station}
               onChange={(value) => handleFilterChange('station', value)}
             />

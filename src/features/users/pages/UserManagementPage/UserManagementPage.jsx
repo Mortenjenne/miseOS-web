@@ -2,18 +2,21 @@ import { useEffect, useState } from 'react';
 import styles from './UserManagementPage.module.css';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate } from 'react-router';
+import { useNavigate, useOutletContext } from 'react-router';
 import userService from '../../services/userService';
 import Card from '../../../../components/ui/Card/Card';
 import UsersTable from '../../components/UsersTable/UsersTable';
 import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
 import RoleFilter from '../../../../components/forms/RoleFilter/RoleFilter';
+import { createStationOptions } from '../../../../utils/formatters';
 import { FiSearch } from 'react-icons/fi';
 
 const UserManagementPage = () => {
   const navigate = useNavigate();
   const { notify } = useNotification();
   const [users, setUsers] = useState([]);
+  const { stations } = useOutletContext();
+  const stationOptions = createStationOptions(stations);
   const [isLoading, setIsLoading] = useState(false);
   const [filter, setFilter] = useState({
     search: '',
@@ -89,6 +92,7 @@ const UserManagementPage = () => {
 
           <div className={styles.filterGroup}>
             <StationFilter
+              stationOptions={stationOptions}
               value={filter.station}
               onChange={(value) => handleFilterChange('station', value)}
             />

@@ -29,7 +29,7 @@ const UserDetailPage = () => {
     fetchUser();
   }, [id, notify]);
 
-  if (isLoading) {
+  if (isLoading || !user) {
     return (
       <div className={styles.pageContainer}>
         <p>Henter brugerprofil...</p>

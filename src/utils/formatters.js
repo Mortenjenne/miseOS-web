@@ -20,3 +20,14 @@ export const formatUserRole = (userRole) => {
 
   return roleTranslations[userRole] || userRole;
 };
+
+export const createStationOptions = (stations) => {
+  return [
+    { value: 'ALL', label: 'Alle stationer' },
+
+    ...stations.map((station) => ({
+      value: station.name.toUpperCase(),
+      label: formatStationName(station.name),
+    })),
+  ];
+};
