@@ -1,0 +1,41 @@
+import styles from './UsersTable.module.css';
+import { FiChevronRight } from 'react-icons/fi';
+import { formatDate } from '../../../../utils/dateHelpers';
+import { formatStationName } from '../../../../utils/formatters';
+
+const UsersTable = ({ users, onView }) => {
+  return (
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th>Navn</th>
+            <th>Rolle</th>
+            <th>Station</th>
+            <th>Email</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {users.map((u) => (
+            <tr key={u.id} className={styles.row} onClick={() => onView(u.id)}>
+              <td>
+                <span className={styles.name}>
+                  {u.firstName} {u.lastName}
+                </span>
+              </td>
+              <td>{u.userRole}</td>
+              <td>{formatStationName(u.station?.name)}</td>
+              <td>{u.email}</td>
+              <td>
+                <FiChevronRight className={styles.chevron} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default UsersTable;

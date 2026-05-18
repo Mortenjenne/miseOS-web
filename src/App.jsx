@@ -16,6 +16,7 @@ import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSug
 import AdminSuggestionPage from './features/suggestions/pages/AdminSuggestionPage/AdminSuggestionsPage';
 import AdminSuggestionDetailPage from './features/suggestions/pages/AdminSuggestionDetailPage/AdminSuggestionDetailPage';
 import InspirationPage from './features/menu-inspirations/pages/InspirationPage';
+import UserManagementPage from './features/users/pages/UserManagementPage/UserManagementPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -53,6 +54,10 @@ function App() {
               <Route
                 path="admin/menu-inspirations"
                 element={<InspirationPage />}
+              />
+              <Route 
+              path="admin/users" 
+              element={<UserManagementPage />} 
               />
             </Route>
           </Route>
