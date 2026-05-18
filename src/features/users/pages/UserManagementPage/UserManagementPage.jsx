@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from './UserManagementPage.module.css';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate, useOutletContext } from 'react-router';
+import { useLocation, useNavigate, useOutletContext } from 'react-router';
 import userService from '../../services/userService';
 import Card from '../../../../components/ui/Card/Card';
 import UsersTable from '../../components/UsersTable/UsersTable';
@@ -12,6 +12,7 @@ import { createStationOptions } from '../../../../utils/formatters';
 import { FiSearch } from 'react-icons/fi';
 
 const UserManagementPage = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const { notify } = useNotification();
   const [users, setUsers] = useState([]);
@@ -23,6 +24,13 @@ const UserManagementPage = () => {
     station: 'ALL',
     role: 'ALL',
   });
+
+  useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
+  }, []);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -57,8 +65,7 @@ const UserManagementPage = () => {
       const fullName = `${u.firstName} ${u.lastName}`.toLowerCase();
 
       return (
-        fullName.includes(search) ||
-        u.email.toLowerCase().includes(search)
+        fullName.includes(search) || u.email.toLowerCase().includes(search)
       );
     })
     .filter(

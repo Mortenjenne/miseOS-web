@@ -10,8 +10,7 @@ import useStations from '../../features/stations/hooks/useStations';
 import Notification from '../../components/ui/Notification/Notification';
 
 const AdminLayout = () => {
-  const { notification } = useNotification();
-  const { notify } = useNotification();
+  const { notification, notify } = useNotification();
   const { allergens } = useAllergens();
   const { stations } = useStations();
   const [inspirations, setInspirations] = useState([]);
