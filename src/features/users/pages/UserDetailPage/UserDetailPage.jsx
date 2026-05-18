@@ -11,21 +11,25 @@ import Button from '../../../../components/ui/Button/Button';
 const UserDetailPage = () => {
   const { id } = useParams();
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const { notify } = useNotification();
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
+        setIsLoading(true);
         const data = await userService.getById(id);
         setUser(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente bruger.');
+      } finally {
+        setIsLoading(false);
       }
     };
     fetchUser();
   }, [id, notify]);
 
-  if (!user) {
+  if (isLoading) {
     return (
       <div className={styles.pageContainer}>
         <p>Henter brugerprofil...</p>
