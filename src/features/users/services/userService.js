@@ -17,6 +17,10 @@ const update = async (id, body) => {
   });
 };
 
+const getMe = async () => {
+  return await apiClient(`${RESOURCE}/me`);
+}
+
 const assignRole = async (id, body) => {
   return await apiClient(`${RESOURCE}/${id}/role`, {
     method: 'PATCH',
@@ -53,6 +57,7 @@ const remove = async (id) => {
 export default {
   getAll,
   getById,
+  getMe,
   update,
   assignRole,
   assignStation,

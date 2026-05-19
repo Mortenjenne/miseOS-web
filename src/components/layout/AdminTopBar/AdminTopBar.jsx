@@ -1,6 +1,6 @@
 import styles from './AdminTopBar.module.css';
 import { FiBell } from 'react-icons/fi';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import Avatar from '../../ui/Avatar/Avatar';
 import {
@@ -14,16 +14,23 @@ const routeLabels = {
   '/admin/dashboard': 'Dashboard',
   '/admin/dish-suggestions': 'Ret-forslag',
   '/admin/dish-suggestions/:id': 'Ret-forslag detajler',
+  '/admin/users/:id': 'Bruger detajler',
+  '/admin/profile': 'Bruger profil',
   '/admin/menu-inspirations': 'Menu inspiration',
   '/admin/menus': 'Uge menuer',
 };
 
 const AdminTopBar = ({ totalPending }) => {
+  const navigate = useNavigate();
   const { user, logOut } = useAuth();
   const { pathname } = useLocation();
   const pageTitle = routeLabels[pathname] || 'MiseOS';
   const greeting = getGreetingWelcomeMessage();
   const todaysDate = getTodaysFormattedDate();
+
+  const goToProfile = () => {
+    navigate('/admin/profile');
+  }
 
   return (
     <div className={styles.topBarContainer}>
@@ -46,7 +53,7 @@ const AdminTopBar = ({ totalPending }) => {
           )}
         </div>
 
-        <div className={styles.profileContainer}>
+        <div onClick={goToProfile} className={styles.profileContainer}>
           <Avatar
             firstName={user?.firstName}
             lastName={user?.lastName}
