@@ -4,6 +4,7 @@ import { useNotification } from '../../../../context/NotificationContext';
 import stationService from '../../services/stationService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
+import Button from '../../../../components/ui/Button/Button';
 import { FiSearch } from 'react-icons/fi';
 import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
@@ -15,6 +16,7 @@ const StationManagmentPage = () => {
   const { notify } = useNotification();
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState('');
+  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
     const fetchStations = async () => {
@@ -34,17 +36,25 @@ const StationManagmentPage = () => {
     fetchStations();
   }, []);
 
-  console.log(stations)
-
-    const handleOnView = (id) => {
+  const handleOnView = (id) => {
     navigate(`/admin/stations/${id}`);
   };
 
   const filteredStations = stations.length
-  ? stations.filter((s) =>
-      s.name.toLowerCase().includes(search.toLowerCase())
-    )
-  : [];
+    ? stations.filter((s) =>
+        s.name.toLowerCase().includes(search.toLowerCase()),
+      )
+    : [];
+
+  const handleSubmit = async (formData) => {
+    try {
+      const data = await stationService.create(formData);
+      setStations((prev) => [...prev, data]);
+      setShowForm(false);
+    } catch (error) {
+      throw error;
+    }
+  };
 
   return (
     <div className={styles.pageContainer}>
@@ -65,6 +75,11 @@ const StationManagmentPage = () => {
               className={styles.searchInput}
             />
           </div>
+          <Button
+            name={showForm ? 'Annuller' : '+ Opret station'}
+            variant={showForm ? 'secondary' : 'primary'}
+            onClick={() => setShowForm((p) => !p)}
+          />
         </div>
 
         <div className={styles.tableCount}>
@@ -81,10 +96,14 @@ const StationManagmentPage = () => {
           </div>
         )}
       </Card>
-
-      <Card cols={6} variant='flat'>
-        <StationCreateForm />
-      </Card>
+      {showForm && (
+        <Card cols={6} variant="flat">
+          <StationCreateForm
+            onSubmit={handleSubmit}
+            onCancel={() => setShowForm(false)}
+          />
+        </Card>
+      )}
     </div>
   );
 };
