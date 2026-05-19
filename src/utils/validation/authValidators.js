@@ -3,6 +3,8 @@ import {
   validateEmail,
   validatePassword,
   validatePasswordMatch,
+  validateMaxLength,
+  validateMinLength,
 } from './validators';
 
 export const validateRegistration = (formData) => {
@@ -14,9 +16,15 @@ export const validateRegistration = (formData) => {
     confirmPassword: '',
   };
 
-  errors.firstName = validateRequired(formData.firstName);
+  errors.firstName = 
+    validateRequired(formData.firstName) || 
+    validateMinLength(formData.firstName, 2) || 
+    validateMaxLength(formData.firstName, 40);
 
-  errors.lastName = validateRequired(formData.lastName);
+  errors.lastName = 
+    validateRequired(formData.lastName) || 
+    validateMinLength(formData.lastName, 2) || 
+    validateMaxLength(formData.lastName, 40);
 
   errors.email = validateRequired(formData.email) || validateEmail(formData.email);
 
