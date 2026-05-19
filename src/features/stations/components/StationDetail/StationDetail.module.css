@@ -121,9 +121,16 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm);
-  background-color: var(--color-bg-main);
+  background-color: var(--color-bg-surface);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.userItem:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-bg-muted);
+  transition: 0.15s ease;
 }
 
 .userInfo {

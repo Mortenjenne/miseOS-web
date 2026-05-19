@@ -1,5 +1,5 @@
 import styles from './StationDetailPage.module.css';
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import stationService from "../../services/stationService";
 import StationDetail from "../../components/StationDetail/StationDetail";
@@ -8,11 +8,13 @@ import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
+import { formatStationName } from '../../../../utils/formatters';
 
 const StationDetailPage = () => {
 
     const { id } = useParams();
     const { notify } = useNotification();
+    const navigate = useNavigate();
     const [station, setStation] = useState(null);
     const [users, setUsers] = useState([]);
     const [showConfirm, setShowConfirm] = useState(false);
@@ -37,6 +39,19 @@ useEffect(() => {
   fetchData();
 }, [id]);
 
+const handleDelete = async () => {
+  try{
+    await stationService.remove(id);
+          navigate('/admin/stations', {
+        state: {
+          successMessage: `${formatStationName(station.name)} blev slettet`,
+        },
+      });
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke slette stationen.');
+    }
+  }
+
   if (isLoading || !station) {
     return (
       <div className={styles.pageContainer}>
@@ -44,7 +59,6 @@ useEffect(() => {
       </div>
     );
   }
-
 
     return(
     <div className={styles.pageContainer}>
@@ -70,6 +84,16 @@ useEffect(() => {
             </div>
           </StationDetail>
         </Card>
+                {showConfirm && (
+          <ConfirmDialog
+            message={`Slet "${formatStationName(station.name)}"?`}
+            onConfirm={() => {
+              handleDelete();
+              setShowConfirm(false);
+            }}
+            onCancel={() => setShowConfirm(false)}
+          />
+        )}
     </div>
     </div>
     )

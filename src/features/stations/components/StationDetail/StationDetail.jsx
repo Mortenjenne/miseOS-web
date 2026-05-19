@@ -47,7 +47,11 @@ const StationDetail = ({ station, users = [], children }) => {
         ) : (
           <div className={styles.userList}>
             {users.map((user) => (
-              <div key={user.id} className={styles.userItem}>
+              <div 
+              key={user.id} 
+              className={styles.userItem}
+              onClick={() => navigate(`/admin/users/${user.id}`)}
+              >
                 <Avatar firstName={user.firstName} lastName={user.lastName} size="md" />
                 <div className={styles.userInfo}>
                   <span className={styles.userName}>

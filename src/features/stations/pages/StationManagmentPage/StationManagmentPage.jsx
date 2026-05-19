@@ -9,15 +9,23 @@ import { FiSearch } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 const StationManagmentPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [stations, setStations] = useState([]);
   const { notify } = useNotification();
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
+
+    useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
+  }, []);
 
   useEffect(() => {
     const fetchStations = async () => {
