@@ -1,5 +1,4 @@
 .contentArea {
-    padding: 0 var(--spacing-sm);
     display: grid;
     gap: var(--spacing-xs);
     grid-template-columns: repeat(12, minmax(0, 1fr));

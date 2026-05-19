@@ -1,35 +1,36 @@
 import styles from './AdminTopBar.module.css';
 import { FiBell } from 'react-icons/fi';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
+import Avatar from '../../ui/Avatar/Avatar';
 import {
   getGreetingWelcomeMessage,
   getTodaysFormattedDate,
 } from '../../../utils/dateHelpers';
+import { formatUserRole } from '../../../utils/formatters';
 import LogOut from '../../../components/layout/LogOut/LogOut';
-
-const roleTranslations = {
-  HEAD_CHEF: 'Køkkenchef',
-  SOUS_CHEF: 'Souschef',
-  LINE_COOK: 'Kok',
-};
 
 const routeLabels = {
   '/admin/dashboard': 'Dashboard',
   '/admin/dish-suggestions': 'Ret-forslag',
   '/admin/dish-suggestions/:id': 'Ret-forslag detajler',
+  '/admin/users/:id': 'Bruger detajler',
+  '/admin/profile': 'Bruger profil',
   '/admin/menu-inspirations': 'Menu inspiration',
   '/admin/menus': 'Uge menuer',
 };
 
 const AdminTopBar = ({ totalPending }) => {
+  const navigate = useNavigate();
   const { user, logOut } = useAuth();
   const { pathname } = useLocation();
-  const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
-  const roleLabel = roleTranslations[user.userRole] || user.userRole;
   const pageTitle = routeLabels[pathname] || 'MiseOS';
   const greeting = getGreetingWelcomeMessage();
   const todaysDate = getTodaysFormattedDate();
+
+  const goToProfile = () => {
+    navigate('/admin/profile');
+  }
 
   return (
     <div className={styles.topBarContainer}>
@@ -52,19 +53,21 @@ const AdminTopBar = ({ totalPending }) => {
           )}
         </div>
 
-        <div className={styles.profileContainer}>
-          <div className={styles.avatar}>{initials}</div>
+        <div onClick={goToProfile} className={styles.profileContainer}>
+          <Avatar
+            firstName={user?.firstName}
+            lastName={user?.lastName}
+            size="md"
+          />
           <div className={styles.profileInfo}>
             <span className={styles.name}>
               {user.firstName} {user.lastName}
             </span>
-            <span className={styles.role}>{roleLabel}</span>
+            <span className={styles.role}>{formatUserRole(user.userRole)}</span>
           </div>
         </div>
 
-    
-          <LogOut onLogOut={logOut} />
-        
+        <LogOut onLogOut={logOut} />
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ const RESOURCE = '/dish-suggestions';
 const getAll = async (params = {}) => {
   const queryString = getQueryParams(params);
   return await apiClient(
-    `/dish-suggestions${queryString ? `?${queryString}` : ''}`,
+    `${RESOURCE}${queryString ? `?${queryString}` : ''}`,
   );
 };
 

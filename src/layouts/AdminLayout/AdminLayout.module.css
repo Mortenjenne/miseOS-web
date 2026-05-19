@@ -5,6 +5,9 @@
   background: var(--color-bg-main);
   padding: var(--spacing-sm);
   gap: var(--spacing-xs);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  width: 100%;
 }
 
 .mainArea {
@@ -19,6 +22,6 @@
 .pageContent {
   flex: 1;
   background: var(--color-bg-main);
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm);
   overflow-y: auto;
 }

@@ -93,7 +93,12 @@ const RouteSelect = ({ collapsed }) => {
           <h4>System</h4>
         </div>
       )}
-      <Route to="/users" title="Brugere" Icon={FiUsers} collapsed={collapsed} />
+      <Route 
+      to="admin/users" 
+      title="Brugere" 
+      Icon={FiUsers} 
+      collapsed={collapsed} 
+      />
       <Route
         to="admin/stations"
         title="Stationer"

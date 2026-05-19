@@ -5,7 +5,7 @@ import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import WeekSelector from '../../../../components/forms/WeekSelector/WeekSelector';
 import { useState } from 'react';
-import { validateField } from '../../../../utils/validators';
+import { validateField } from '../../../../utils/validation/fieldValidators';
 import { mapError } from '../../../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';

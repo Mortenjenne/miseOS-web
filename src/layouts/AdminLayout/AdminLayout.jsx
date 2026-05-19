@@ -6,12 +6,13 @@ import AdminTopBar from '../../components/layout/AdminTopBar/AdminTopBar';
 import notificationService from '../../features/notifications/services/notificationService';
 import { useNotification } from '../../context/NotificationContext';
 import useAllergens from '../../features/allergens/hooks/useAllergens';
+import useStations from '../../features/stations/hooks/useStations';
 import Notification from '../../components/ui/Notification/Notification';
 
 const AdminLayout = () => {
-  const { notification } = useNotification();
-  const { notify } = useNotification();
+  const { notification, notify } = useNotification();
   const { allergens } = useAllergens();
+  const { stations } = useStations();
   const [inspirations, setInspirations] = useState([]);
   const [hasGenerated, setHasGenerated] = useState(false);
   const [snapShot, setSnapShot] = useState({
@@ -45,6 +46,7 @@ const AdminLayout = () => {
           <Outlet
             context={{
               allergens,
+              stations,
               inspirations,
               setInspirations,
               hasGenerated,

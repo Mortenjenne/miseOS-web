@@ -4,7 +4,7 @@ import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import authService from '../../services/authService';
 import styles from './RegisterForm.module.css';
-import { validateRegistration } from '../../../../utils/validators';
+import { validateRegistration } from '../../../../utils/validation/authValidators';
 import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 
@@ -44,6 +44,10 @@ const RegisterForm = ({ onCancel }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleRegister = async (event) => {
@@ -70,6 +74,7 @@ const RegisterForm = ({ onCancel }) => {
       );
       setTimeout(() => navigate('/login'), 2000);
     } catch (error) {
+      console.log(error)
       const translated =
         errorTranslations[error.message] ||
         'Der opstod en fejl. Tjek dine indtastninger.';

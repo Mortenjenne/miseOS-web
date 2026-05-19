@@ -116,21 +116,6 @@
   border-radius: var(--radius-md);
   transition: background-color 0.2s ease;
 }
-
-.avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: white;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 .profileInfo {
   display: flex;
   flex-direction: column;
