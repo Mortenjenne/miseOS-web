@@ -9,8 +9,7 @@ import WeekFilter from '../../../../components/forms/WeekFilter/WeekFilter';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
-import { formatStationName, createStationOptions } from '../../../../utils/formatters';
-import { useOutlet } from 'react-router';
+import { createStationOptions } from '../../../../utils/formatters';
 
 const AdminSuggestionPage = () => {
   const navigate = useNavigate();

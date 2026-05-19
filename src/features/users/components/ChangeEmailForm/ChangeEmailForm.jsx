@@ -10,10 +10,6 @@ const ChangeEmailForm = ({ onSubmit, currentEmail }) => {
   const [email, setEmail] = useState(currentEmail || '');
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    setEmail(currentEmail || '');
-  }, [currentEmail]);
-
   const handleSubmit = (event) => {
     event.preventDefault();
 

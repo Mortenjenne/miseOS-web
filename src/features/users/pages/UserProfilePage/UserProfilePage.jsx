@@ -3,8 +3,6 @@ import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import userService from '../../services/userService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
-import Input from '../../../../components/ui/Input/Input';
-import Button from '../../../../components/ui/Button/Button';
 import ProfileSummary from '../../components/ProfileSummary/ProfileSummary';
 import ChangeEmailForm from '../../components/ChangeEmailForm/ChangeEmailForm';
 import ChangePasswordForm from '../../components/ChangePasswordForm/ChangePasswordForm';

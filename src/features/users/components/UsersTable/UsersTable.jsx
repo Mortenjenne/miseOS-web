@@ -1,6 +1,5 @@
 import styles from './UsersTable.module.css';
 import { FiChevronRight } from 'react-icons/fi';
-import { formatDate } from '../../../../utils/dateHelpers';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
 import {
   formatStationName,

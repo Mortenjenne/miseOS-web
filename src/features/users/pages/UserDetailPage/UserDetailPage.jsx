@@ -1,5 +1,4 @@
 import styles from './UserDetailPage.module.css';
-import selectStyles from '../../../../components/forms/shared/selectStyles.module.css';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
@@ -9,11 +8,7 @@ import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
-import {
-  formatUserRole,
-  formatStationName,
-} from '../../../../utils/formatters';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import { formatUserRole } from '../../../../utils/formatters';
 import StationSelect from '../../../../components/forms/StationSelect/StationSelect';
 import RoleSelect from '../../../../components/forms/RoleSelect/RoleSelect';
 

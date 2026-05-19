@@ -29,7 +29,7 @@ const update = async (id, body) => {
 };
 
 const remove = async (id) => {
-  return await apiClient(`${RESSOURCE}/id`, {
+  return await apiClient(`${RESSOURCE}/${id}`, {
     method: 'DELETE',
   });
 };

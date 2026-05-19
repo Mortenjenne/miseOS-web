@@ -72,7 +72,7 @@ const ChangePasswordForm = ({ onSubmit }) => {
           currentPassword: 'Den nuværende adgangskode er forkert',
         }));
       } else {
-        notify('error', backendError || 'Der opstod en fejl. Prøv igen.');
+        notify('error', error.message || 'Der opstod en fejl. Prøv igen.');
       }
     } finally {
       setIsSubmitting(false);
