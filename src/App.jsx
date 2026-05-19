@@ -19,6 +19,8 @@ import InspirationPage from './features/menu-inspirations/pages/InspirationPage'
 import UserManagementPage from './features/users/pages/UserManagementPage/UserManagementPage';
 import UserDetailPage from './features/users/pages/UserDetailPage/UserDetailPage';
 import UserProfilePage from './features/users/pages/UserProfilePage/UserProfilePage';
+import StationManagmentPage from './features/stations/pages/StationManagmentPage/StationManagmentPage';
+import StationDetailPage from './features/stations/pages/StationDetailPage/StationDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -57,18 +59,14 @@ function App() {
                 path="admin/menu-inspirations"
                 element={<InspirationPage />}
               />
-              <Route 
-              path="admin/users" 
-              element={<UserManagementPage />} 
-              />
-              <Route 
-              path="admin/users/:id" 
-              element={<UserDetailPage />} 
-              />
+              <Route path="admin/users" element={<UserManagementPage />} />
+              <Route path="admin/users/:id" element={<UserDetailPage />} />
+              <Route path="admin/stations" element={<StationManagmentPage />} />
               <Route
-              path='admin/profile' 
-              element={<UserProfilePage />}
+                path="admin/stations/:id"
+                element={<StationDetailPage />}
               />
+              <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>
           </Route>
 
@@ -89,10 +87,7 @@ function App() {
               />
               <Route path="inspiration" element={<InspirationPage />} />
               {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
-              <Route
-              path='profile' 
-              element={<UserProfilePage />}
-              />
+              <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>
         </Routes>

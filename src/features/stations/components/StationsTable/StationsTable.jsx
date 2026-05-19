@@ -10,14 +10,16 @@ const StationsTable = ({ stations, onView }) => {
           <tr>
             <th>Navn</th>
             <th>Beskrivelse</th>
+            <th>Antal kokke</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           {stations.map((s) => (
-            <tr key={s.id} className={styles.row} onClick={() => onView(u.id)}>
-              <td>{formatStationName(s.stationName)}</td>
+            <tr key={s.id} className={styles.row} onClick={() => onView(s.id)}>
+              <td>{formatStationName(s.name)}</td>
               <td>{s.description}</td>
+              <td>{s.userCount > 0 ? `${s.userCount} tilknyttet` : <span className={styles.emptyText}>Ingen</span>}</td>
               <td>
                 <FiChevronRight className={styles.chevron} />
               </td>
@@ -29,4 +31,4 @@ const StationsTable = ({ stations, onView }) => {
   );
 };
 
-export default UsersTable;
+export default StationsTable;

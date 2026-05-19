@@ -6,6 +6,10 @@ const getAll = async () => {
   return await apiClient(RESSOURCE);
 };
 
+const getAllWithStats = async () => {
+  return await apiClient(`${RESSOURCE}/stats`);
+};
+
 const getById = async (id) => {
   return await apiClient(`${RESSOURCE}/${id}`);
 };
@@ -34,4 +38,4 @@ const remove = async (id) => {
   });
 };
 
-export default { getAll, getById, getByName, create, update, remove };
+export default { getAll, getAllWithStats, getById, getByName, create, update, remove };
