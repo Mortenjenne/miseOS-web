@@ -2,7 +2,7 @@ import styles from './StationDetail.module.css'; // Brug evt din UserDetail.modu
 import { FiArrowLeft } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
 import { formatDate } from '../../../../utils/dateHelpers';
-import { formatUserRole } from '../../../../utils/formatters';
+import { formatUserRole, formatStationName } from '../../../../utils/formatters';
 import { useNavigate } from 'react-router-dom';
 
 const StationDetail = ({ station, users = [], children }) => {
@@ -17,7 +17,7 @@ const StationDetail = ({ station, users = [], children }) => {
 
       <div className={styles.header}>
         <div className={styles.titleWrapper}>
-          <h1 className={styles.title}>{station.name}</h1>
+          <h1 className={styles.title}>{formatStationName(station.name)}</h1>
           <p className={styles.description}>{station.description}</p>
         </div>
       </div>
