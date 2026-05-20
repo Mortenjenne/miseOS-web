@@ -4,6 +4,7 @@ import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import Button from '../../../../components/ui/Button/Button';
+import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
 import { validateField } from '../../../../utils/validation/fieldValidators';
 import { useState } from 'react';
 
@@ -65,6 +66,10 @@ const SuggestionEditForm = ({
   return (
     <>
       <FormLayout onSubmit={handleSubmit}>
+        <FormHeader
+          title="Rediger forslag"
+          subtitle="Opdater titel, beskrivelse og allergener"
+        />
         <Input
           label="Rettens titel"
           type="text"

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
-import { validateStation } from '../../../../utils/validation/validateStation'; // Omdøbt!
+import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
+import { validateStation } from '../../../../utils/validation/validateStation';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const StationCreateForm = ({ onSubmit, onCancel }) => {
@@ -59,6 +60,10 @@ const StationCreateForm = ({ onSubmit, onCancel }) => {
 
   return (
     <FormLayout onSubmit={handleSubmit}>
+      <FormHeader
+        title="Opret station"
+        subtitle="Tilføj en ny køkkenstation til systemet"
+      />
       <Input
         label="Stationsnavn"
         type="text"

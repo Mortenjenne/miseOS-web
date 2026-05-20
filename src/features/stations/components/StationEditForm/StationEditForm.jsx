@@ -2,6 +2,7 @@ import styles from './StationEditForm.module.css';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
+import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
 import { validateField } from '../../../../utils/validation/fieldValidators';
 import { useState } from 'react';
 
@@ -48,10 +49,11 @@ const StationEditForm = ({ station, onSubmit, onCancel }) => {
   return (
     <>
       <FormLayout onSubmit={handleSubmit}>
-        <div className={styles.header}>
-          <h3 className={styles.title}>Rediger station</h3>
-          <p className={styles.subtitle}>Opdater navn og beskrivelse</p>
-        </div>
+        <FormHeader
+          title="Rediger station"
+          subtitle="Opdater navn og beskrivelse"
+        />
+
         <Input
           label="Stationsnavn"
           type="text"
