@@ -3,7 +3,7 @@ import {
   validateMaxLength,
   validateMinLength,
 } from './validators';
-import fieldConfig from '../config/fieldConfig'; // HENT DIN CONFIG!
+import fieldConfig from '../config/fieldConfig';
 
 export const validateStation = (formData) => {
   const errors = {
