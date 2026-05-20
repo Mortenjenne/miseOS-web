@@ -24,10 +24,10 @@ const UsersTable = ({ users, onView }) => {
             <tr key={u.id} className={styles.row} onClick={() => onView(u.id)}>
               <td>
                 <div className={styles.nameCell}>
-                  <Avatar 
-                  firstName={u?.firstName}
-                  lastName={u?.lastName}
-                  size='sm' 
+                  <Avatar
+                    firstName={u?.firstName}
+                    lastName={u?.lastName}
+                    size="sm"
                   />
                   <span className={styles.name}>
                     {u.firstName} {u.lastName}

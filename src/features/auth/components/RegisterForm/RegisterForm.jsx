@@ -74,7 +74,7 @@ const RegisterForm = ({ onCancel }) => {
       );
       setTimeout(() => navigate('/login'), 2000);
     } catch (error) {
-      console.log(error)
+      console.log(error);
       const translated =
         errorTranslations[error.message] ||
         'Der opstod en fejl. Tjek dine indtastninger.';

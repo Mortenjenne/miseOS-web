@@ -14,14 +14,14 @@ export const validateStation = (formData) => {
   const nameConf = fieldConfig.name;
   const descConf = fieldConfig.description;
 
-  errors.name = 
-    validateRequired(formData.name) || 
-    validateMinLength(formData.name, nameConf.min) || 
+  errors.name =
+    validateRequired(formData.name) ||
+    validateMinLength(formData.name, nameConf.min) ||
     validateMaxLength(formData.name, nameConf.max);
 
-  errors.description = 
-    validateRequired(formData.description) || 
-    validateMinLength(formData.description, descConf.min) || 
+  errors.description =
+    validateRequired(formData.description) ||
+    validateMinLength(formData.description, descConf.min) ||
     validateMaxLength(formData.description, descConf.max);
 
   const hasErrors = Object.values(errors).some(Boolean);

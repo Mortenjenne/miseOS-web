@@ -8,7 +8,7 @@
   font-weight: var(--weight-medium);
   color: white;
   border: none;
-  cursor: pointer; 
+  cursor: pointer;
   transition: background-color 0.2s ease;
   width: max-content;
 }
@@ -19,12 +19,12 @@
   margin-right: var(--spacing-xxs);
 }
 
-.primary { 
-  background-color: var(--color-primary); 
+.primary {
+  background-color: var(--color-primary);
 }
 
-.primary:hover { 
-  background-color: var(--color-primary-hover); 
+.primary:hover {
+  background-color: var(--color-primary-hover);
 }
 
 .secondary {
@@ -39,18 +39,18 @@
   border-color: var(--color-text-muted);
 }
 
-.highlight { 
-  background-color: var(--color-highlight); 
+.highlight {
+  background-color: var(--color-highlight);
 }
 
-.highlight:hover { 
-  background-color: var(--color-highlight-hover); 
+.highlight:hover {
+  background-color: var(--color-highlight-hover);
 }
 
-.danger { 
-  background-color: var(--color-danger); 
+.danger {
+  background-color: var(--color-danger);
 }
 
 .danger:hover {
-   background-color: var(--color-danger-hover); 
-  }
+  background-color: var(--color-danger-hover);
+}

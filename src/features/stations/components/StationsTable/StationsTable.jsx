@@ -19,7 +19,13 @@ const StationsTable = ({ stations, onView }) => {
             <tr key={s.id} className={styles.row} onClick={() => onView(s.id)}>
               <td>{formatStationName(s.name)}</td>
               <td>{s.description}</td>
-              <td>{s.userCount > 0 ? `${s.userCount} tilknyttet` : <span className={styles.emptyText}>Ingen</span>}</td>
+              <td>
+                {s.userCount > 0 ? (
+                  `${s.userCount} tilknyttet`
+                ) : (
+                  <span className={styles.emptyText}>Ingen</span>
+                )}
+              </td>
               <td>
                 <FiChevronRight className={styles.chevron} />
               </td>

@@ -44,7 +44,7 @@ const UserProfilePage = () => {
       });
       notify('success', 'Din adgangskode er blevet ændret');
     } catch (error) {
-      throw error; 
+      throw error;
     }
   };
 
@@ -59,17 +59,20 @@ const UserProfilePage = () => {
   return (
     <div className={styles.pageContainer}>
       <div className={styles.contentWrapper}>
-      <PageHeader
-        title="Min Profil"
-        subtitle="Administrer din konto og sikkerhed"
-      />
+        <PageHeader
+          title="Min Profil"
+          subtitle="Administrer din konto og sikkerhed"
+        />
 
-      <div className={styles.contentWrapper}>
-        <ProfileSummary profileData={profileData} />
+        <div className={styles.contentWrapper}>
+          <ProfileSummary profileData={profileData} />
 
-        <ChangeEmailForm onSubmit={handleEmailUpdate} currentEmail={profileData.email} />
+          <ChangeEmailForm
+            onSubmit={handleEmailUpdate}
+            currentEmail={profileData.email}
+          />
 
-        <ChangePasswordForm onSubmit={handlePasswordUpdate} />
+          <ChangePasswordForm onSubmit={handlePasswordUpdate} />
         </div>
       </div>
     </div>

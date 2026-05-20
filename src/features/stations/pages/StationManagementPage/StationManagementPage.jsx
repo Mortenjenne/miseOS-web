@@ -20,7 +20,7 @@ const StationManagementPage = () => {
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
 
-    useEffect(() => {
+  useEffect(() => {
     if (location.state?.successMessage) {
       notify('success', location.state.successMessage);
       window.history.replaceState({}, '');
