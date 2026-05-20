@@ -1,7 +1,7 @@
 import styles from './AdminLayout.module.css';
 import { Outlet } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Sidebar from '../../components//layout/Sidebar/Sidebar';
+import Sidebar from '../../components/layout/Sidebar/Sidebar';
 import AdminTopBar from '../../components/layout/AdminTopBar/AdminTopBar';
 import notificationService from '../../features/notifications/services/notificationService';
 import { useNotification } from '../../context/NotificationContext';

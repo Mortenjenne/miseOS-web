@@ -1,4 +1,7 @@
 .btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
   padding: var(--spacing-xs) var(--spacing-md);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
@@ -8,6 +11,12 @@
   cursor: pointer; 
   transition: background-color 0.2s ease;
   width: max-content;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: var(--spacing-xxs);
 }
 
 .primary { 
