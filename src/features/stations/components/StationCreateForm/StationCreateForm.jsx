@@ -4,7 +4,7 @@ import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
-import { validateStation } from '../../../../utils/validation/validateStation';
+import { validateStation } from '../../../../utils/validation/formValidators/validateStation';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const StationCreateForm = ({ onSubmit, onCancel }) => {
