@@ -5,14 +5,14 @@ import Button from '../../../../components/ui/Button/Button';
 import { validateField } from '../../../../utils/validation/fieldValidators';
 import { useState } from 'react';
 
-const StationEditForm = ({ station, onSubmit, handleToggleEdit }) => {
+const StationEditForm = ({ station, onSubmit, onCancel }) => {
   const [formData, setFormData] = useState({
     name: station.name,
     description: station.description,
   });
 
   const [errors, setErrors] = useState({
-    name: '',
+    stationName: '',
     description: '',
   });
 
@@ -27,8 +27,8 @@ const StationEditForm = ({ station, onSubmit, handleToggleEdit }) => {
     event.preventDefault();
 
     const newErrors = {
-      nameDA: validateField('name', formData.name),
-      descriptionDA: validateField('description', formData.description),
+      name: validateField('name', formData.name),
+      description: validateField('description', formData.description),
     };
 
     setErrors(newErrors);
@@ -48,6 +48,10 @@ const StationEditForm = ({ station, onSubmit, handleToggleEdit }) => {
   return (
     <>
       <FormLayout onSubmit={handleSubmit}>
+        <div className={styles.header}>
+          <h3 className={styles.title}>Rediger station</h3>
+          <p className={styles.subtitle}>Opdater navn og beskrivelse</p>
+        </div>
         <Input
           label="Stationsnavn"
           type="text"
@@ -71,15 +75,12 @@ const StationEditForm = ({ station, onSubmit, handleToggleEdit }) => {
         />
 
         <div className={styles.actions}>
+          <Button onClick={onCancel} variant="secondary" name="Fortryd" />
+
           <Button
             type="submit"
             variant="primary"
             name={isSubmitting ? 'Opdaterer...' : 'Opdater station'}
-          />
-          <Button
-            onClick={handleToggleEdit}
-            variant="secondary"
-            name="Fortryd"
           />
         </div>
       </FormLayout>

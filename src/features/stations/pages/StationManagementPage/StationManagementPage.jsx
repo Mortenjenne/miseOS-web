@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import styles from './StationManagmentPage.module.css';
+import styles from './StationManagementPage.module.css';
 import { useNotification } from '../../../../context/NotificationContext';
 import stationService from '../../services/stationService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
@@ -11,7 +11,7 @@ import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
 import { useLocation, useNavigate } from 'react-router';
 
-const StationManagmentPage = () => {
+const StationManagementPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [stations, setStations] = useState([]);
@@ -60,6 +60,7 @@ const StationManagmentPage = () => {
       const data = await stationService.create(formData);
       setStations((prev) => [...prev, data]);
       setShowForm(false);
+      notify('success', `${data.name} blev oprettet.`);
     } catch (error) {
       throw error;
     }
@@ -118,4 +119,4 @@ const StationManagmentPage = () => {
   );
 };
 
-export default StationManagmentPage;
+export default StationManagementPage;

@@ -9,7 +9,6 @@ import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog
 import StationEditForm from '../../components/StationEditForm/StationEditForm';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import { formatStationName } from '../../../../utils/formatters';
 
 const StationDetailPage = () => {
   const { id } = useParams();
@@ -27,7 +26,6 @@ const StationDetailPage = () => {
         setIsLoading(true);
         const stationData = await stationService.getById(id);
         const usersData = await stationService.getUsersByStation(id);
-
         setStation(stationData);
         setUsers(usersData);
       } catch (error) {
@@ -40,16 +38,12 @@ const StationDetailPage = () => {
     fetchData();
   }, [id]);
 
-  const handleToggleEdit = () => {
-    setIsEditing((prev) => !prev);
-  };
-
   const handleDelete = async () => {
     try {
       await stationService.remove(id);
       navigate('/admin/stations', {
         state: {
-          successMessage: `${formatStationName(station.name)} blev slettet`,
+          successMessage: `${station.name} blev slettet`,
         },
       });
     } catch (error) {
@@ -60,8 +54,9 @@ const StationDetailPage = () => {
   const handleUpdate = async (formData) => {
     try {
       const updated = await stationService.update(station.id, formData);
-      setSuggestion(updated);
+      setStation(updated);
       notify('success', 'Station opdateret.');
+      setIsEditing(false);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke opdatere forslaget.');
       throw error;
@@ -80,8 +75,8 @@ const StationDetailPage = () => {
     <>
       <div className={styles.pageContainer}>
         <PageHeader
-          title="Brugerprofil"
-          subtitle="Detaljer og rettigheder for brugeren"
+          title={station.name}
+          subtitle="Detaljer og administration af station"
         />
 
         <div className={styles.contentWrapper}>
@@ -90,7 +85,7 @@ const StationDetailPage = () => {
               <StationEditForm
                 station={station}
                 onSubmit={handleUpdate}
-                handleToggleEdit={handleToggleEdit}
+                onCancel={() => setIsEditing(false)}
               />
             ) : (
               <StationDetail station={station} users={users}>
@@ -112,7 +107,7 @@ const StationDetailPage = () => {
 
           {showConfirm && (
             <ConfirmDialog
-              message={`Slet "${formatStationName(station.name)}"?`}
+              message={`Slet "${station.name}"?`}
               onConfirm={() => {
                 handleDelete();
                 setShowConfirm(false);
