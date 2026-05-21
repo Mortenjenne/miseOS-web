@@ -17,7 +17,7 @@ const create = async (body) => {
   });
 };
 
-const seedAllergens = async (body) => {
+const seedAllergens = async () => {
   return await apiClient(RESOURCE, {
     method: 'POST',
   });

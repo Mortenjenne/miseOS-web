@@ -11,7 +11,6 @@ import RoleFilter from '../../../../components/forms/RoleFilter/RoleFilter';
 import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import { createStationOptions } from '../../../../utils/formatters';
-import { FiSearch } from 'react-icons/fi';
 
 const UserManagementPage = () => {
   const location = useLocation();

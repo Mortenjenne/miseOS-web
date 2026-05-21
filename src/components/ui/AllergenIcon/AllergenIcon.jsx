@@ -1,7 +1,7 @@
 import styles from './AllergenIcon.module.css';
 import { allergenIconByDisplayNumber } from '../../../features/allergens/utils/allergenIconMap';
 
-const AllergenIcon = ({ displayNumber, name = '', size = 'sm' }) => {
+const AllergenIcon = ({ displayNumber, size = 'sm' }) => {
   const src = allergenIconByDisplayNumber[displayNumber];
 
   if (!src) {

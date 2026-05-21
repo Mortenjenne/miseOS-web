@@ -1,7 +1,6 @@
 import styles from './AllergenManagementPage.module.css';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
-import { FiSearch, FiX } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import AllergensTable from '../../components/AllergensTable/AllergensTable';
 import Button from '../../../../components/ui/Button/Button';

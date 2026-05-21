@@ -5,7 +5,6 @@ import stationService from '../../services/stationService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
 import Button from '../../../../components/ui/Button/Button';
-import { FiSearch } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
@@ -86,7 +85,7 @@ const StationManagementPage = () => {
 
       <Card variant="table">
         <div className={styles.cardHeader}>
-          
+
           <TableSearch
             value={search}
             onChange={setSearch}

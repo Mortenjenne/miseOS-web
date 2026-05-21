@@ -59,8 +59,8 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
     event.preventDefault();
 
     const newErrors = {
-      nameDA: validateField('suggestion', nameDA, suggestion.nameDA),
-      descriptionDA: validateField('suggestion', descriptionD, suggestion.descriptionDA),
+      nameDA: validateField('suggestion', 'nameDA', suggestion.nameDA),
+      descriptionDA: validateField('suggestion', 'descriptionDA', suggestion.descriptionDA),
       targetWeek: suggestion.targetWeek ? '' : 'Vælg en uge',
       general: '',
     };
