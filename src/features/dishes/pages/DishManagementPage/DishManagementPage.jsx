@@ -12,6 +12,7 @@ import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import DishCreateForm from '../../components/DishCreateForm/DishCreateForm';
 import { createStationOptions } from '../../../../utils/formatters';
 import dishService from '../../services/dishService';
 import { ACTIVE_OPTIONS } from '../../utils/activeOptions';
@@ -27,6 +28,7 @@ const DishManagementPage = () => {
   const navigate = useNavigate();
   const { notify } = useNotification();
   const { stations } = useOutletContext();
+  const { allergens } = useOutletContext();
   const stationOptions = createStationOptions(stations);
   const [dishes, setDishes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -60,10 +62,18 @@ const DishManagementPage = () => {
     navigate(`/admin/dishes/${id}`);
   };
 
+  const handleSubmit = async (body) => {
+    try {
+      const dish = await dishService.create(body);
+      setDishes((prev) => [...prev, dish])
+    } catch (error) {
+      throw error;
+    }
+  };
+
   const resetFilter = () => handleFilterChange(DEFAULT_FILTER);
 
   const searchTerm = filter.search.trim().toLowerCase();
-
   const filteredDishes = dishes
     .filter((d) => {
       if (filter.active === 'ALL') return true;
@@ -100,54 +110,66 @@ const DishManagementPage = () => {
         subtitle="Opret og administrer retter i retbanken"
       />
 
-      <Card variant="table">
-        <div className={styles.cardHeader}>
-          <SearchFilterBar
-            filter={filter}
-            onChange={handleFilterChange}
-            options={ACTIVE_OPTIONS}
-            valueKey="active"
-            searchKey="search"
-            placeholder="Søg på ret-navn eller kreatør"
-            layout="row"
-          />
-
-          <div className={styles.filterGroup}>
-            <StationFilter
-              stationOptions={stationOptions}
-              value={filter.station}
-              onChange={(value) => handleFilterChange('station', value)}
-            />
-
-            <WeekFilter
-              value={filter.week}
-              onChange={(value) => handleFilterChange('week', value)}
-            />
-            
-            <Button
-            icon={<FiPlusCircle />}
-            name="Opret ret"
-            variant={showForm ? 'secondary' : 'primary'}
-            onClick={() => setShowForm((p) => !p)}
-          />
-          </div>
-        </div>
-        <div className={styles.tableCount}>{filteredDishes.length} retter</div>
-
-        {isLoading ? (
-          <LoadingSpinner text="Henter retter..." inline />
-        ) : (
-          <>
-            <DishesTable dishes={filteredDishes} onView={handleOnView} />
-            {filteredDishes.length === 0 && (
-              <TableEmptyState
-                text="Ingen retter matcher din søgning."
-                onReset={resetFilter}
+      {showForm ? (
+        <DishCreateForm 
+        onCancel={() => setShowForm(false)}
+        onSubmit={handleSubmit}
+        allergens={allergens}
+        />
+      ) : (
+        <>
+          <Card variant="table">
+            <div className={styles.cardHeader}>
+              <SearchFilterBar
+                filter={filter}
+                onChange={handleFilterChange}
+                options={ACTIVE_OPTIONS}
+                valueKey="active"
+                searchKey="search"
+                placeholder="Søg på ret-navn eller kreatør"
+                layout="row"
               />
+
+              <div className={styles.filterGroup}>
+                <StationFilter
+                  stationOptions={stationOptions}
+                  value={filter.station}
+                  onChange={(value) => handleFilterChange('station', value)}
+                />
+
+                <WeekFilter
+                  value={filter.week}
+                  onChange={(value) => handleFilterChange('week', value)}
+                />
+
+                <Button
+                  icon={<FiPlusCircle />}
+                  name="Opret ret"
+                  variant={showForm ? 'secondary' : 'primary'}
+                  onClick={() => setShowForm((p) => !p)}
+                />
+              </div>
+            </div>
+            <div className={styles.tableCount}>
+              {filteredDishes.length} retter
+            </div>
+
+            {isLoading ? (
+              <LoadingSpinner text="Henter retter..." inline />
+            ) : (
+              <>
+                <DishesTable dishes={filteredDishes} onView={handleOnView} />
+                {filteredDishes.length === 0 && (
+                  <TableEmptyState
+                    text="Ingen retter matcher din søgning."
+                    onReset={resetFilter}
+                  />
+                )}
+              </>
             )}
-          </>
-        )}
-      </Card>
+          </Card>
+        </>
+      )}
     </div>
   );
 };
