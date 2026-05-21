@@ -11,6 +11,7 @@ import RoleFilter from '../../../../components/forms/RoleFilter/RoleFilter';
 import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import { createStationOptions } from '../../../../utils/formatters';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const UserManagementPage = () => {
   const location = useLocation();
@@ -78,8 +79,6 @@ const UserManagementPage = () => {
     )
     .filter((u) => filter.role === 'ALL' || u.userRole === filter.role);
 
-  if (isLoading) return <p className={styles.loading}>Henter brugere...</p>;
-
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -115,12 +114,18 @@ const UserManagementPage = () => {
           {filteredUsers.length !== users.length && ` (ud af ${users.length})`}
         </div>
 
-        <UsersTable users={filteredUsers} onView={handleOnView} />
-        {filteredUsers.length === 0 && (
-          <TableEmptyState
-            text="Ingen brugere matcher din søgning."
-            onReset={resetSearch}
-          />
+        {isLoading ? (
+          <LoadingSpinner text="Henter brugere..." inline />
+        ) : (
+          <>
+            <UsersTable users={filteredUsers} onView={handleOnView} />
+            {filteredUsers.length === 0 && (
+              <TableEmptyState
+                text="Ingen brugere matcher din søgning."
+                onReset={resetSearch}
+              />
+            )}
+          </>
         )}
       </Card>
     </div>

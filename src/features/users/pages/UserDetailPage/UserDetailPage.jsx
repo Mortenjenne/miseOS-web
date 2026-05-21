@@ -11,6 +11,7 @@ import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog
 import { formatUserRole } from '../../../../utils/formatters';
 import StationSelect from '../../../../components/forms/StationSelect/StationSelect';
 import RoleSelect from '../../../../components/forms/RoleSelect/RoleSelect';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const UserDetailPage = () => {
   const { id } = useParams();
@@ -99,14 +100,6 @@ const UserDetailPage = () => {
     }
   };
 
-  if (isLoading || !user) {
-    return (
-      <div className={styles.pageContainer}>
-        <p>Henter brugerprofil...</p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -116,33 +109,39 @@ const UserDetailPage = () => {
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
-          <UserDetail user={user}>
-            <Button
-              variant="danger"
-              name="Slet bruger"
-              onClick={() => setShowConfirm(true)}
-            />
-            <div className={styles.positiveActions}>
-              <Button
-                variant="secondary"
-                name="Skift rolle"
-                onClick={() => {
-                  setSelectedValue(user.userRole);
-                  setActiveAction('ROLE');
-                }}
-                disabled={activeAction === 'ROLE'}
-              />
-              <Button
-                variant="secondary"
-                name="Skift station"
-                onClick={() => {
-                  setSelectedValue(user.station?.id || '');
-                  setActiveAction('STATION');
-                }}
-                disabled={activeAction === 'STATION'}
-              />
-            </div>
-          </UserDetail>
+          {isLoading || !user ? (
+            <LoadingSpinner text="Henter bruger information..." inline />
+          ) : (
+            <>
+              <UserDetail user={user}>
+                <Button
+                  variant="danger"
+                  name="Slet bruger"
+                  onClick={() => setShowConfirm(true)}
+                />
+                <div className={styles.positiveActions}>
+                  <Button
+                    variant="secondary"
+                    name="Skift rolle"
+                    onClick={() => {
+                      setSelectedValue(user.userRole);
+                      setActiveAction('ROLE');
+                    }}
+                    disabled={activeAction === 'ROLE'}
+                  />
+                  <Button
+                    variant="secondary"
+                    name="Skift station"
+                    onClick={() => {
+                      setSelectedValue(user.station?.id || '');
+                      setActiveAction('STATION');
+                    }}
+                    disabled={activeAction === 'STATION'}
+                  />
+                </div>
+              </UserDetail>
+            </>
+          )}
         </Card>
 
         {activeAction === 'ROLE' && (
