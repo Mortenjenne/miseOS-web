@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
 import styles from './StationManagementPage.module.css';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
 import stationService from '../../services/stationService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
@@ -10,7 +11,7 @@ import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
 import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
-import { useLocation, useNavigate } from 'react-router';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const StationManagementPage = () => {
   const navigate = useNavigate();
@@ -85,7 +86,6 @@ const StationManagementPage = () => {
 
       <Card variant="table">
         <div className={styles.cardHeader}>
-
           <TableSearch
             value={search}
             onChange={setSearch}
@@ -107,12 +107,18 @@ const StationManagementPage = () => {
             ` (ud af ${stations.length})`}
         </div>
 
-        <StationsTable stations={filteredStations} onView={handleOnView} />
-        {filteredStations.length === 0 && (
-          <TableEmptyState
-            text="Ingen stationer matcher din søgning."
-            onReset={() => setSearch('')}
-          />
+        {isLoading || !stations ? (
+          <LoadingSpinner text="Henter stationer..." inline />
+        ) : (
+          <>
+            <StationsTable stations={filteredStations} onView={handleOnView} />
+            {filteredStations.length === 0 && (
+              <TableEmptyState
+                text="Ingen stationer matcher din søgning."
+                onReset={() => setSearch('')}
+              />
+            )}
+          </>
         )}
       </Card>
     </div>
