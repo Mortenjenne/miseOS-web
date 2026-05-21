@@ -23,6 +23,7 @@ import StationManagementPage from './features/stations/pages/StationManagementPa
 import StationDetailPage from './features/stations/pages/StationDetailPage/StationDetailPage';
 import AllergenManagementPage from './features/allergens/pages/AllergenManagementPage/AllergenManagementPage';
 import AllergenDetailPage from './features/allergens/pages/AllergenDetailPage/AllergenDetailPage';
+import DishManagementPage from './features/dishes/pages/DishManagementPage/DishManagementPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -78,6 +79,10 @@ function App() {
               <Route
                 path="admin/stations/:id"
                 element={<StationDetailPage />}
+              />
+              <Route 
+              path='admin/dishes'
+              element={<DishManagementPage />} 
               />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>

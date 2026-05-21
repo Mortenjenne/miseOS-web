@@ -2,7 +2,6 @@ import styles from './SuggestionsTable.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
 import { formatDate } from '../../../../utils/dateHelpers';
-import { formatStationName } from '../../../../utils/formatters';
 
 const SuggestionsTable = ({ suggestions, onView }) => {
   return (
@@ -28,7 +27,7 @@ const SuggestionsTable = ({ suggestions, onView }) => {
                   <span className={styles.dishDesc}>{s.descriptionDA}</span>
                 </div>
               </td>
-              <td>{formatStationName(s.station?.name)}</td>
+              <td>{s.station?.name}</td>
               <td>
                 {s.createdBy.firstName} {s.createdBy.lastName}
               </td>

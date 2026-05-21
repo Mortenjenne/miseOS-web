@@ -9,6 +9,7 @@ import dishSuggestionService from '../../services/dishSuggestionService';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import { useNotification } from '../../../../context/NotificationContext';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import { STATUS_OPTIONS } from '../../utils/statusOptions';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
@@ -58,8 +59,7 @@ const KitchenSuggestionsPage = () => {
 
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
-    .filter(
-      (s) =>
+    .filter((s) =>
         s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
         s.targetWeek.toString().includes(filter.search),
     )
@@ -92,6 +92,9 @@ const KitchenSuggestionsPage = () => {
           <SearchFilterBar
             filter={filter}
             onChange={handleFilterChange}
+            options={STATUS_OPTIONS}
+            valueKey="status"
+            searchKey="search"
             placeholder="Søg på ret-navn eller uge"
           />
 

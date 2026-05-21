@@ -12,6 +12,14 @@ import Card from '../../../../components/ui/Card/Card';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { createStationOptions } from '../../../../utils/formatters';
+import { STATUS_OPTIONS } from '../../utils/statusOptions';
+
+const DEFAULT_FILTER = {
+  status: 'PENDING',
+  search: '',
+  station: 'ALL',
+  week: 'ALL',
+};
 
 const AdminSuggestionPage = () => {
   const navigate = useNavigate();
@@ -19,12 +27,7 @@ const AdminSuggestionPage = () => {
   const stationOptions = createStationOptions(stations);
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [filter, setFilter] = useState({
-    status: 'PENDING',
-    search: '',
-    station: 'ALL',
-    week: 'ALL',
-  });
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
   const { notify } = useNotification();
 
   useEffect(() => {
@@ -55,24 +58,24 @@ const AdminSuggestionPage = () => {
     navigate(`/admin/dish-suggestions/${id}`);
   };
 
-  const resetSearch = () => handleFilterChange('search', '');
+  const resetFilter = () => setFilter(DEFAULT_FILTER);
+
+  const searchTerm = filter.search.trim().toLowerCase();
 
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
-    .filter(
-      (s) =>
-        filter.station === 'ALL' ||
-        s.station.name.toUpperCase().includes(filter.station),
+    .filter((s) => filter.station === 'ALL' || s.station.name.toUpperCase().includes(filter.station),
     )
-    .filter(
-      (s) =>
-        s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
-        s.createdBy.firstName
-          .toLowerCase()
-          .includes(filter.search.toLowerCase()),
-    )
-    .filter(
-      (s) => filter.week === 'ALL' || s.targetWeek === parseInt(filter.week),
+    .filter((s) => {
+      if (!searchTerm) return true;
+      return (
+        s.nameDA.toLowerCase().includes(searchTerm) ||
+        s.createdBy.firstName.toLowerCase().includes(searchTerm) ||
+        s.createdBy.lastName.toLowerCase().includes(searchTerm) ||
+        String(s.targetWeek).includes(searchTerm)
+      );
+    })
+    .filter((s) => filter.week === 'ALL' || s.targetWeek === Number(filter.week),
     );
 
   return (
@@ -87,8 +90,10 @@ const AdminSuggestionPage = () => {
           <SearchFilterBar
             filter={filter}
             onChange={handleFilterChange}
-            placeholder="Søg på ret-navn eller kreatør"
-            layout="row"
+            options={STATUS_OPTIONS}
+            valueKey="status"
+            searchKey="search"
+            placeholder="Søg på ret-navn eller uge"
           />
 
           <div className={styles.filterGroup}>
@@ -119,7 +124,7 @@ const AdminSuggestionPage = () => {
             {filteredSuggestions.length === 0 && (
               <TableEmptyState
                 text="Ingen forslag matcher din søgning."
-                onReset={resetSearch}
+                onReset={resetFilter}
               />
             )}
           </>
