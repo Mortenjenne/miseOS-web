@@ -65,6 +65,15 @@ const AllergenManagementPage = () => {
         subtitle="Opret og administrér allergener"
       />
 
+      {showForm && (
+        <Card variant="flat">
+          <AllergenCreateForm
+            onSubmit={handleSubmit}
+            onCancel={() => setShowForm(false)}
+          />
+        </Card>
+      )}
+
       <Card variant="table">
         <div className={styles.cardHeader}>
           <div className={styles.searchWrapper}>
@@ -99,14 +108,6 @@ const AllergenManagementPage = () => {
           </div>
         )}
       </Card>
-      {showForm && (
-        <Card cols={6} variant="flat">
-          <AllergenCreateForm
-            onSubmit={handleSubmit}
-            onCancel={() => setShowForm(false)}
-          />
-        </Card>
-      )}
     </div>
   );
 };

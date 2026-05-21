@@ -51,6 +51,16 @@
   text-align: center;
 }
 
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.name {
+  font-weight: var(--weight-medium);
+}
+
 .chevron {
   color: var(--color-text-muted);
   display: flex;
