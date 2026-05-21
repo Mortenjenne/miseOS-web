@@ -1,5 +1,7 @@
 import styles from './AllergenDetailPage.module.css';
 import { useNavigate, useParams } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useNotification } from '../../../../context/NotificationContext';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import allergenService from '../../services/allergenService';
 import AllergenDetail from '../../components/AllergenDetail/AllergenDetail';
@@ -7,8 +9,7 @@ import AllergenEditForm from '../../components/AllergenEditForm/AllergenEditForm
 import Card from '../../../../components/ui/Card/Card';
 import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
-import { useState, useEffect } from 'react';
-import { useNotification } from '../../../../context/NotificationContext';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const AllergenDetailPage = () => {
   const { id } = useParams();
@@ -60,61 +61,57 @@ const AllergenDetailPage = () => {
     }
   };
 
-  if (isLoading || !allergen) {
-    return (
-      <div className={styles.pageContainer}>
-        <p>Henter allergen...</p>
-      </div>
-    );
-  }
-
   return (
-    <>
-      <div className={styles.pageContainer}>
-        <PageHeader
-          title={allergen.nameDA}
-          subtitle="Detaljer og administration af allergen"
-        />
+    <div className={styles.pageContainer}>
+      {isLoading || !allergen ? (
+        <LoadingSpinner text="Henter allergen..." inline />
+      ) : (
+        <>
+          <PageHeader
+            title={allergen.nameDA}
+            subtitle="Detaljer og administration af allergen"
+          />
 
-        <div className={styles.contentWrapper}>
-          <Card variant="flat">
-            {isEditing ? (
-              <AllergenEditForm
-                allergen={allergen}
-                onSubmit={handleUpdate}
-                onCancel={() => setIsEditing(false)}
-              />
-            ) : (
-              <AllergenDetail allergen={allergen}>
-                <Button
-                  variant="danger"
-                  name="Slet allergen"
-                  onClick={() => setShowConfirm(true)}
+          <div className={styles.contentWrapper}>
+            <Card variant="flat">
+              {isEditing ? (
+                <AllergenEditForm
+                  allergen={allergen}
+                  onSubmit={handleUpdate}
+                  onCancel={() => setIsEditing(false)}
                 />
-                <div className={styles.positiveActions}>
+              ) : (
+                <AllergenDetail allergen={allergen}>
                   <Button
-                    variant="secondary"
-                    name="Rediger allergen"
-                    onClick={() => setIsEditing(true)}
+                    variant="danger"
+                    name="Slet allergen"
+                    onClick={() => setShowConfirm(true)}
                   />
-                </div>
-              </AllergenDetail>
-            )}
-          </Card>
+                  <div className={styles.positiveActions}>
+                    <Button
+                      variant="secondary"
+                      name="Rediger allergen"
+                      onClick={() => setIsEditing(true)}
+                    />
+                  </div>
+                </AllergenDetail>
+              )}
+            </Card>
 
-          {showConfirm && (
-            <ConfirmDialog
-              message={`Slet "${allergen.nameDA}"?`}
-              onConfirm={() => {
-                handleDelete();
-                setShowConfirm(false);
-              }}
-              onCancel={() => setShowConfirm(false)}
-            />
-          )}
-        </div>
-      </div>
-    </>
+            {showConfirm && (
+              <ConfirmDialog
+                message={`Slet "${allergen.nameDA}"?`}
+                onConfirm={() => {
+                  handleDelete();
+                  setShowConfirm(false);
+                }}
+                onCancel={() => setShowConfirm(false)}
+              />
+            )}
+          </div>
+        </>
+      )}
+    </div>
   );
 };
 

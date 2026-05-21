@@ -1,16 +1,17 @@
 import styles from './AllergenManagementPage.module.css';
+import { useNotification } from '../../../../context/NotificationContext';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
 import { FiPlusCircle } from 'react-icons/fi';
 import AllergensTable from '../../components/AllergensTable/AllergensTable';
 import Button from '../../../../components/ui/Button/Button';
-import { useNotification } from '../../../../context/NotificationContext';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import allergenService from '../../services/allergenService';
 import AllergenCreateForm from '../../components/AllergenCreateForm/AllergenCreateForm';
 import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
 import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const AllergenManagementPage = () => {
   const location = useLocation();
@@ -98,6 +99,10 @@ const AllergenManagementPage = () => {
             onClick={() => setShowForm((p) => !p)}
           />
         </div>
+                {isLoading || !allergens ? (
+          <LoadingSpinner text="Henter allergener..." inline />
+        ) : (
+          <>
 
         <div className={styles.tableCount}>
           Viser {filteredAllergens.length}{' '}
@@ -106,12 +111,17 @@ const AllergenManagementPage = () => {
             ` (ud af ${allergens.length})`}
         </div>
 
-        <AllergensTable allergens={filteredAllergens} onView={handleOnView} />
-        {filteredAllergens.length === 0 && (
-          <TableEmptyState
-            text="Ingen allergener matcher din søgning."
-            onReset={() => setSearch('')}
-          />
+            <AllergensTable
+              allergens={filteredAllergens}
+              onView={handleOnView}
+            />
+            {filteredAllergens.length === 0 && (
+              <TableEmptyState
+                text="Ingen allergener matcher din søgning."
+                onReset={() => setSearch('')}
+              />
+            )}
+          </>
         )}
       </Card>
     </div>
