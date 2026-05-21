@@ -12,7 +12,7 @@ const getAllWithStats = async () => {
 
 const getUsersByStation = async (id) => {
   return await apiClient(`${RESOURCE_URL}/${id}/users`);
-}
+};
 
 const getById = async (id) => {
   return await apiClient(`${RESOURCE_URL}/${id}`);
@@ -42,4 +42,13 @@ const remove = async (id) => {
   });
 };
 
-export default { getAll, getAllWithStats, getUsersByStation, getById, getByName, create, update, remove };
+export default {
+  getAll,
+  getAllWithStats,
+  getUsersByStation,
+  getById,
+  getByName,
+  create,
+  update,
+  remove,
+};

@@ -1,15 +1,17 @@
-import { useState, useEffect } from 'react';
 import styles from './StationManagementPage.module.css';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
 import stationService from '../../services/stationService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
 import Button from '../../../../components/ui/Button/Button';
-import { FiSearch } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
-import { useLocation, useNavigate } from 'react-router';
+import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const StationManagementPage = () => {
   const navigate = useNavigate();
@@ -20,7 +22,7 @@ const StationManagementPage = () => {
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
 
-    useEffect(() => {
+  useEffect(() => {
     if (location.state?.successMessage) {
       notify('success', location.state.successMessage);
       window.history.replaceState({}, '');
@@ -73,18 +75,23 @@ const StationManagementPage = () => {
         subtitle="Opret og administrer køkkenstationer"
       />
 
+      {showForm && (
+        <Card cols={6} variant="flat">
+          <StationCreateForm
+            onSubmit={handleSubmit}
+            onCancel={() => setShowForm(false)}
+          />
+        </Card>
+      )}
+
       <Card variant="table">
         <div className={styles.cardHeader}>
-          <div className={styles.searchWrapper}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Søg efter stations navn"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={styles.searchInput}
-            />
-          </div>
+          <TableSearch
+            value={search}
+            onChange={setSearch}
+            placeholder="Søg efter stations navn"
+          />
+
           <Button
             icon={<FiPlusCircle />}
             name="Opret station"
@@ -100,21 +107,20 @@ const StationManagementPage = () => {
             ` (ud af ${stations.length})`}
         </div>
 
-        <StationsTable stations={filteredStations} onView={handleOnView} />
-        {filteredStations.length === 0 && (
-          <div className={styles.empty}>
-            Ingen stationer matcher dit filter.
-          </div>
+        {isLoading || !stations ? (
+          <LoadingSpinner text="Henter stationer..." inline />
+        ) : (
+          <>
+            <StationsTable stations={filteredStations} onView={handleOnView} />
+            {filteredStations.length === 0 && (
+              <TableEmptyState
+                text="Ingen stationer matcher din søgning."
+                onReset={() => setSearch('')}
+              />
+            )}
+          </>
         )}
       </Card>
-      {showForm && (
-        <Card cols={6} variant="flat">
-          <StationCreateForm
-            onSubmit={handleSubmit}
-            onCancel={() => setShowForm(false)}
-          />
-        </Card>
-      )}
     </div>
   );
 };

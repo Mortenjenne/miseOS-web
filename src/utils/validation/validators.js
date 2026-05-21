@@ -22,6 +22,24 @@ export const validateMaxLength = (value, max) => {
   return '';
 };
 
+export const validateNumberRange = (value, min, max) => {
+  const number = Number(value);
+
+  if (Number.isNaN(number)) {
+    return 'Skal være et tal';
+  }
+
+  if (number < min) {
+    return `Minimum værdi er ${min}`;
+  }
+
+  if (number > max) {
+    return `Maksimum værdi er ${max}`;
+  }
+
+  return '';
+};
+
 export const validateEmail = (value) => {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

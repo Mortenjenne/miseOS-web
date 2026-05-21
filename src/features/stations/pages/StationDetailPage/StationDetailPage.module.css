@@ -7,26 +7,6 @@
   width: 100%;
 }
 
-.actionCardHeader {
-  display: flex;
-  align-items: center;
-  margin-bottom: var(--spacing-md);
-}
-
-.actionTitle {
-  font-size: var(--text-base);
-  font-weight: var(--weight-bold);
-  color: var(--color-text-primary);
-  margin: 0;
-}
-
-.actionsGroup {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-md);
-}
-
 .contentWrapper {
   display: flex;
   flex-direction: column;
@@ -36,7 +16,3 @@
   margin: 0 auto;
 }
 
-.positiveActions {
-  display: flex;
-  gap: var(--spacing-md);
-}

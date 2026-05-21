@@ -7,22 +7,27 @@ import SuggestionDetail from '../../components/KitchenSuggestionDetail/KitchenSu
 import SuggestionEditForm from '../../components/SuggestionEditForm/SuggestionEditForm';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const KitchenSuggestionDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [suggestion, setSuggestion] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { notify } = useNotification();
   const { allergens } = useOutletContext();
 
   useEffect(() => {
     const fetchSuggestion = async () => {
+      setIsLoading(true);
       try {
         const data = await dishSuggestionService.getById(id);
         setSuggestion(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente forslag.');
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -62,14 +67,6 @@ const KitchenSuggestionDetailPage = () => {
     }
   };
 
-  if (!suggestion) {
-    return (
-      <div className={styles.pageContainer}>
-        <p className={styles.loading}>Henter forslag...</p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -77,24 +74,30 @@ const KitchenSuggestionDetailPage = () => {
         subtitle="Detaljer og status for dit forslag"
       />
 
-      <div className={styles.contentWrapper}>
-        <Card variant="flat">
-          {isEditing ? (
-            <SuggestionEditForm
-              suggestion={suggestion}
-              allergens={allergens}
-              onSubmit={handleSubmit}
-              handleToggleEdit={handleToggleEdit}
-            />
-          ) : (
-            <SuggestionDetail
-              suggestion={suggestion}
-              handleToggleEdit={handleToggleEdit}
-              handleDelete={handleDelete}
-            />
-          )}
-        </Card>
-      </div>
+      {isLoading || !suggestion ? (
+        <LoadingSpinner text="Henter forslag..." inline />
+      ) : (
+        <>
+          <div className={styles.contentWrapper}>
+            <Card variant="flat">
+              {isEditing ? (
+                <SuggestionEditForm
+                  suggestion={suggestion}
+                  allergens={allergens}
+                  onSubmit={handleSubmit}
+                  handleToggleEdit={handleToggleEdit}
+                />
+              ) : (
+                <SuggestionDetail
+                  suggestion={suggestion}
+                  handleToggleEdit={handleToggleEdit}
+                  handleDelete={handleDelete}
+                />
+              )}
+            </Card>
+          </div>
+        </>
+      )}
     </div>
   );
 };

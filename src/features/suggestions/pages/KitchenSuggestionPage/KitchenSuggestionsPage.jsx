@@ -8,6 +8,7 @@ import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import { useNotification } from '../../../../context/NotificationContext';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
@@ -15,25 +16,12 @@ const KitchenSuggestionsPage = () => {
   const { allergens } = useOutletContext();
   const { notify } = useNotification();
   const [suggestions, setSuggestion] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const prefill = location.state?.inspirationDish ?? null;
-
   const [filter, setFilter] = useState({
     status: 'ALL',
     search: '',
   });
-
-  const handleFilterChange = (key, value) => {
-    setFilter((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const filteredSuggestions = suggestions
-    .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
-    .filter(
-      (s) =>
-        s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
-        s.targetWeek.toString().includes(filter.search),
-    )
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   useEffect(() => {
     if (location.state?.successMessage) {
@@ -41,11 +29,14 @@ const KitchenSuggestionsPage = () => {
       window.history.replaceState({}, '');
     }
     const fetchSuggestions = async () => {
+      setIsLoading(true);
       try {
         const data = await dishSuggestionService.getAll();
         setSuggestion(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente forslag.');
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -60,6 +51,19 @@ const KitchenSuggestionsPage = () => {
   const handleSeeMore = (id) => {
     navigate(`/kitchen/suggestions/${id}`);
   };
+
+  const handleFilterChange = (key, value) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const filteredSuggestions = suggestions
+    .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
+    .filter(
+      (s) =>
+        s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
+        s.targetWeek.toString().includes(filter.search),
+    )
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   return (
     <div className={styles.pageContainer}>
@@ -91,10 +95,14 @@ const KitchenSuggestionsPage = () => {
             placeholder="Søg på ret-navn eller uge"
           />
 
-          <SuggestionList
-            dishSuggestions={filteredSuggestions}
-            handleSeeMore={handleSeeMore}
-          />
+          {isLoading || !suggestions ? (
+            <LoadingSpinner text="Henter dine forslag..." inline />
+          ) : (
+            <SuggestionList
+              dishSuggestions={filteredSuggestions}
+              handleSeeMore={handleSeeMore}
+            />
+          )}
         </Card>
       </div>
     </div>

@@ -6,21 +6,26 @@ import dishSuggestionService from '../../services/dishSuggestionService';
 import AdminSuggestionDetail from '../../components/AdminSuggestionDetail/AdminSuggestionDetail';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const AdminSuggestionDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [suggestion, setSuggestion] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const { notify } = useNotification();
   const { allergens } = useOutletContext();
 
   useEffect(() => {
     const fetchSuggestion = async () => {
+      setIsLoading(true);
       try {
         const data = await dishSuggestionService.getById(id);
         setSuggestion(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente forslag.');
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -66,27 +71,25 @@ const AdminSuggestionDetailPage = () => {
     }
   };
 
-  if (!suggestion) {
-    return (
-      <div className={styles.pageContainer}>
-        <p className={styles.loading}>Henter forslag...</p>
-      </div>
-    );
-  }
-
   return (
     <div className={styles.pageContainer}>
       <PageHeader title="Menuforslag" subtitle="Gennemse og vurder forslag" />
 
       <div className={styles.contentWrapper}>
         <Card variant="flat">
-          <AdminSuggestionDetail
-            suggestion={suggestion}
-            onUpdate={handleUpdate}
-            onApprove={handleApprove}
-            onReject={handleReject}
-            allergens={allergens}
-          />
+          {isLoading || !suggestion ? (
+            <LoadingSpinner text="Henter forslag..." inline />
+          ) : (
+            <>
+              <AdminSuggestionDetail
+                suggestion={suggestion}
+                onUpdate={handleUpdate}
+                onApprove={handleApprove}
+                onReject={handleReject}
+                allergens={allergens}
+              />
+            </>
+          )}
         </Card>
       </div>
     </div>

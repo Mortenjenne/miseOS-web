@@ -5,7 +5,7 @@ import Textarea from '../../../../components/ui/Input/Textarea';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
-import { validateField } from '../../../../utils/validation/fieldValidators';
+import { validateSuggestion } from '../../../../utils/validation/formValidators/validateSuggestion';
 import { useState } from 'react';
 
 const SuggestionEditForm = ({
@@ -44,14 +44,10 @@ const SuggestionEditForm = ({
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const newErrors = {
-      nameDA: validateField('nameDA', formData.nameDA),
-      descriptionDA: validateField('descriptionDA', formData.descriptionDA),
-    };
-
-    setErrors(newErrors);
-
-    const hasErrors = Object.values(newErrors).some(Boolean);
+    const { errors: validationErrors, hasErrors } =
+      validateSuggestion(formData);
+    console.log(validationErrors);
+    setErrors(validationErrors);
 
     if (hasErrors) return;
 

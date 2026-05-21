@@ -6,14 +6,16 @@ import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import ProfileSummary from '../../components/ProfileSummary/ProfileSummary';
 import ChangeEmailForm from '../../components/ChangeEmailForm/ChangeEmailForm';
 import ChangePasswordForm from '../../components/ChangePasswordForm/ChangePasswordForm';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const UserProfilePage = () => {
   const { notify } = useNotification();
   const [profileData, setProfileData] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const fetchProfile = async () => {
+      setIsLoading(true);
       try {
         const data = await userService.getMe();
         setProfileData(data);
@@ -44,33 +46,34 @@ const UserProfilePage = () => {
       });
       notify('success', 'Din adgangskode er blevet ændret');
     } catch (error) {
-      throw error; 
+      throw error;
     }
   };
-
-  if (isLoading || !profileData) {
-    return (
-      <div className={styles.pageContainer}>
-        <p>Henter profil...</p>
-      </div>
-    );
-  }
 
   return (
     <div className={styles.pageContainer}>
       <div className={styles.contentWrapper}>
-      <PageHeader
-        title="Min Profil"
-        subtitle="Administrer din konto og sikkerhed"
-      />
+        <PageHeader
+          title="Min Profil"
+          subtitle="Administrer din konto og sikkerhed"
+        />
 
-      <div className={styles.contentWrapper}>
-        <ProfileSummary profileData={profileData} />
+        {isLoading || !profileData ? (
+          <LoadingSpinner text="Henter bruger information..." inline />
+        ) : (
+          <>
+            <div className={styles.contentWrapper}>
+              <ProfileSummary profileData={profileData} />
 
-        <ChangeEmailForm onSubmit={handleEmailUpdate} currentEmail={profileData.email} />
+              <ChangeEmailForm
+                onSubmit={handleEmailUpdate}
+                currentEmail={profileData.email}
+              />
 
-        <ChangePasswordForm onSubmit={handlePasswordUpdate} />
-        </div>
+              <ChangePasswordForm onSubmit={handlePasswordUpdate} />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

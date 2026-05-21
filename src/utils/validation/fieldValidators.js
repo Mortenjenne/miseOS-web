@@ -1,14 +1,31 @@
-import fieldConfig from '../config/fieldConfig';
-import { validateMinLength, validateMaxLength } from './validators';
+import fieldConfig from './config/fieldConfig';
+
+import {
+  validateRequired,
+  validateMinLength,
+  validateMaxLength,
+  validateNumberRange,
+} from './validators';
 
 const SAFE_TEXT_REGEX = /^[\p{L}0-9\s&,.\-():]*$/u;
 
-export const validateField = (field, value) => {
-  const config = fieldConfig[field];
+export const validateField = (entity, field, value) => {
+  const config = fieldConfig[entity]?.[field];
 
   if (!config) return '';
 
-  const trimmed = value.trim();
+  if (config.type === 'number') {
+    return (
+      validateRequired(String(value ?? '')) ||
+      validateNumberRange(value, config.min, config.max)
+    );
+  }
+
+  const trimmed = String(value ?? '').trim();
+
+  const requiredError = validateRequired(trimmed);
+
+  if (requiredError) return requiredError;
 
   const minError = validateMinLength(trimmed, config.min);
 

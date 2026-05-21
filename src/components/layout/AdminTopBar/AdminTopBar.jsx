@@ -30,7 +30,7 @@ const AdminTopBar = ({ totalPending }) => {
 
   const goToProfile = () => {
     navigate('/admin/profile');
-  }
+  };
 
   return (
     <div className={styles.topBarContainer}>

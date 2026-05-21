@@ -8,8 +8,10 @@ import Card from '../../../../components/ui/Card/Card';
 import UsersTable from '../../components/UsersTable/UsersTable';
 import StationFilter from '../../../../components/forms/StationFilter/StationFilter';
 import RoleFilter from '../../../../components/forms/RoleFilter/RoleFilter';
+import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import { createStationOptions } from '../../../../utils/formatters';
-import { FiSearch } from 'react-icons/fi';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const UserManagementPage = () => {
   const location = useLocation();
@@ -58,6 +60,8 @@ const UserManagementPage = () => {
     setFilter((prev) => ({ ...prev, [key]: value }));
   };
 
+  const resetSearch = () => handleFilterChange('search', '');
+
   const filteredUsers = users
     .filter((u) => {
       const search = filter.search.toLowerCase();
@@ -75,8 +79,6 @@ const UserManagementPage = () => {
     )
     .filter((u) => filter.role === 'ALL' || u.userRole === filter.role);
 
-  if (isLoading) return <p className={styles.loading}>Henter brugere...</p>;
-
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -86,16 +88,11 @@ const UserManagementPage = () => {
 
       <Card variant="table">
         <div className={styles.cardHeader}>
-          <div className={styles.searchWrapper}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Søg efter navn eller email"
-              value={filter.search}
-              onChange={(e) => handleFilterChange('search', e.target.value)}
-              className={styles.searchInput}
-            />
-          </div>
+          <TableSearch
+            value={filter.search}
+            onChange={(value) => handleFilterChange('search', value)}
+            placeholder="Søg efter navn eller email"
+          />
 
           <div className={styles.filterGroup}>
             <StationFilter
@@ -117,9 +114,18 @@ const UserManagementPage = () => {
           {filteredUsers.length !== users.length && ` (ud af ${users.length})`}
         </div>
 
-        <UsersTable users={filteredUsers} onView={handleOnView} />
-        {filteredUsers.length === 0 && (
-          <div className={styles.empty}>Ingen brugere matcher dit filter.</div>
+        {isLoading ? (
+          <LoadingSpinner text="Henter brugere..." inline />
+        ) : (
+          <>
+            <UsersTable users={filteredUsers} onView={handleOnView} />
+            {filteredUsers.length === 0 && (
+              <TableEmptyState
+                text="Ingen brugere matcher din søgning."
+                onReset={resetSearch}
+              />
+            )}
+          </>
         )}
       </Card>
     </div>

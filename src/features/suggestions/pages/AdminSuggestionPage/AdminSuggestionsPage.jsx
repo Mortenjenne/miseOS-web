@@ -9,6 +9,8 @@ import WeekFilter from '../../../../components/forms/WeekFilter/WeekFilter';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { createStationOptions } from '../../../../utils/formatters';
 
 const AdminSuggestionPage = () => {
@@ -53,6 +55,8 @@ const AdminSuggestionPage = () => {
     navigate(`/admin/dish-suggestions/${id}`);
   };
 
+  const resetSearch = () => handleFilterChange('search', '');
+
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
     .filter(
@@ -70,8 +74,6 @@ const AdminSuggestionPage = () => {
     .filter(
       (s) => filter.week === 'ALL' || s.targetWeek === parseInt(filter.week),
     );
-
-  if (isLoading) return <p className={styles.loading}>Henter forslag...</p>;
 
   return (
     <div className={styles.pageContainer}>
@@ -106,12 +108,21 @@ const AdminSuggestionPage = () => {
           {filteredSuggestions.length} forslag
         </div>
 
-        <SuggestionsTabel
-          suggestions={filteredSuggestions}
-          onView={handleOnView}
-        />
-        {filteredSuggestions.length === 0 && (
-          <div className={styles.empty}>Ingen forslag matcher dit filter.</div>
+        {isLoading ? (
+          <LoadingSpinner text="Henter forslag..." inline />
+        ) : (
+          <>
+            <SuggestionsTabel
+              suggestions={filteredSuggestions}
+              onView={handleOnView}
+            />
+            {filteredSuggestions.length === 0 && (
+              <TableEmptyState
+                text="Ingen forslag matcher din søgning."
+                onReset={resetSearch}
+              />
+            )}
+          </>
         )}
       </Card>
     </div>

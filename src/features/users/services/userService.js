@@ -19,7 +19,7 @@ const update = async (id, body) => {
 
 const getMe = async () => {
   return await apiClient(`${RESOURCE}/me`);
-}
+};
 
 const assignRole = async (id, body) => {
   return await apiClient(`${RESOURCE}/${id}/role`, {

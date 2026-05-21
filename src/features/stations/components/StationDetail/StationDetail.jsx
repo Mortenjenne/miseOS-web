@@ -26,7 +26,9 @@ const StationDetail = ({ station, users = [], children }) => {
         <div className={styles.metaGrid}>
           <div className={styles.field}>
             <span className={styles.label}>Oprettet</span>
-            <span className={styles.value}>{formatDate(station.createdAt)}</span>
+            <span className={styles.value}>
+              {formatDate(station.createdAt)}
+            </span>
           </div>
           <div className={styles.field}>
             <span className={styles.label}>Senest opdateret</span>
@@ -41,18 +43,24 @@ const StationDetail = ({ station, users = [], children }) => {
         <h3 className={styles.groupLabel}>
           Tilknyttede kokke ({users.length})
         </h3>
-        
+
         {users.length === 0 ? (
-          <p className={styles.emptyText}>Ingen medarbejdere er tilknyttet dette parti endnu.</p>
+          <p className={styles.emptyText}>
+            Ingen medarbejdere er tilknyttet dette parti endnu.
+          </p>
         ) : (
           <div className={styles.userList}>
             {users.map((user) => (
-              <div 
-              key={user.id} 
-              className={styles.userItem}
-              onClick={() => navigate(`/admin/users/${user.id}`)}
+              <div
+                key={user.id}
+                className={styles.userItem}
+                onClick={() => navigate(`/admin/users/${user.id}`)}
               >
-                <Avatar firstName={user.firstName} lastName={user.lastName} size="md" />
+                <Avatar
+                  firstName={user.firstName}
+                  lastName={user.lastName}
+                  size="md"
+                />
                 <div className={styles.userInfo}>
                   <span className={styles.userName}>
                     {user.firstName} {user.lastName}

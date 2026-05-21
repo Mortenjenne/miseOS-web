@@ -21,6 +21,8 @@ import UserDetailPage from './features/users/pages/UserDetailPage/UserDetailPage
 import UserProfilePage from './features/users/pages/UserProfilePage/UserProfilePage';
 import StationManagementPage from './features/stations/pages/StationManagementPage/StationManagementPage';
 import StationDetailPage from './features/stations/pages/StationDetailPage/StationDetailPage';
+import AllergenManagementPage from './features/allergens/pages/AllergenManagementPage/AllergenManagementPage';
+import AllergenDetailPage from './features/allergens/pages/AllergenDetailPage/AllergenDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -61,7 +63,18 @@ function App() {
               />
               <Route path="admin/users" element={<UserManagementPage />} />
               <Route path="admin/users/:id" element={<UserDetailPage />} />
-              <Route path="admin/stations" element={<StationManagementPage />} />
+              <Route
+                path="admin/stations"
+                element={<StationManagementPage />}
+              />
+              <Route
+                path="admin/allergens"
+                element={<AllergenManagementPage />}
+              />
+              <Route
+                path="admin/allergens/:id"
+                element={<AllergenDetailPage />}
+              />
               <Route
                 path="admin/stations/:id"
                 element={<StationDetailPage />}
