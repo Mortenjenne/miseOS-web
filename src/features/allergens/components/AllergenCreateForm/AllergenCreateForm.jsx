@@ -18,7 +18,6 @@ const emptyForm = {
 
 const AllergenCreateForm = ({ onSubmit, onCancel }) => {
   const { notify } = useNotification();
-
   const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState(emptyForm);
   const [isSubmitting, setIsSubmitting] = useState(false);

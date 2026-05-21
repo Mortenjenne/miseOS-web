@@ -9,6 +9,8 @@ import { FiSearch } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import StationsTable from '../../components/StationsTable/StationsTable';
 import StationCreateForm from '../../components/StationCreateForm/StationCreateForm';
+import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import { useLocation, useNavigate } from 'react-router';
 
 const StationManagementPage = () => {
@@ -84,16 +86,13 @@ const StationManagementPage = () => {
 
       <Card variant="table">
         <div className={styles.cardHeader}>
-          <div className={styles.searchWrapper}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Søg efter stations navn"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={styles.searchInput}
-            />
-          </div>
+          
+          <TableSearch
+            value={search}
+            onChange={setSearch}
+            placeholder="Søg efter stations navn"
+          />
+
           <Button
             icon={<FiPlusCircle />}
             name="Opret station"
@@ -111,9 +110,10 @@ const StationManagementPage = () => {
 
         <StationsTable stations={filteredStations} onView={handleOnView} />
         {filteredStations.length === 0 && (
-          <div className={styles.empty}>
-            Ingen stationer matcher dit filter.
-          </div>
+          <TableEmptyState
+            text="Ingen stationer matcher din søgning."
+            onReset={() => setSearch('')}
+          />
         )}
       </Card>
     </div>

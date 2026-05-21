@@ -9,6 +9,7 @@ import WeekFilter from '../../../../components/forms/WeekFilter/WeekFilter';
 import dishSuggestionService from '../../services/dishSuggestionService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 import { createStationOptions } from '../../../../utils/formatters';
 
 const AdminSuggestionPage = () => {
@@ -52,6 +53,8 @@ const AdminSuggestionPage = () => {
   const handleOnView = (id) => {
     navigate(`/admin/dish-suggestions/${id}`);
   };
+
+  const resetSearch = () => handleFilterChange('search', '');
 
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
@@ -111,7 +114,10 @@ const AdminSuggestionPage = () => {
           onView={handleOnView}
         />
         {filteredSuggestions.length === 0 && (
-          <div className={styles.empty}>Ingen forslag matcher dit filter.</div>
+          <TableEmptyState
+            text="Ingen forslag matcher din søgning."
+            onReset={resetSearch}
+          />
         )}
       </Card>
     </div>

@@ -1,23 +1,33 @@
 import styles from './AllergenManagementPage.module.css';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
-import { FiSearch } from 'react-icons/fi';
+import { FiSearch, FiX } from 'react-icons/fi';
 import { FiPlusCircle } from 'react-icons/fi';
 import AllergensTable from '../../components/AllergensTable/AllergensTable';
 import Button from '../../../../components/ui/Button/Button';
 import { useNotification } from '../../../../context/NotificationContext';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import allergenService from '../../services/allergenService';
 import AllergenCreateForm from '../../components/AllergenCreateForm/AllergenCreateForm';
+import TableSearch from '../../../../components/forms/TableSearch/TableSearch';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
 
 const AllergenManagementPage = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const { notify } = useNotification();
   const [isLoading, setIsLoading] = useState(false);
   const [allergens, setAllergens] = useState([]);
   const [search, setSearch] = useState('');
   const [showForm, setShowForm] = useState(false);
+
+  useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
+  }, []);
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -76,16 +86,12 @@ const AllergenManagementPage = () => {
 
       <Card variant="table">
         <div className={styles.cardHeader}>
-          <div className={styles.searchWrapper}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Søg efter allergenens navn"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={styles.searchInput}
-            />
-          </div>
+          <TableSearch
+            value={search}
+            onChange={setSearch}
+            placeholder="Søg efter allergen navn"
+          />
+
           <Button
             icon={<FiPlusCircle />}
             name="Opret allergene"
@@ -103,9 +109,10 @@ const AllergenManagementPage = () => {
 
         <AllergensTable allergens={filteredAllergens} onView={handleOnView} />
         {filteredAllergens.length === 0 && (
-          <div className={styles.empty}>
-            Ingen allergener matcher dit filter.
-          </div>
+          <TableEmptyState
+            text="Ingen allergener matcher din søgning."
+            onReset={() => setSearch('')}
+          />
         )}
       </Card>
     </div>
