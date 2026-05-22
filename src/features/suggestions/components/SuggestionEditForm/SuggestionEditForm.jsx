@@ -46,7 +46,6 @@ const SuggestionEditForm = ({
 
     const { errors: validationErrors, hasErrors } =
       validateSuggestion(formData);
-    console.log(validationErrors);
     setErrors(validationErrors);
 
     if (hasErrors) return;

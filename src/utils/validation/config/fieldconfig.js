@@ -3,6 +3,12 @@ const fieldConfig = {
     nameDA: { min: 2, max: 100 },
     descriptionDA: { min: 5, max: 200 },
   },
+    dish: {
+    nameDA: { min: 2, max: 100 },
+    descriptionDA: { min: 5, max: 200 },
+    nameEN: { min: 2, max: 100 },
+    descriptionEN: { min: 5, max: 200 },
+  },
   station: {
     name: { min: 2, max: 100 },
     description: { min: 5, max: 200 },

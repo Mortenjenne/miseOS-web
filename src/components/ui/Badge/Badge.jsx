@@ -1,12 +1,15 @@
 import styles from './Badge.module.css';
 
 const Badge = ({ status, label }) => {
+  const normalizedStatus =
+    typeof status === 'boolean' ? (status ? 'ACTIVE' : 'DISABLED') : status;
+
   const statusColorMap = {
     PENDING: styles.warning,
     RESERVED: styles.warning,
     APPROVED: styles.success,
     PAID: styles.success,
-    ENABLED: styles.success,
+    ACTIVE: styles.success,
     REJECTED: styles.danger,
     CANCELLED: styles.danger,
     SOLD_OUT: styles.danger,
@@ -20,7 +23,7 @@ const Badge = ({ status, label }) => {
     RESERVED: 'Reserveret',
     APPROVED: 'Godkendt',
     PAID: 'Betalt',
-    ENABLED: 'Aktiv',
+    ACTIVE: 'Aktiv',
     REJECTED: 'Afvist',
     CANCELLED: 'Annulleret',
     SOLD_OUT: 'Udsolgt',
@@ -29,8 +32,9 @@ const Badge = ({ status, label }) => {
     PUBLISHED: 'Udgivet',
   };
 
-  const colorClass = statusColorMap[status] || styles.neutral;
-  const displayLabel = labelTranslations[status] || status;
+  const colorClass = statusColorMap[normalizedStatus] || styles.neutral;
+
+  const displayLabel = labelTranslations[normalizedStatus] || normalizedStatus;
 
   return (
     <span className={`${styles.badge} ${colorClass}`}>{displayLabel}</span>
