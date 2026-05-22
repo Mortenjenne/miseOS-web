@@ -1,7 +1,7 @@
 import styles from './DishManagementPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate, useOutletContext } from 'react-router';
+import { useLocation, useNavigate, useOutletContext } from 'react-router';
 import Button from '../../../../components/ui/Button/Button';
 import { FiPlusCircle } from 'react-icons/fi';
 import DishesTable from '../../components/DishesTable/DishesTable';
@@ -26,6 +26,7 @@ const DEFAULT_FILTER = {
 
 const DishManagementPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { notify } = useNotification();
   const { stations } = useOutletContext();
   const { allergens } = useOutletContext();
@@ -34,6 +35,13 @@ const DishManagementPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState(DEFAULT_FILTER);
   const [showForm, setShowForm] = useState(false);
+
+    useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
+  }, []);
 
   useEffect(() => {
     const fetchDishes = async () => {

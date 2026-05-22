@@ -7,7 +7,7 @@ const getAll = async (params) => {
   return await apiClient(`${RESOURCE}${queryString ? `?${queryString}` : ''}`);
 };
 
-const getAwailableForWeek = async (params) => {
+const getAvailableForWeek = async (params) => {
   const queryString = getQueryParams(params);
   return await apiClient(
     `${RESOURCE}/available${queryString ? `?${queryString}` : ''}`,
@@ -49,7 +49,7 @@ const deActivate = async (id) => {
 };
 
 const remove = async (id) => {
-  return await apiClient(RESOURCE, {
+  return await apiClient(`${RESOURCE}/${id}`, {
     method: 'DELETE',
   });
 };
@@ -75,4 +75,4 @@ const getQueryParams = (params = {}) => {
   return query.toString();
 };
 
-export default { getAll, getAwailableForWeek, getById, getGrouped, create, update, remove, activate, deActivate }
+export default { getAll, getAvailableForWeek, getById, getGrouped, create, update, remove, activate, deActivate }

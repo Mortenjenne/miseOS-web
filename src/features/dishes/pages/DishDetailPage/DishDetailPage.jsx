@@ -7,11 +7,15 @@ import DishDetail from '../../components/DishDetail/DishDetail';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
+import DishEditForm from '../../components/DishEditForm/DishEditForm';
 
 const DishDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [dish, setDish] = useState(null);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { notify } = useNotification();
   const { allergens } = useOutletContext();
@@ -37,41 +41,41 @@ const DishDetailPage = () => {
       const updated = await dishService.update(dish.id, formData);
       setDish(updated);
       notify('success', `${updated.nameDA} opdateret!`);
+      setIsEditing(false); 
     } catch (error) {
       notify('error', error.message || 'Kunne ikke opdatere ret.');
       throw error;
     }
   };
 
-  const handleDeActivate = async (id) => {
+  const handleDeActivate = async () => {
     try {
       const data = await dishService.deActivate(id);
       setDish(data);
-      notify('success', `${updated.nameDA} deaktiveret!`);
+      notify('success', `${data.nameDA} deaktiveret!`);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke deaktivere ret.');
       throw error;
     }
   };
 
-  const handleActivate = async (id) => {
+  const handleActivate = async () => {
     try {
       const data = await dishService.activate(id);
       setDish(data);
-      notify('success', `${updated.nameDA} aktiveret!`);
+      notify('success', `${data.nameDA} aktiveret!`);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke aktivere ret.');
       throw error;
     }
   };
 
-  const handleRemove = async (id) => {
+  const handleRemove = async () => {
     try {
+      console.log(id);
       await dishService.remove(id);
-      navigate('/kitchen/suggestions', {
-        state: {
-          successMessage: 'Forslaget blev slettet.',
-        },
+      navigate('/admin/dishes', {
+        state: { successMessage: `${dish.nameDA} blev slettet.` },
       });
     } catch (error) {
       notify('error', error.message || 'Kunne ikke slette retten.');
@@ -88,17 +92,37 @@ const DishDetailPage = () => {
             <LoadingSpinner text="Henter ret..." inline />
           ) : (
             <>
+            {!isEditing ? (
               <DishDetail
                 dish={dish}
-                onUpdate={handleUpdate}
+                onUpdate={() => setIsEditing(true)}
                 onDeactivate={handleDeActivate}
                 onActivate={handleActivate}
-                onDelete={handleRemove}
-    
+                onDelete={() => setShowConfirm(true)}
               />
+              ) : (
+                <DishEditForm
+                dish={dish}
+                allergens={allergens}
+                onSubmit={handleUpdate}
+                onCancel={() => setIsEditing(false)} 
+                />
+              )
+              }
             </>
           )}
         </Card>
+
+        {showConfirm && (
+          <ConfirmDialog
+            message={`Slet "${dish.nameDA}"?`}
+            onConfirm={() => {
+              handleRemove();
+              setShowConfirm(false);
+            }}
+            onCancel={() => setShowConfirm(false)}
+          />
+        )}
       </div>
     </div>
   );
