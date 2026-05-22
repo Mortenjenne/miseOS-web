@@ -4,7 +4,6 @@ import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
-import WeekSelector from '../../../../components/forms/WeekSelector/WeekSelector';
 import Card from '../../../../components/ui/Card/Card';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validation/fieldValidators';

@@ -2,7 +2,6 @@ import styles from './DishesTable.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import AllergenIconStock from '../../../../components/ui/AllergenIconStack/AllergenIconStack';
 import { FiChevronRight } from 'react-icons/fi';
-import { formatDate } from '../../../../utils/dateHelpers';
 
 const DishesTable = ({ dishes, onView }) => {
   return (
