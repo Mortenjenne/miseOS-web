@@ -78,6 +78,16 @@ const DishDetailPage = () => {
         state: { successMessage: `${dish.nameDA} blev slettet.` },
       });
     } catch (error) {
+          const status = error?.status || error?.response?.status;
+
+    if (status === 409) {
+      notify(
+        'error',
+        'Retten kan ikke slettes, fordi den allerede bruges i en eller flere menuer. Deaktiver den i stedet.',
+      );
+      setShowConfirm(false);
+      return;
+    }
       notify('error', error.message || 'Kunne ikke slette retten.');
     }
   };

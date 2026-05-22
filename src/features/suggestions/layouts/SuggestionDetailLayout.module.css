@@ -115,9 +115,55 @@
   line-height: 1.6;
 }
 
+.allergenGrid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.allergenItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 140px;
+}
+
+.allergenText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.allergenName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.allergenMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
 .actions {
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--color-border);
   padding-top: var(--spacing-md);
+}
+
+@media (max-width: 1100px) {
+  .allergenGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .allergenGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

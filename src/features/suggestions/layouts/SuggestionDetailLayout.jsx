@@ -1,6 +1,6 @@
 import styles from './SuggestionDetailLayout.module.css';
 import Badge from '../../../components/ui/Badge/Badge';
-import AllergenPill from '../../../components/ui/AllergenPill/AllergenPill';
+import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
 import { getWeekDateString, formatDate } from '../../../utils/dateHelpers';
 import { formatStationName } from '../../../utils/formatters';
 import { useNavigate } from 'react-router-dom';
@@ -25,13 +25,25 @@ const SuggestionDetailLayout = ({ suggestion, children }) => {
         <p className={styles.description}>{suggestion.descriptionDA}</p>
       </div>
 
-      {suggestion.allergens?.length > 0 && (
+            {suggestion.allergens?.length > 0 && (
         <div className={styles.group}>
           <h3 className={styles.groupLabel}>Allergener</h3>
-          <div className={styles.allergenList}>
-            {suggestion.allergens.map((a) => (
-              <AllergenPill key={a.id} allergen={a} />
-            ))}
+
+          <div className={styles.allergenGrid}>
+            {suggestion.allergens
+              .slice()
+              .sort((a, b) => a.displayNumber - b.displayNumber)
+              .map((a) => (
+                <div key={a.id} className={styles.allergenItem}>
+                  <AllergenIcon displayNumber={a.displayNumber} size="sm" />
+                  <div className={styles.allergenText}>
+                    <span className={styles.allergenName}>{a.nameDA}</span>
+                    <span className={styles.allergenMeta}>
+                      #{a.displayNumber}
+                    </span>
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
       )}

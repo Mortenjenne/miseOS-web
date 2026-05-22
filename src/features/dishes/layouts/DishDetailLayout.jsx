@@ -55,7 +55,7 @@ const DishDetailLayout = ({ dish, actions }) => {
         <div className={styles.metaGrid}>
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
-            <span className={styles.value}>{dish.station.name}</span>
+            <span className={styles.value}>{dish.station.name ?? '-'}</span>
           </div>
 
           <div className={styles.field}>
@@ -76,6 +76,13 @@ const DishDetailLayout = ({ dish, actions }) => {
             <span className={styles.label}>Oversættelser</span>
             <span className={styles.value}>
               {dish.hasTranslations ? 'Ja' : 'Nej'}
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Brugt i menuer</span>
+            <span className={styles.value}>
+              {dish.menuCount ?? '-'} {dish.menuCount === 1 ? 'menu' : 'menuer'}
             </span>
           </div>
 
