@@ -96,10 +96,9 @@
 }
 
 .allergenGrid {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: grid;
   gap: var(--spacing-md);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .allergenItem {
@@ -147,3 +146,16 @@
   display: flex;
   gap: var(--spacing-md);
 }
+
+@media (max-width: 1100px) {
+  .allergenGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .allergenGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

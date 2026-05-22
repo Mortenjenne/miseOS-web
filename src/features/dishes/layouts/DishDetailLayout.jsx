@@ -3,7 +3,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import Badge from '../../../components/ui/Badge/Badge';
 import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
-import { formatDate } from '../../../utils/dateHelpers';
+import { formatDate, getWeekDateString } from '../../../utils/dateHelpers';
 
 const DishDetailLayout = ({ dish, actions }) => {
   const navigate = useNavigate();
@@ -31,20 +31,20 @@ const DishDetailLayout = ({ dish, actions }) => {
           <h3 className={styles.groupLabel}>Allergener</h3>
 
           <div className={styles.allergenGrid}>
-            {dish.allergens.map((a) => (
-              <div key={a.id} className={styles.allergenItem}>
-                <AllergenIcon
-                  displayNumber={a.displayNumber}
-                  size="sm"
-                />
-                <div className={styles.allergenText}>
-                  <span className={styles.allergenName}>{a.nameDA}</span>
-                  <span className={styles.allergenMeta}>
-                    #{a.displayNumber}
-                  </span>
+            {dish.allergens
+              .slice()
+              .sort((a, b) => a.displayNumber - b.displayNumber)
+              .map((a) => (
+                <div key={a.id} className={styles.allergenItem}>
+                  <AllergenIcon displayNumber={a.displayNumber} size="sm" />
+                  <div className={styles.allergenText}>
+                    <span className={styles.allergenName}>{a.nameDA}</span>
+                    <span className={styles.allergenMeta}>
+                      #{a.displayNumber}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       )}
@@ -55,15 +55,13 @@ const DishDetailLayout = ({ dish, actions }) => {
         <div className={styles.metaGrid}>
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
-            <span className={styles.value}>
-              {dish.station.name}
-            </span>
+            <span className={styles.value}>{dish.station.name}</span>
           </div>
 
           <div className={styles.field}>
             <span className={styles.label}>Oprindelse</span>
             <span className={styles.value}>
-              Uge {dish.originWeek} / {dish.originYear}
+              {`Uge ${dish.originWeek} / ${dish.originYear} - ${getWeekDateString(dish.originYear, dish.originWeek)}`}
             </span>
           </div>
 
@@ -93,36 +91,30 @@ const DishDetailLayout = ({ dish, actions }) => {
         </div>
       </div>
 
-      {(dish.nameEN || dish.descriptionEN) && (
-        <div className={styles.group}>
-          <h3 className={styles.groupLabel}>Engelsk oversættelser</h3>
+      <div className={styles.group}>
+        <h3 className={styles.groupLabel}>Engelsk oversættelse</h3>
+
+        {dish.hasTranslations ? (
           <div className={styles.metaGrid}>
             <div className={styles.field}>
               <span className={styles.label}>Navn (EN)</span>
-              <span className={styles.value}>
-                {dish.nameEN || <span className={styles.muted}>—</span>}
-              </span>
+              <span className={styles.value}>{dish.nameEN}</span>
             </div>
-
             <div className={styles.field}>
               <span className={styles.label}>Beskrivelse (EN)</span>
-              <span className={styles.value}>
-                {dish.descriptionEN || <span className={styles.muted}>—</span>}
-              </span>
+              <span className={styles.value}>{dish.descriptionEN}</span>
             </div>
           </div>
-        </div>
-      )}
+        ) : (
+          <span className={styles.muted}>Ingen engelsk oversættelse</span>
+        )}
+      </div>
 
       {actions && (
         <div className={styles.actionsGroup}>
-          <div className={styles.actionsLeft}>
-            {actions.left}
-          </div>
+          <div className={styles.actionsLeft}>{actions.left}</div>
 
-          <div className={styles.actionsRight}>
-            {actions.right}
-          </div>
+          <div className={styles.actionsRight}>{actions.right}</div>
         </div>
       )}
     </div>

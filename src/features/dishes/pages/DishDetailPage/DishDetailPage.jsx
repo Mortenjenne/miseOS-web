@@ -34,7 +34,7 @@ const DishDetailPage = () => {
     };
 
     fetchDish();
-  }, [id, notify]);
+  }, [id]);
 
   const handleUpdate = async (formData) => {
     try {
