@@ -1,16 +1,13 @@
+import styles from './PublicMenuPage.module.css';
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService.js';
-import Notification from '../../components/ui/Notification/Notification.jsx';
-import MenuGrid from '../../components/Menu/MenuGrid/MenuGrid.jsx';
-import WeekNavigation from '../../components/ui/WeekNavigation/WeekNavigation.jsx';
-import LanguageSwitcher from '../../components/ui/LanguageSwitcher/LanguageSwitcher.jsx';
-import {
-  getWeekDateString,
-  getCurrentWeekAndYear,
-} from '../../utils/dateHelpers.js';
-import styles from './MenuPage.module.css';
+import Notification from '../../../../components/ui/Notification/Notification.jsx';
+import MenuGrid from '../../components/MenuGrid/MenuGrid.jsx';
+import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation.jsx';
+import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher.jsx';
+import { getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers.js';
 
-const Menu = () => {
+const PublicMenuPage = () => {
   const [menu, setMenu] = useState(null);
   const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
@@ -134,4 +131,4 @@ const Menu = () => {
   );
 };
 
-export default Menu;
+export default PublicMenuPage;

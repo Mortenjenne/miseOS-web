@@ -7,8 +7,8 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
+import PublicMenuPage from './features/menus/pages/PublicMenu/PublicMenuPage';
 import LoginPage from './features/auth/pages/Login/LoginPage';
-import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
@@ -34,8 +34,8 @@ function App() {
       <NotificationProvider>
         <Routes>
           <Route element={<PublicLayout />}>
-            <Route index element={<MenuPage />} />
-            <Route path="/menu" element={<MenuPage />} />
+            <Route index element={<PublicMenuPage />} />
+            <Route path="/menu" element={<PublicMenuPage />} />
             <Route path="/takeaway" element={<Takeaway />} />
           </Route>
 
@@ -103,7 +103,7 @@ function App() {
           >
             <Route path="kitchen" element={<KitchenLayout />}>
               <Route index element={<Navigate to="menu" replace />} />
-              <Route path="menu" element={<MenuPage />} />
+              <Route path="menu" element={<PublicMenuPage />} />
               <Route path="suggestions" element={<KitchenSuggestionsPage />} />
               <Route
                 path="suggestions/:id"
