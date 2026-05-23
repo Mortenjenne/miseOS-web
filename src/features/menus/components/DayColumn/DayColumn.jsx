@@ -1,5 +1,5 @@
 import styles from './DayColumn.module.css'
-import MenuItemCard from "../MenuItemCard/MenuItemCard";
+import MenuSlotCard from "../MenuSlotCard/MenuSlotCard";
 
 const DayColumn = ({ day, menuItems, language }) => {
   return (
@@ -8,7 +8,7 @@ const DayColumn = ({ day, menuItems, language }) => {
       <p className={styles.dateText}>{day.date}</p>
 
       {menuItems.map((menuItem) => ( 
-        <MenuItemCard 
+        <MenuSlotCard 
         key={menuItem.menuSlotId}
         menuItem={menuItem} 
         language={language} 

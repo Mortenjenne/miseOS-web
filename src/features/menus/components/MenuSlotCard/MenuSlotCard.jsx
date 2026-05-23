@@ -1,7 +1,7 @@
-import styles from './MenuItemCard.module.css';
+import styles from './MenuSlotCard.module.css';
 import AllergenCard from '../AllergenCard/AllergenCard';
 
-const MenuItemCard = ({ menuItem, language }) => {
+const MenuSlotCard = ({ menuItem, language }) => {
  
   const nameKey = language === 'da' ? 'nameDA' : 'nameEN';
   const descriptionKey = language === 'da' ? 'descriptionDA' : 'descriptionEN';
@@ -20,4 +20,4 @@ const MenuItemCard = ({ menuItem, language }) => {
   );
 };
 
-export default MenuItemCard;
+export default MenuSlotCard;

@@ -1,5 +1,5 @@
 .menuContainer {
-    max-width: 1400px;
+    max-width: var(--container-max-width);
     margin: var(--spacing-xl) auto;
     padding: var(--spacing-xl);
     background-color: var(--color-bg-section);

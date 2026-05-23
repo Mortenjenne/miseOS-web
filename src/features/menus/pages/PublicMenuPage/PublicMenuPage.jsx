@@ -1,14 +1,11 @@
 import styles from './PublicMenuPage.module.css';
 import { useState, useEffect } from 'react';
-import menuService from '../../services/menuService.js';
-import Notification from '../../../../components/ui/Notification/Notification.jsx';
-import MenuGrid from '../../components/MenuGrid/MenuGrid.jsx';
-import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation.jsx';
-import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher.jsx';
-import {
-  getWeekDateString,
-  getCurrentWeekAndYear,
-} from '../../../../utils/dateHelpers.js';
+import menuService from '../../services/menuService';
+import Notification from '../../../../components/ui/Notification/Notification';
+import MenuGrid from '../../components/MenuGrid/MenuGrid';
+import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
+import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
+import {getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
 
 const PublicMenuPage = () => {
   const [menu, setMenu] = useState(null);
@@ -91,8 +88,8 @@ const PublicMenuPage = () => {
     }
   };
 
-  const handleOnChange = (event) => {
-    setLanguage(event.target.value);
+  const handleOnChange = (e) => {
+    setLanguage(e.target.value);
   };
 
   return (

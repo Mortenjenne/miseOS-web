@@ -26,6 +26,7 @@ import AllergenDetailPage from './features/allergens/pages/AllergenDetailPage/Al
 import DishManagementPage from './features/dishes/pages/DishManagementPage/DishManagementPage';
 import DishDetailPage from './features/dishes/pages/DishDetailPage/DishDetailPage';
 import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuManagementPage';
+import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -96,7 +97,7 @@ function App() {
               />
               <Route 
               path='admin/menus/:id'
-              element={<MenuManagementPage />} 
+              element={<MenuEditorPage />} 
               />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>

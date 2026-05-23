@@ -1,7 +1,7 @@
 
 .menuGrid {
   display: grid;
-  gap: var(--spacing-md);
+  gap: var(--spacing-xs);
   grid-template-columns: 1fr;
 }
 
