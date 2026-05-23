@@ -49,12 +49,20 @@ export const getCurrentWeekAndYear = () => {
   return { week, year };
 };
 
-export const getUpcomingWeeks = (numWeeks = 8) => {
+export const getUpcomingWeeks = (numWeeks = 8, {startFromNextWeek = true} = {}) => {
   const { week: startWeek, year: startYear } = getCurrentWeekAndYear();
   const weeks = [];
 
   let currentWeek = startWeek;
   let currentYear = startYear;
+
+    if (startFromNextWeek) {
+    currentWeek++;
+    if (currentWeek > 52) {
+      currentWeek = 1;
+      currentYear++;
+    }
+  }
 
   for (let i = 0; i < numWeeks; i++) {
     weeks.push({

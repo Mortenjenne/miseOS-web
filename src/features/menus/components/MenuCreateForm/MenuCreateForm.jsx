@@ -1,56 +1,40 @@
 import styles from './MenuCreateForm.module.css';
-import Input from '../../../../components/ui/Input/Input';
-import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Card from '../../../../components/ui/Card/Card';
-import { useState } from 'react';
-import { validateField } from '../../../../utils/validation/fieldValidators';
-import { mapError } from '../../../../utils/errorMapper';
+import { useMemo, useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
+import { getUpcomingWeeks } from '../../../../utils/dateHelpers';
+import Select from '../../../../components/forms/Select/Select';
 
-const MenuCreateForm = ({ onSubmit, onCancel }) => {
+const MenuCreateForm = ({ onSubmit, onCancel, defaultWeeks = 12 }) => {
   const { notify } = useNotification();
 
-  const emptyForm = {
-    week: '',
-    year: '',
-  };
+  const weekOptions = useMemo(() => {
+    const weeks = getUpcomingWeeks(defaultWeeks);
+    return weeks.map((w) => ({
+      value: `${w.week}|${w.year}`,
+      label: w.label,
+    }));
+  }, [defaultWeeks]);
 
-  const [menu, setMenu] = useState(emptyForm);
+  const [selectedWeek, setSelectedWeek] = useState(weekOptions[0]?.value ?? '');
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [errors, setErrors] = useState({
-    week: '',
-    year: '',
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setMenu((prev) => ({ ...prev, [name]: value }));
-  };
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!selectedWeek) return;
 
-    const newErrors = {
-      week: validateField('menu', 'week', menu.week),
-      year: validateField('menu', 'year', menu.year,),
-    };
-
-    setErrors(newErrors);
-    if (Object.values(newErrors).some(Boolean)) return;
+    const [weekStr, yearStr] = selectedWeek.split('|');
+    const payload = { week: Number(weekStr), year: Number(yearStr) };
 
     try {
       setIsSubmitting(true);
-      await onSubmit(menu);
-      notify('success', `Menuen blev oprettet!`);
-      setMenu(emptyForm);
+      await onSubmit(payload);
+      notify('success', 'Menuen blev oprettet!');
       onCancel();
     } catch (error) {
-      const message = mapError(error);
-      notify('error', message);
+      notify('error', error.message || 'Noget gik galt ved oprettelse af menu');
     } finally {
       setIsSubmitting(false);
     }
@@ -64,39 +48,27 @@ const MenuCreateForm = ({ onSubmit, onCancel }) => {
         </div>
 
         <FormLayout onSubmit={handleSubmit}>
-          <Input
-            label="Menuens uge"
-            type="number"
+          <Select
+            label="Uge"
             name="week"
-            value={menu.week}
-            onChange={handleChange}
-            placeholder="Fx. 12"
-            hasError={!!errors.week}
-            errorMessage={errors.week}
-            min='1'
-            max='52'
-            required
-          />
-
-           <Input
-            label="Menuens år"
-            type="number"
-            name="year"
-            value={menu.year}
-            onChange={handleChange}
-            placeholder="Fx. 2026"
-            hasError={!!errors.year}
-            errorMessage={errors.year}
-            required
+            value={selectedWeek}
+            onChange={setSelectedWeek}
+            options={weekOptions}
+            placeholder="Vælg uge"
           />
 
           <div className={styles.actions}>
-            <Button onClick={onCancel} variant="secondary" name="Fortryd" />
-
+            <Button
+              type="button"
+              onClick={onCancel}
+              variant="secondary"
+              name="Fortryd"
+            />
             <Button
               type="submit"
               variant="primary"
-              name={isSubmitting ? 'Gemmer menu....' : 'Opret'}
+              name={isSubmitting ? 'Opretter...' : 'Opret menu'}
+              disabled={isSubmitting || !selectedWeek}
             />
           </div>
         </FormLayout>
