@@ -1,32 +1,40 @@
 import styles from './MenuEditorPage.module.css';
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService';
-import MenuGrid from '../../components/MenuGrid/MenuGrid';
+import dishService from '../../../dishes/services/dishService';
+import MenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
-import { getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
+import {
+  getWeekDateString,
+  getCurrentWeekAndYear,
+} from '../../../../utils/dateHelpers';
 import { useParams } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const MenuEditorPage = () => {
-  const {id} = useParams();
-  const {notify} = useNotification;
+  const { id } = useParams();
+  const { notify } = useNotification;
   const [menu, setMenu] = useState(null);
-  const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear);
+  const [dishes, setDishes] = useState([]);
+  const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
   const [language, setLanguage] = useState('da');
 
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const data = await menuService.getById(id);
-        setMenu(data);
+        const menu = await menuService.getById(id);
+        setMenu(menu);
         setCurrentWeek({
-          week: data.weekNumber,
-          year: data.year,
+          week: menu.weekNumber,
+          year: menu.year,
         });
       } catch (error) {
-        notify('error', error.messsage || 'Noget gik galt ved hentning af menu');
+        notify(
+          'error',
+          error.messsage || 'Noget gik galt ved hentning af menu',
+        );
       } finally {
         setIsLoading(false);
       }
@@ -34,6 +42,25 @@ const MenuEditorPage = () => {
 
     fetchMenu();
   }, [id]);
+
+  useEffect(() => {
+    if (!menu) {
+      return;
+    }
+    const fetchDishes = async () => {
+      try {
+        const dishes = await dishService.getAvailableForWeek();
+        setDishes(dishes);
+      } catch (error) {
+        notify(
+          'error',
+          error.message || 'Noget gik galt ved hentning af retter til menuen',
+        );
+      }
+    };
+
+    fetchDishes();
+  }, []);
 
   const handlePreviousWeek = () => {
     let prevWeek = currentWeek.week - 1;
@@ -93,7 +120,6 @@ const MenuEditorPage = () => {
 
   return (
     <div className={styles.menuContainer}>
-
       <header className={styles.menuHeader}>
         <h1 className={styles.menuTitle}>Ugens menu</h1>
 

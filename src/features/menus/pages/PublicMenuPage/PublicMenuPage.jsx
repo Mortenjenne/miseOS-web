@@ -2,7 +2,7 @@ import styles from './PublicMenuPage.module.css';
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService';
 import Notification from '../../../../components/ui/Notification/Notification';
-import MenuGrid from '../../components/MenuGrid/MenuGrid';
+import PublicMenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
 import {getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
@@ -120,7 +120,7 @@ const PublicMenuPage = () => {
       {isLoading ? (
         <div className={styles.loading}>Indlæser menu...</div>
       ) : menu ? (
-        <MenuGrid menu={menu} language={language} />
+        <PublicMenuGrid menu={menu} language={language} />
       ) : (
         <div className={styles.emptyState}>
           <h2>Ingen menu fundet</h2>
