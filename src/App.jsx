@@ -7,7 +7,7 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
-import PublicMenuPage from './features/menus/pages/PublicMenu/PublicMenuPage';
+import PublicMenuPage from './features/menus/pages/PublicMenuPage/PublicMenuPage';
 import LoginPage from './features/auth/pages/Login/LoginPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
@@ -25,6 +25,7 @@ import AllergenManagementPage from './features/allergens/pages/AllergenManagemen
 import AllergenDetailPage from './features/allergens/pages/AllergenDetailPage/AllergenDetailPage';
 import DishManagementPage from './features/dishes/pages/DishManagementPage/DishManagementPage';
 import DishDetailPage from './features/dishes/pages/DishDetailPage/DishDetailPage';
+import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuManagementPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -85,10 +86,17 @@ function App() {
               path='admin/dishes'
               element={<DishManagementPage />} 
               />
-
               <Route 
               path='admin/dishes/:id'
               element={<DishDetailPage />} 
+              />
+              <Route 
+              path='admin/menus'
+              element={<MenuManagementPage />} 
+              />
+              <Route 
+              path='admin/menus/:id'
+              element={<MenuManagementPage />} 
               />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>

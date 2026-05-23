@@ -5,7 +5,10 @@ import Notification from '../../../../components/ui/Notification/Notification.js
 import MenuGrid from '../../components/MenuGrid/MenuGrid.jsx';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation.jsx';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher.jsx';
-import { getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers.js';
+import {
+  getWeekDateString,
+  getCurrentWeekAndYear,
+} from '../../../../utils/dateHelpers.js';
 
 const PublicMenuPage = () => {
   const [menu, setMenu] = useState(null);
@@ -48,7 +51,7 @@ const PublicMenuPage = () => {
       year: prevYear,
     });
 
-    updateMenu(prevWeek, prevYear);
+    fetchMenuByWeekAndYear(prevWeek, prevYear);
   };
 
   const handleNextWeek = () => {
@@ -65,16 +68,19 @@ const PublicMenuPage = () => {
       year: nextYear,
     });
 
-    updateMenu(nextWeek, nextYear);
+    fetchMenuByWeekAndYear(nextWeek, nextYear);
   };
 
-  const updateMenu = async (weekNumber, year) => {
+  const fetchMenuByWeekAndYear = async (weekNumber, year) => {
     setIsLoading(true);
     setMenu(null);
     setErrorMessage(null);
 
     try {
-      const data = await menuService.getMenuByWeek(weekNumber, year);
+      const data = await menuService.getByWeek({
+        week: weekNumber,
+        year: year,
+      });
       setMenu(data);
     } catch (error) {
       if (error?.statusCode !== 404) {
