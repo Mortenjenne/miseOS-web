@@ -49,7 +49,6 @@
 }
 
 
-.loading, 
 .emptyState {
     text-align: center;
     padding: var(--spacing-xxl) 0;

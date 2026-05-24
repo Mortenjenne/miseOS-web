@@ -2,7 +2,6 @@ import styles from './MenuEditorPage.module.css';
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService';
 import dishService from '../../../dishes/services/dishService';
-import MenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
 import {
@@ -11,12 +10,16 @@ import {
 } from '../../../../utils/dateHelpers';
 import { useParams } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import MenuEditorGrid from '../../components/MenuEditorGrid/MenuEditorGrid';
+import DishSelectorModal from '../../components/DishSelectorModal/DishSelectorModal';
 
 const MenuEditorPage = () => {
   const { id } = useParams();
-  const { notify } = useNotification;
+  const { notify } = useNotification();
   const [menu, setMenu] = useState(null);
-  const [dishes, setDishes] = useState([]);
+  const [dishes, setDishes] = useState(null);
+  const [modalConfig, setModalConfig] = useState(null);
   const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
   const [language, setLanguage] = useState('da');
@@ -44,23 +47,28 @@ const MenuEditorPage = () => {
   }, [id]);
 
   useEffect(() => {
-    if (!menu) {
-      return;
-    }
+    if (!menu) return;
+
     const fetchDishes = async () => {
       try {
-        const dishes = await dishService.getAvailableForWeek();
-        setDishes(dishes);
+        const availableData = await dishService.getAvailableForWeek({
+          week: currentWeek.week,
+          year: currentWeek.year,
+        });
+        setDishes(availableData);
       } catch (error) {
         notify(
           'error',
-          error.message || 'Noget gik galt ved hentning af retter til menuen',
+          error.message || 'Noget gik galt ved hentning af retter',
         );
       }
     };
 
     fetchDishes();
-  }, []);
+  }, [menu?.menuId]);
+
+  console.log(dishes);
+  console.log(menu);
 
   const handlePreviousWeek = () => {
     let prevWeek = currentWeek.week - 1;
@@ -114,8 +122,34 @@ const MenuEditorPage = () => {
     }
   };
 
-  const handleOnChange = (e) => {
-    setLanguage(e.target.value);
+  const handleEditSlot = () => {
+    return null;
+  };
+
+  const handleRemoveSlot = () => {
+    return null;
+  };
+
+  const handleOpenAddDishModal = (backendDay, station) => {
+    setModalConfig({ day: backendDay, station: station });
+  };
+
+  const handleCloseDishModal = () => {
+    setModalConfig(null);
+  };
+
+  const handleDishSelected = async (dishId) => {
+    try {
+      const updated = await menuService.addSlot(menu.menuId, {
+        dayOfWeek: modalConfig.day,
+        stationId: modalConfig.station.id,
+        dishId: dishId,
+      });
+      setMenu(updated);
+      setModalDay(null);
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke tilføje oprette menu slot');
+    }
   };
 
   return (
@@ -136,15 +170,21 @@ const MenuEditorPage = () => {
 
           <LanguageSwitcher
             language={language}
-            handleOnChange={handleOnChange}
+            handleOnChange={(e) => setLanguage(e.target.value)}
           />
         </div>
       </header>
 
       {isLoading ? (
-        <div className={styles.loading}>Indlæser menu...</div>
+        <LoadingSpinner text="Indlæser menu" inline />
       ) : menu ? (
-        <MenuGrid menu={menu} language={language} />
+        <MenuEditorGrid
+          menu={menu}
+          language={language}
+          onOpenAddModal={handleOpenAddDishModal}
+          onEdit={handleEditSlot}
+          onRemove={handleRemoveSlot}
+        />
       ) : (
         <div className={styles.emptyState}>
           <h2>Ingen menu fundet</h2>
@@ -153,6 +193,15 @@ const MenuEditorPage = () => {
             eller venter på at blive offentliggjort af køkkenet.
           </p>
         </div>
+      )}
+
+      {modalConfig && (
+        <DishSelectorModal
+          station={modalConfig.station}
+          dishes={dishes}
+          onClose={handleCloseDishModal}
+          onDishSelected={handleDishSelected}
+        />
       )}
     </div>
   );

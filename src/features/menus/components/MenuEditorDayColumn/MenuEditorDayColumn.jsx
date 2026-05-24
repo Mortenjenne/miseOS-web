@@ -1,25 +1,39 @@
 import styles from './MenuEditorDayColumn.module.css';
-import MenuSlotCard from '../MenuSlotCard/MenuSlotCard';
+import MenuEditorSlotCard from '../MenuEditorSlotCard/MenuEditorSlotCard';
 import Button from '../../../../components/ui/Button/Button';
+import { FiPlus } from 'react-icons/fi';
+import { useOutletContext } from 'react-router';
 
-const MenuEditorDayColumn = ({ day, menuItems, language, onOpenAddModal }) => {
+const MenuEditorDayColumn = ({ day, menuSlots, language, onOpenAddModal, onEdit, onRemove }) => {
+
+  const { stations } = useOutletContext();
+
   return (
     <div key={day.backendDay} className={styles.dayCard}>
       <h2>{day.dayName}</h2>
       <p className={styles.dateText}>{day.date}</p>
 
-      <Button
-        icon={<FiPlusCircle />}
-        name="Opret menu"
-        variant='primary'
-        onClick={() => onOpenAddModal}
-      />
+      <div className={styles.addStationList}>
+        {stations?.map((station) => (
+          <button
+            key={station.id}
+            className={styles.addStationBtn}
+            onClick={() => onOpenAddModal(day.backendDay, station)}
+          >
+            <FiPlus className={styles.plusIcon} />
+            {station.name}
+          </button>
+        ))}
+      </div>
+    
 
-      {menuItems.map((menuItem) => (
-        <MenuSlotCard
+      {menuSlots?.map((menuItem) => (
+        <MenuEditorSlotCard
           key={menuItem.menuSlotId}
           menuItem={menuItem}
           language={language}
+          onEdit={onEdit}
+          onRemove={onRemove}
         />
       ))}
     </div>

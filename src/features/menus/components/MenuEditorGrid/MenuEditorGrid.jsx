@@ -1,8 +1,8 @@
 import styles from './MenuEditorGrid.module.css';
 import { getWeekDates } from '../../../../utils/dateHelpers';
-import DayColumn from '../DayColumn/DayColumn';
+import MenuEditorDayColumn from '../MenuEditorDayColumn/MenuEditorDayColumn';
 
-const MenuEditorGrid = ({ menu, language, onOpenAddModal }) => {
+const MenuEditorGrid = ({ menu, language, onOpenAddModal, onEdit, onRemove }) => {
   const weekDays = getWeekDates(menu.year, menu.weekNumber);
   return (
     <div className={styles.menuGrid}>
@@ -13,12 +13,14 @@ const MenuEditorGrid = ({ menu, language, onOpenAddModal }) => {
         );
 
         return (
-          <DayColumn
+          <MenuEditorDayColumn
             key={day.backendDay}
             day={day}
             menuItems={todayDishes}
             language={language}
             onOpenAddModal={onOpenAddModal}
+            onEdit={onEdit}
+            onRemove={onRemove}
           />
         );
       })}
