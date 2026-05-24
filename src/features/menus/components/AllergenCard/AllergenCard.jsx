@@ -1,4 +1,5 @@
 import styles from './AllergenCard.module.css';
+import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon'
 
 const AllergenCard = ( { allergens, language } ) => {
 
@@ -12,10 +13,9 @@ const AllergenCard = ( { allergens, language } ) => {
           <ul className={styles.list}>
             {allergens.map((allergen) => (
               <li key={allergen.id} className={styles.listItem}>
-                <span className={styles.allergenNumber}>
-                  {allergen.displayNumber}. 
-                </span>
-                {' '}
+                <AllergenIcon
+                displayNumber={allergen.displayNumber}
+                size='xs' />
                 <span className={styles.allergenName}>
                   {allergen[nameKey]}
                 </span>

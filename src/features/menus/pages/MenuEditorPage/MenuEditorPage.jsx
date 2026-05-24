@@ -67,9 +67,6 @@ const MenuEditorPage = () => {
     fetchDishes();
   }, [menu?.menuId]);
 
-  console.log(dishes);
-  console.log(menu);
-
   const handlePreviousWeek = () => {
     let prevWeek = currentWeek.week - 1;
     let prevYear = currentWeek.year;
@@ -145,8 +142,9 @@ const MenuEditorPage = () => {
         stationId: modalConfig.station.id,
         dishId: dishId,
       });
+      console.log(updated);
       setMenu(updated);
-      setModalDay(null);
+      setModalConfig(null);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke tilføje oprette menu slot');
     }
@@ -198,7 +196,7 @@ const MenuEditorPage = () => {
       {modalConfig && (
         <DishSelectorModal
           station={modalConfig.station}
-          dishes={dishes}
+          availableDishes={dishes}
           onClose={handleCloseDishModal}
           onDishSelected={handleDishSelected}
         />

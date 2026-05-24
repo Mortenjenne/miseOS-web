@@ -4,9 +4,11 @@
   background: rgba(0, 0, 0, 0.35);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   padding: var(--spacing-md);
   z-index: 200;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal {
@@ -14,6 +16,11 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   border: 1px solid var(--color-border);
-  width: min(680px, 100%);
+  max-width: 1000px;
+  width: 100%;
+  max-height: calc(100vh - var(--spacing-md) * 2);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  margin: auto;
 }

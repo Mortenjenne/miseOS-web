@@ -4,13 +4,19 @@ import Button from '../../../../components/ui/Button/Button';
 import { FiPlus } from 'react-icons/fi';
 import { useOutletContext } from 'react-router';
 
-const MenuEditorDayColumn = ({ day, menuSlots, language, onOpenAddModal, onEdit, onRemove }) => {
-
+const MenuEditorDayColumn = ({
+  day,
+  menuSlots,
+  language,
+  onOpenAddModal,
+  onEdit,
+  onRemove,
+}) => {
   const { stations } = useOutletContext();
 
   return (
     <div key={day.backendDay} className={styles.dayCard}>
-      <h2>{day.dayName}</h2>
+      <h2 className={styles.dayName}>{day.dayName}</h2>
       <p className={styles.dateText}>{day.date}</p>
 
       <div className={styles.addStationList}>
@@ -25,12 +31,11 @@ const MenuEditorDayColumn = ({ day, menuSlots, language, onOpenAddModal, onEdit,
           </button>
         ))}
       </div>
-    
 
-      {menuSlots?.map((menuItem) => (
+      {menuSlots?.map((menuSlot) => (
         <MenuEditorSlotCard
-          key={menuItem.menuSlotId}
-          menuItem={menuItem}
+          key={menuSlot.menuSlotId}
+          menuSlot={menuSlot}
           language={language}
           onEdit={onEdit}
           onRemove={onRemove}

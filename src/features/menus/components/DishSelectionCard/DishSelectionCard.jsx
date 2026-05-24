@@ -1,32 +1,24 @@
 import styles from './DishSelectionCard.module.css';
-import Button from '../../../../components/ui/Button/Button';
-import AllergenCard from '../AllergenCard/AllergenCard';
+import { FiPlus } from 'react-icons/fi';
 
 const DishSelectionCard = ({ dish, onSelect }) => {
+  const lastServed = dish.lastServed || 'Aldrig';
+
   return (
-    <div className={styles.card}>
-      <div className={styles.infoArea}>
-        <h3 className={styles.titleDA}>{dish.nameDA}</h3>
-        <p className={styles.titleEN}>{dish.nameEN}</p>
-        
-        <p className={styles.description}>{dish.descriptionDA}</p>
-        
-        {dish.allergens && dish.allergens.length > 0 && (
-          <div className={styles.allergenWrapper}>
-             <AllergenCard allergens={dish.allergens} language="da" />
-          </div>
-        )}
+    <button className={styles.dishCard} onClick={() => onSelect(dish.dishId)}>
+      <div className={styles.dishHeader}>
+        <span className={styles.dishName}>{dish.dishName}</span>
+        <div className={styles.addButton}>
+          <FiPlus />
+        </div>
       </div>
 
-      <div className={styles.actionArea}>
-        <button 
-          className={styles.selectButton}
-          onClick={() => onSelect(dish)}
-        >
-          Tilføj til menu
-        </button>
+      <span className={styles.dishDesc}>{dish.dishDescription}</span>
+
+      <div className={styles.dishMeta}>
+        <span className={styles.lastServed}>Sidst serveret: {lastServed}</span>
       </div>
-    </div>
+    </button>
   );
 };
 
