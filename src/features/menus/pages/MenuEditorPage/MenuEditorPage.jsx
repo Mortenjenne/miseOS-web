@@ -4,15 +4,13 @@ import menuService from '../../services/menuService';
 import dishService from '../../../dishes/services/dishService';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
-import {
-  getWeekDateString,
-  getCurrentWeekAndYear,
-} from '../../../../utils/dateHelpers';
+import { getWeekDateString, getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
 import { useParams } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import MenuEditorGrid from '../../components/MenuEditorGrid/MenuEditorGrid';
 import DishSelectorModal from '../../components/DishSelectorModal/DishSelectorModal';
+import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 
 const MenuEditorPage = () => {
   const { id } = useParams();
@@ -20,6 +18,7 @@ const MenuEditorPage = () => {
   const [menu, setMenu] = useState(null);
   const [dishes, setDishes] = useState(null);
   const [modalConfig, setModalConfig] = useState(null);
+  const [confirmRemove, setConfirmRemove] = useState(null);
   const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
   const [language, setLanguage] = useState('da');
@@ -34,10 +33,7 @@ const MenuEditorPage = () => {
           year: menu.year,
         });
       } catch (error) {
-        notify(
-          'error',
-          error.messsage || 'Noget gik galt ved hentning af menu',
-        );
+        notify('error', error.message || 'Noget gik galt ved hentning af menu');
       } finally {
         setIsLoading(false);
       }
@@ -119,35 +115,62 @@ const MenuEditorPage = () => {
     }
   };
 
-  const handleEditSlot = () => {
-    return null;
-  };
-
-  const handleRemoveSlot = () => {
-    return null;
-  };
-
   const handleOpenAddDishModal = (backendDay, station) => {
-    setModalConfig({ day: backendDay, station: station });
+    setModalConfig({ day: backendDay, station: station, slotId: null });
   };
 
   const handleCloseDishModal = () => {
     setModalConfig(null);
   };
 
-  const handleDishSelected = async (dishId) => {
+  const handleDishSelected = async (dish) => {
     try {
-      const updated = await menuService.addSlot(menu.menuId, {
-        dayOfWeek: modalConfig.day,
-        stationId: modalConfig.station.id,
-        dishId: dishId,
-      });
-      console.log(updated);
+      let updated;
+      if (modalConfig.slotId) {
+        updated = await menuService.updateSlot(
+          menu.menuId,
+          modalConfig.slotId,
+          dish.dishId,
+        );
+      } else {
+        updated = await menuService.addSlot(menu.menuId, {
+          dayOfWeek: modalConfig.day,
+          stationId: modalConfig.station.id,
+          dishId: dish.dishId,
+        });
+      }
+      notify('success', `${dish.dishName} tilføjet til menuen`)
       setMenu(updated);
-      setModalConfig(null);
     } catch (error) {
-      notify('error', error.message || 'Kunne ikke tilføje oprette menu slot');
+      notify('error', error.message || 'Kunne ikke tilføje ret til menuen');
+    } finally {
+      setModalConfig(null);
     }
+  };
+
+  const handleConfirmRemove = (slotId) => {
+    setConfirmRemove({ slotId });
+  };
+
+  const handleRemoveSlot = async () => {
+    try {
+      const updated = await menuService.removeSlot(
+        menu.menuId,
+        confirmRemove.slotId,
+      );
+      setMenu(updated);
+      notify('success', 'Ret fjernet fra menu')
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke slette menu slot');
+    } finally {
+      setConfirmRemove(null);
+    }
+  };
+
+  const handleEditSlot = (slotId) => {
+    const slot = menu.menuSlots.find((s) => s.menuSlotId === slotId);
+    if (!slot) return;
+    setModalConfig({ day: slot.dayOfWeek, station: slot.station, slotId });
   };
 
   return (
@@ -181,7 +204,7 @@ const MenuEditorPage = () => {
           language={language}
           onOpenAddModal={handleOpenAddDishModal}
           onEdit={handleEditSlot}
-          onRemove={handleRemoveSlot}
+          onRemove={handleConfirmRemove}
         />
       ) : (
         <div className={styles.emptyState}>
@@ -191,6 +214,15 @@ const MenuEditorPage = () => {
             eller venter på at blive offentliggjort af køkkenet.
           </p>
         </div>
+      )}
+
+      {confirmRemove && (
+        <ConfirmDialog
+          title="Fjern ret fra menu"
+          message="Er du sikker på at du vil fjerne denne ret? Slottet slettes fra menuen."
+          onConfirm={handleRemoveSlot}
+          onCancel={() => setConfirmRemove(null)}
+        />
       )}
 
       {modalConfig && (

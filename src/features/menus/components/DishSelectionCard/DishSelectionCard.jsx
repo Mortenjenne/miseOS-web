@@ -5,7 +5,7 @@ const DishSelectionCard = ({ dish, onSelect }) => {
   const lastServed = dish.lastServed || 'Aldrig';
 
   return (
-    <button className={styles.dishCard} onClick={() => onSelect(dish.dishId)}>
+    <button className={styles.dishCard} onClick={() => onSelect(dish)}>
       <div className={styles.dishHeader}>
         <span className={styles.dishName}>{dish.dishName}</span>
         <div className={styles.addButton}>

@@ -1,9 +1,8 @@
 import styles from './MenuEditorSlotCard.module.css';
 import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
-import { FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiEdit2, FiTrash2, FiPlus } from 'react-icons/fi';
 
 const MenuEditorSlotCard = ({ menuSlot, language, onEdit, onRemove }) => {
-
   const dish = menuSlot.menuDish;
   const name = language === 'da' ? dish?.nameDA : dish?.nameEN || dish?.nameDA;
   const description =
@@ -49,9 +48,9 @@ const MenuEditorSlotCard = ({ menuSlot, language, onEdit, onRemove }) => {
         <button
           className={styles.actionBtn}
           onClick={() => onEdit(menuSlot.menuSlotId)}
-          title="Rediger slot"
+          title={isEmpty ? 'Tilføj ret' : 'Skift ret'}
         >
-          <FiEdit2 />
+          {isEmpty ? <FiPlus /> : <FiEdit2 />}
         </button>
         <button
           className={`${styles.actionBtn} ${styles.deleteBtn}`}
