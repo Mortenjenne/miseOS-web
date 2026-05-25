@@ -1,13 +1,11 @@
 .card {
   display: flex;
   flex-direction: column;
-  min-height: 200px;
-  justify-content: space-between;
-  background-color: var(--color-bg-surface);
+  gap: var(--spacing-xs);
+  background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--spacing-sm);
-
+  padding: var(--spacing-xs);
   transition:
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -15,34 +13,33 @@
 
 .card:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .stationName {
   font-size: var(--text-xs);
-  color: var(--color-highlight);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--spacing-xxs);
   font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-highlight);
+  margin-bottom: var(--spacing-2xs);
 }
 
 .dishName {
   font-size: var(--text-base);
-  color: var(--color-text-primary);
-  margin-bottom: var(--spacing-xs);
   font-weight: var(--weight-bold);
-  line-height: 1.2;
+  color: var(--color-text-primary);
+  line-height: 1.25;
 }
 
 .description {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: 1.4;
-  flex-grow: 1;
-  margin-bottom: var(--spacing-sm);
-}
-
-.allergenWrapper {
-  margin-top: auto;
 }

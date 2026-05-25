@@ -1,6 +1,13 @@
 import styles from './MenuEditorSlotCard.module.css';
 import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
-import { FiEdit2, FiTrash2, FiPlus, FiGlobe, FiExternalLink } from 'react-icons/fi';
+import {
+  FiEdit2,
+  FiTrash2,
+  FiPlus,
+  FiGlobe,
+  FiExternalLink,
+} from 'react-icons/fi';
+import AllergenList from '../AllergenList/AllergenList';
 
 const MenuEditorSlotCard = ({
   menuSlot,
@@ -8,11 +15,14 @@ const MenuEditorSlotCard = ({
   onEdit,
   onRemove,
   onTranslate,
-  onGoToDish
+  onGoToDish,
 }) => {
   const dish = menuSlot.menuDish;
   const name = language === 'da' ? dish?.nameDA : dish?.nameEN || dish?.nameDA;
-  const description =  language === 'da' ? dish?.descriptionDA  : dish?.descriptionEN || dish?.descriptionDA;
+  const description =
+    language === 'da'
+      ? dish?.descriptionDA
+      : dish?.descriptionEN || dish?.descriptionDA;
   const needsTranslation = dish && !dish.hasTranslation;
   const isEmpty = !dish;
 
@@ -37,14 +47,7 @@ const MenuEditorSlotCard = ({
       </div>
 
       {dish?.allergens?.length > 0 && (
-        <div className={styles.allergens}>
-          {dish.allergens.map((a) => (
-            <div key={a.id} className={styles.allergenItem}>
-              <AllergenIcon displayNumber={a.displayNumber} size="xs" />
-              <span className={styles.allergenNumber}>#{a.displayNumber}</span>
-            </div>
-          ))}
-        </div>
+        <AllergenList allergens={dish.allergens} variant="compact" />
       )}
 
       <div className={styles.actions}>

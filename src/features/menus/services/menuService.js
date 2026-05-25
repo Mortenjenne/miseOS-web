@@ -20,6 +20,14 @@ const getByWeek = async (params = {}) => {
   );
 };
 
+const getByWeekAdmin = async (params = {}) => {
+  const queryString = getQueryParams(params);
+
+  return await apiClient(
+    `${RESOURCE}/by-week/admin${queryString ? `?${queryString}` : ''}`,
+  );
+};
+
 const getById = async (id) => {
   return await apiClient(`${RESOURCE}/${id}`);
 };
@@ -108,6 +116,7 @@ export default {
   getAll,
   getCurrentWeekMenu,
   getByWeek,
+  getByWeekAdmin,
   getById,
   create,
   remove,

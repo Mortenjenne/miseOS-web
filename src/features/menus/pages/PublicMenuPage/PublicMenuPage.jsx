@@ -6,6 +6,7 @@ import PublicMenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
 import {getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const PublicMenuPage = () => {
   const [menu, setMenu] = useState(null);
@@ -19,7 +20,6 @@ const PublicMenuPage = () => {
       setErrorMessage(null);
       try {
         const data = await menuService.getCurrentWeekMenu();
-
         setMenu(data);
         setCurrentWeek({
           week: data.weekNumber,
@@ -118,7 +118,7 @@ const PublicMenuPage = () => {
       </header>
 
       {isLoading ? (
-        <div className={styles.loading}>Indlæser menu...</div>
+        <LoadingSpinner text="Indlæser menu" inline />
       ) : menu ? (
         <PublicMenuGrid menu={menu} language={language} />
       ) : (

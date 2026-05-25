@@ -112,7 +112,7 @@ const MenuEditorPage = () => {
     setIsLoading(true);
     setMenu(null);
     try {
-      const data = await menuService.getByWeek({
+      const data = await menuService.getByWeekAdmin({
         week: weekNumber,
         year: year,
       });
