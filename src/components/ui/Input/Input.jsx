@@ -10,23 +10,27 @@ const Input = ({
   required,
   hasError,
   errorMessage,
+  icon,
 }) => {
   return (
     <div className={styles.inputGroup}>
       <label className={styles.labelWrapper}>
         {label && <span className={styles.labelText}>{label}</span>}
 
-        <input
-          type={type}
-          name={name}
-          value={value}
-          onChange={onChange}
-          required={required}
-          placeholder={placeholder}
-          className={`${styles.inputField} ${
-            hasError ? styles.errorField : ''
-          }`}
-        />
+        <div className={styles.inputWrapper}>
+          {icon && <span className={styles.inputIcon}>{icon}</span>}
+          <input
+            type={type}
+            name={name}
+            value={value}
+            onChange={onChange}
+            required={required}
+            placeholder={placeholder}
+            className={`${styles.inputField} ${icon ? styles.withIcon : ''} ${
+              hasError ? styles.errorField : ''
+            }`}
+          />
+        </div>
       </label>
 
       {hasError && errorMessage && (

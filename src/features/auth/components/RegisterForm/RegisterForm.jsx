@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FiUser, FiMail, FiLock } from 'react-icons/fi';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import authService from '../../services/authService';
@@ -110,6 +111,7 @@ const RegisterForm = ({ onCancel }) => {
           placeholder="Fornavn"
           hasError={!!errors.firstName}
           errorMessage={errors.firstName}
+          icon={<FiUser size={16} />}
           required
         />
         <Input
@@ -121,6 +123,7 @@ const RegisterForm = ({ onCancel }) => {
           placeholder="Efternavn"
           hasError={!!errors.lastName}
           errorMessage={errors.lastName}
+          icon={<FiUser size={16} />}
           required
         />
         <Input
@@ -132,6 +135,7 @@ const RegisterForm = ({ onCancel }) => {
           placeholder="Email"
           hasError={!!errors.email}
           errorMessage={errors.email}
+          icon={<FiMail size={16} />}
           required
         />
         <Input
@@ -143,6 +147,7 @@ const RegisterForm = ({ onCancel }) => {
           placeholder="Password"
           hasError={!!errors.password}
           errorMessage={errors.password}
+          icon={<FiLock size={16} />}
           required
         />
         <Input
@@ -154,6 +159,7 @@ const RegisterForm = ({ onCancel }) => {
           placeholder="Bekræft password"
           hasError={!!errors.confirmPassword}
           errorMessage={errors.confirmPassword}
+          icon={<FiLock size={16} />}
           required
         />
 

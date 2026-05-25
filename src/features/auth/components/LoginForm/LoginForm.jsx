@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { FiMail, FiLock } from 'react-icons/fi';
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';
 import Notification from '../../../../components/ui/Notification/Notification';
@@ -63,6 +64,7 @@ const LoginForm = () => {
           value={credentials.email}
           onChange={handleChange}
           placeholder={'Email'}
+          icon={<FiMail size={16} />}
           required
         />
 
@@ -73,6 +75,7 @@ const LoginForm = () => {
           value={credentials.password}
           onChange={handleChange}
           placeholder={'Password'}
+          icon={<FiLock size={16} />}
           required
         />
 
