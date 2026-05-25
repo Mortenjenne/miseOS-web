@@ -2,6 +2,7 @@ import styles from '../shared/DashboardCards.module.css'
 import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
+import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 
 const TakeawayCard = ( {cols} ) => {
 
@@ -19,7 +20,9 @@ const TakeawayCard = ( {cols} ) => {
 
       <div className={styles.listContainer}>
         {offers.map(offer => (
-          <div key={offer.id} className={styles.listItem}>
+          <div 
+           key={offer.id}
+           className={`${styles.listItem} ${styles.clickable}`}>
             <div className={styles.itemInfo}>
               <h4 className={styles.itemName}>{offer.dish.nameDA}</h4>
               <p className={styles.itemSubtext}>
@@ -33,6 +36,12 @@ const TakeawayCard = ( {cols} ) => {
             />
           </div>
         ))}
+
+        <div className={styles.footer}>
+        <SeeAllLink 
+        text='Gå til take-away'
+        to={'admin/take-away'} />
+      </div>
       </div>
     </Card>
   );

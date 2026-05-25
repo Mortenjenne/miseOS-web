@@ -31,6 +31,16 @@
     padding-bottom: 0;
 }
 
+.listItem.clickable {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease;
+}
+
+.listItem.clickable:hover {
+    background-color: var(--color-bg-section);
+}
+
 .itemName {
     font-size: var(--text-base);
     font-weight: var(--weight-medium);

@@ -20,9 +20,8 @@ const MenuStatusCard = ({ cols, menus = [] }) => {
           menus.map((menu) => (
             <div
               key={menu.id}
-              className={styles.listItem}
               onClick={() => navigate(`/admin/menus/${menu.id}`)}
-              style={{ cursor: 'pointer' }}
+              className={`${styles.listItem} ${styles.clickable}`}
             >
               <div className={styles.itemInfo}>
                 <h4 className={styles.itemName}>
