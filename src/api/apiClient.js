@@ -1,4 +1,4 @@
-const BASE_URL = 'https://miseos.corral.dk/api/v1';
+const BASE_URL = 'https://miseos-api.corral.dk/api/v1';
 
 const apiClient = async (
   endpoint,

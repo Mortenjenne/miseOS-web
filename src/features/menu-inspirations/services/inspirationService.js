@@ -1,4 +1,4 @@
-const BASE_URL = 'https://miseos.corral.dk/api/v1';
+const BASE_URL = 'https://miseos-api.corral.dk/api/v1';
 
 const streamInspirations = async ({ onStatus, onDish, onDone, onError }) => {
   const token = localStorage.getItem('token');
