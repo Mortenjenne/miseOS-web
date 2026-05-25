@@ -1,7 +1,7 @@
 import styles from './MenuEditorPage.module.css';
 import { useState, useEffect } from 'react';
 import { getWeekDateString, getCurrentWeekAndYear,} from '../../../../utils/dateHelpers';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
 import {FiGlobe, FiSend, FiAlertTriangle, FiCheckCircle, FiPlusCircle } from 'react-icons/fi';
 import menuService from '../../services/menuService';
@@ -17,6 +17,7 @@ import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog
 const MenuEditorPage = () => {
   const { id } = useParams();
   const { notify } = useNotification();
+  const navigate = useNavigate();
   const [menu, setMenu] = useState(null);
   const [dishes, setDishes] = useState(null);
   const [modalConfig, setModalConfig] = useState(null);
@@ -237,6 +238,10 @@ const MenuEditorPage = () => {
     }
   };
 
+  const handleGoToDish = (dishId) => {
+   navigate(`/admin/dishes/${dishId}`);
+  };
+
   return (
     <div className={styles.menuContainer}>
       <header className={styles.menuHeader}>
@@ -329,6 +334,7 @@ const MenuEditorPage = () => {
           onEdit={handleEditSlot}
           onRemove={handleConfirmRemove}
           onTranslate={handleTranslateSlot}
+          onGoToDish={handleGoToDish}
         />
       ) : (
         <div className={styles.emptyState}>

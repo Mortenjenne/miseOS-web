@@ -1,6 +1,6 @@
 import styles from './MenuEditorSlotCard.module.css';
 import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
-import { FiEdit2, FiTrash2, FiPlus, FiGlobe } from 'react-icons/fi';
+import { FiEdit2, FiTrash2, FiPlus, FiGlobe, FiExternalLink } from 'react-icons/fi';
 
 const MenuEditorSlotCard = ({
   menuSlot,
@@ -8,11 +8,11 @@ const MenuEditorSlotCard = ({
   onEdit,
   onRemove,
   onTranslate,
+  onGoToDish
 }) => {
-  
   const dish = menuSlot.menuDish;
   const name = language === 'da' ? dish?.nameDA : dish?.nameEN || dish?.nameDA;
-  const description = language === 'da' ? dish?.descriptionDA: dish?.descriptionEN || dish?.descriptionDA;
+  const description =  language === 'da' ? dish?.descriptionDA  : dish?.descriptionEN || dish?.descriptionDA;
   const needsTranslation = dish && !dish.hasTranslation;
   const isEmpty = !dish;
 
@@ -48,6 +48,16 @@ const MenuEditorSlotCard = ({
       )}
 
       <div className={styles.actions}>
+        {dish && (
+          <button
+            className={styles.actionBtn}
+            onClick={() => onGoToDish(dish.id)}
+            title="Gå til ret"
+          >
+            <FiExternalLink />
+          </button>
+        )}
+
         {needsTranslation && (
           <button
             className={styles.actionBtn}
