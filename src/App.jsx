@@ -27,6 +27,8 @@ import DishManagementPage from './features/dishes/pages/DishManagementPage/DishM
 import DishDetailPage from './features/dishes/pages/DishDetailPage/DishDetailPage';
 import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuManagementPage';
 import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
+import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -123,6 +125,8 @@ function App() {
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>
+          <Route path="/forbidden" element={<ForbiddenPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </NotificationProvider>
     </AuthProvider>
