@@ -6,26 +6,18 @@ import styles from './RegisterPage.module.css';
 const RegisterPage = () => {
   const navigate = useNavigate();
 
-  const handleCancel = () => {
-    navigate('/');
-  };
-
   return (
     <>
       <Logo size="lg" className={styles.logo} />
-
       <h1 className={styles.title}>Opret bruger</h1>
+      <p className={styles.subtitle}>Få adgang til dit digitale køkken</p>
 
       <p className={styles.alreadyUser}>
         Allerede bruger?{' '}
-        <Link to="/login" className={styles.loginLink}>
-          Log ind
-        </Link>
+        <Link to="/login" className={styles.loginLink}>Log ind</Link>
       </p>
 
-      <h2 className={styles.subTitle}>Få adgang til dit digitale køkken</h2>
-
-      <RegisterForm onCancel={handleCancel} />
+      <RegisterForm onCancel={() => navigate('/')} />
     </>
   );
 };
