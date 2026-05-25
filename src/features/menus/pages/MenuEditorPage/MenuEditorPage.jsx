@@ -64,10 +64,7 @@ const MenuEditorPage = () => {
         });
         setDishes(availableData);
       } catch (error) {
-        notify(
-          'error',
-          error.message || 'Noget gik galt ved hentning af retter',
-        );
+        notify('error', error.message || 'Noget gik galt ved hentning af retter');
       }
     };
 

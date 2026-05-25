@@ -1,12 +1,5 @@
 import styles from './MenuEditorSlotCard.module.css';
-import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
-import {
-  FiEdit2,
-  FiTrash2,
-  FiPlus,
-  FiGlobe,
-  FiExternalLink,
-} from 'react-icons/fi';
+import {FiEdit2, FiTrash2,FiPlus, FiGlobe, FiExternalLink } from 'react-icons/fi';
 import AllergenList from '../AllergenList/AllergenList';
 
 const MenuEditorSlotCard = ({
@@ -19,10 +12,7 @@ const MenuEditorSlotCard = ({
 }) => {
   const dish = menuSlot.menuDish;
   const name = language === 'da' ? dish?.nameDA : dish?.nameEN || dish?.nameDA;
-  const description =
-    language === 'da'
-      ? dish?.descriptionDA
-      : dish?.descriptionEN || dish?.descriptionDA;
+  const description =  language === 'da' ? dish?.descriptionDA : dish?.descriptionEN || dish?.descriptionDA;
   const needsTranslation = dish && !dish.hasTranslation;
   const isEmpty = !dish;
 

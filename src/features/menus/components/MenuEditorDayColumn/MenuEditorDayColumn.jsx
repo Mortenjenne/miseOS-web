@@ -1,6 +1,5 @@
 import styles from './MenuEditorDayColumn.module.css';
 import MenuEditorSlotCard from '../MenuEditorSlotCard/MenuEditorSlotCard';
-import Button from '../../../../components/ui/Button/Button';
 import { FiPlus } from 'react-icons/fi';
 import { useOutletContext } from 'react-router';
 
