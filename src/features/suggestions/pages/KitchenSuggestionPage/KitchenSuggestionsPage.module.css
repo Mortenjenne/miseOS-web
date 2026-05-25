@@ -30,3 +30,21 @@
   color: var(--color-text-secondary);
   padding: var(--spacing-md) 0;
 }
+
+@media (min-width: 900px) {
+  .contentWrapper {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .contentWrapper > *:first-child {
+    flex: 0 0 380px;
+    position: sticky;
+    top: var(--spacing-md);
+  }
+
+  .contentWrapper > *:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+}

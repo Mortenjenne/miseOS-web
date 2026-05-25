@@ -5,7 +5,10 @@ import Notification from '../../../../components/ui/Notification/Notification';
 import PublicMenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
-import {getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
+import {
+  getWeekDateString,
+  getCurrentWeekAndYear,
+} from '../../../../utils/dateHelpers';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
 const PublicMenuPage = () => {
@@ -100,16 +103,17 @@ const PublicMenuPage = () => {
         <h1 className={styles.menuTitle}>Ugens menu</h1>
 
         <div className={styles.controlBar}>
-          <WeekNavigation
-            weekNumber={currentWeek.week}
-            handlePreviousWeek={handlePreviousWeek}
-            handleNextWeek={handleNextWeek}
-          />
-
-          <p className={styles.menuSubtitle}>
-            {getWeekDateString(currentWeek.year, currentWeek.week)}
-          </p>
-
+          <div className={styles.weekInfo}>
+            <WeekNavigation
+              weekNumber={currentWeek.week}
+              handlePreviousWeek={handlePreviousWeek}
+              handleNextWeek={handleNextWeek}
+            />
+            <p className={styles.menuSubtitle}>
+              {getWeekDateString(currentWeek.year, currentWeek.week)}
+            </p>
+          </div>
+          
           <LanguageSwitcher
             language={language}
             handleOnChange={handleOnChange}
