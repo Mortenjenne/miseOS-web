@@ -1,12 +1,14 @@
 import styles from './MenuEditorPage.module.css';
 import { useState, useEffect } from 'react';
+import { getWeekDateString, getCurrentWeekAndYear,} from '../../../../utils/dateHelpers';
+import { useParams } from 'react-router';
+import { useNotification } from '../../../../context/NotificationContext';
+import {FiGlobe, FiSend, FiAlertTriangle, FiCheckCircle, FiPlusCircle } from 'react-icons/fi';
 import menuService from '../../services/menuService';
 import dishService from '../../../dishes/services/dishService';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
-import { getWeekDateString, getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
-import { useParams } from 'react-router';
-import { useNotification } from '../../../../context/NotificationContext';
+import Button from '../../../../components/ui/Button/Button';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import MenuEditorGrid from '../../components/MenuEditorGrid/MenuEditorGrid';
 import DishSelectorModal from '../../components/DishSelectorModal/DishSelectorModal';
@@ -19,9 +21,17 @@ const MenuEditorPage = () => {
   const [dishes, setDishes] = useState(null);
   const [modalConfig, setModalConfig] = useState(null);
   const [confirmRemove, setConfirmRemove] = useState(null);
+  const [confirmPublish, setConfirmPublish] = useState(null);
   const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
   const [language, setLanguage] = useState('da');
+
+  const isPublished = menu?.menuStatus === 'PUBLISHED';
+  const untranslatedSlots = menu?.menuSlots?.filter((s) => s.menuDish && !s.menuDish.hasTranslation) ?? [];
+  const hasUntranslated = untranslatedSlots.length > 0;
+  const menuIsEmpty = !menu?.menuSlots?.some((s) => s.menuDish);
 
   useEffect(() => {
     const fetchMenu = async () => {
@@ -139,7 +149,7 @@ const MenuEditorPage = () => {
           dishId: dish.dishId,
         });
       }
-      notify('success', `${dish.dishName} tilføjet til menuen`)
+      notify('success', `${dish.dishName} tilføjet til menuen`);
       setMenu(updated);
     } catch (error) {
       notify('error', error.message || 'Kunne ikke tilføje ret til menuen');
@@ -159,7 +169,7 @@ const MenuEditorPage = () => {
         confirmRemove.slotId,
       );
       setMenu(updated);
-      notify('success', 'Ret fjernet fra menu')
+      notify('success', 'Ret fjernet fra menu');
     } catch (error) {
       notify('error', error.message || 'Kunne ikke slette menu slot');
     } finally {
@@ -173,10 +183,77 @@ const MenuEditorPage = () => {
     setModalConfig({ day: slot.dayOfWeek, station: slot.station, slotId });
   };
 
+  const handleTranslateAll = async () => {
+    setIsTranslating(true);
+    try {
+      const updated = await menuService.translateAll(menu.menuId, 'EN');
+      setMenu(updated);
+      notify('success', 'Alle retter er oversat til engelsk');
+    } catch (error) {
+      notify('error', error.message || 'Oversættelse fejlede');
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
+  const handleTranslateSlot = async (slotId) => {
+    try {
+      const updated = await menuService.translateSlot(
+        menu.menuId,
+        slotId,
+        'EN',
+      );
+      setMenu(updated);
+      notify('success', 'Ret oversat til engelsk');
+    } catch (error) {
+      notify('error', error.message || 'Oversættelse af ret fejlede');
+    }
+  };
+
+  const handlePublish = async () => {
+    setIsPublishing(true);
+    setConfirmPublish(false);
+    try {
+      const updated = await menuService.publish(menu.menuId);
+      setMenu(updated);
+      notify('success', 'Menuen er nu offentliggjort');
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke udgive menuen');
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
+  const handleCreateMenu = async () => {
+    try {
+      const created = await menuService.create({
+        week: currentWeek.week,
+        year: currentWeek.year,
+      });
+      setMenu(created);
+      notify('success', `Menu for uge ${currentWeek.week} oprettet`);
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke oprette menu');
+    }
+  };
+
   return (
     <div className={styles.menuContainer}>
       <header className={styles.menuHeader}>
-        <h1 className={styles.menuTitle}>Ugens menu</h1>
+        <div className={styles.titleRow}>
+          <h1 className={styles.menuTitle}>Menuplan</h1>
+          {menu && (
+            <span
+              className={`${styles.statusChip} ${
+                menu.menuStatus === 'PUBLISHED'
+                  ? styles.statusPublished
+                  : styles.statusDraft
+              }`}
+            >
+              {menu.menuStatus === 'PUBLISHED' ? 'Udgivet' : 'Kladde'}
+            </span>
+          )}
+        </div>
 
         <div className={styles.controlBar}>
           <WeekNavigation
@@ -184,16 +261,62 @@ const MenuEditorPage = () => {
             handlePreviousWeek={handlePreviousWeek}
             handleNextWeek={handleNextWeek}
           />
-
           <p className={styles.menuSubtitle}>
             {getWeekDateString(currentWeek.year, currentWeek.week)}
           </p>
-
           <LanguageSwitcher
             language={language}
             handleOnChange={(e) => setLanguage(e.target.value)}
           />
         </div>
+
+        {menu && (
+          <div className={styles.actionBar}>
+            {isPublished ? (
+              <span className={styles.publishedInfo}>
+                <FiCheckCircle size={14} />
+                Udgivet og synlig for gæster
+              </span>
+            ) : (
+              <>
+                {hasUntranslated && (
+                  <span className={styles.warningText}>
+                    <FiAlertTriangle size={14} />
+                    {untranslatedSlots.length}{' '}
+                    {untranslatedSlots.length === 1
+                      ? 'ret mangler'
+                      : 'retter mangler'}{' '}
+                    oversættelse
+                  </span>
+                )}
+                <div className={styles.actionBtns}>
+                  <Button
+                    name={isTranslating ? 'Oversætter...' : 'Oversæt alle'}
+                    icon={<FiGlobe size={15} />}
+                    onClick={handleTranslateAll}
+                    variant="secondary"
+                    disabled={isTranslating || menuIsEmpty}
+                  />
+
+                  <Button
+                    name={isPublishing ? 'Udgiver...' : 'Udgiv menu'}
+                    onClick={() => setConfirmPublish(true)}
+                    disabled={isPublishing || menuIsEmpty || hasUntranslated}
+                    icon={<FiSend size={15} />}
+                    variant="primary"
+                    title={
+                      menuIsEmpty
+                        ? 'Tilføj retter til menuen inden udgivelse'
+                        : hasUntranslated
+                          ? 'Oversæt alle retter til engelsk inden udgivelse'
+                          : undefined
+                    }
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        )}
       </header>
 
       {isLoading ? (
@@ -205,14 +328,18 @@ const MenuEditorPage = () => {
           onOpenAddModal={handleOpenAddDishModal}
           onEdit={handleEditSlot}
           onRemove={handleConfirmRemove}
+          onTranslate={handleTranslateSlot}
         />
       ) : (
         <div className={styles.emptyState}>
-          <h2>Ingen menu fundet</h2>
-          <p>
-            Menuen for uge {currentWeek.week} er enten ikke oprettet endnu,
-            eller venter på at blive offentliggjort af køkkenet.
-          </p>
+          <h2>Ingen menu for uge {currentWeek.week}</h2>
+          <p>Der er ikke oprettet en menu for denne uge endnu.</p>
+          <Button
+            name={`Opret menu for uge ${currentWeek.week}`}
+            icon={<FiPlusCircle size={15} />}
+            onClick={handleCreateMenu}
+            variant="primary"
+          />
         </div>
       )}
 
@@ -222,6 +349,15 @@ const MenuEditorPage = () => {
           message="Er du sikker på at du vil fjerne denne ret? Slottet slettes fra menuen."
           onConfirm={handleRemoveSlot}
           onCancel={() => setConfirmRemove(null)}
+        />
+      )}
+
+      {confirmPublish && (
+        <ConfirmDialog
+          title="Udgiv menu"
+          message={`Menuen for uge ${currentWeek.week} vil blive offentliggjort og synlig for gæster. Dette kan ikke fortrydes.`}
+          onConfirm={handlePublish}
+          onCancel={() => setConfirmPublish(false)}
         />
       )}
 

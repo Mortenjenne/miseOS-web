@@ -8,6 +8,7 @@ const MenuEditorGrid = ({
   onOpenAddModal,
   onEdit,
   onRemove,
+  onTranslate
 }) => {
   const weekDays = getWeekDates(menu.year, menu.weekNumber);
   return (
@@ -27,6 +28,7 @@ const MenuEditorGrid = ({
             onOpenAddModal={onOpenAddModal}
             onEdit={onEdit}
             onRemove={onRemove}
+            onTranslate={onTranslate}
           />
         );
       })}

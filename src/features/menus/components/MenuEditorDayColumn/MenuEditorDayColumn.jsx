@@ -11,6 +11,7 @@ const MenuEditorDayColumn = ({
   onOpenAddModal,
   onEdit,
   onRemove,
+  onTranslate
 }) => {
   const { stations } = useOutletContext();
 
@@ -39,6 +40,7 @@ const MenuEditorDayColumn = ({
           language={language}
           onEdit={onEdit}
           onRemove={onRemove}
+          onTranslate={onTranslate}
         />
       ))}
     </div>

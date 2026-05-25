@@ -1,16 +1,19 @@
 import styles from './MenuEditorSlotCard.module.css';
 import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
-import { FiEdit2, FiTrash2, FiPlus } from 'react-icons/fi';
+import { FiEdit2, FiTrash2, FiPlus, FiGlobe } from 'react-icons/fi';
 
-const MenuEditorSlotCard = ({ menuSlot, language, onEdit, onRemove }) => {
+const MenuEditorSlotCard = ({
+  menuSlot,
+  language,
+  onEdit,
+  onRemove,
+  onTranslate,
+}) => {
+  
   const dish = menuSlot.menuDish;
   const name = language === 'da' ? dish?.nameDA : dish?.nameEN || dish?.nameDA;
-  const description =
-    language === 'da'
-      ? dish?.descriptionDA
-      : dish?.descriptionEN || dish?.descriptionDA;
-
-  const isFallback = language !== 'da' && dish && !dish.nameEN;
+  const description = language === 'da' ? dish?.descriptionDA: dish?.descriptionEN || dish?.descriptionDA;
+  const needsTranslation = dish && !dish.hasTranslation;
   const isEmpty = !dish;
 
   return (
@@ -18,7 +21,7 @@ const MenuEditorSlotCard = ({ menuSlot, language, onEdit, onRemove }) => {
       <div className={styles.top}>
         <div className={styles.stationRow}>
           <span className={styles.stationName}>{menuSlot.station.name}</span>
-          {isFallback && (
+          {needsTranslation && (
             <span className={styles.fallbackBadge}>Ikke oversat</span>
           )}
         </div>
@@ -45,6 +48,15 @@ const MenuEditorSlotCard = ({ menuSlot, language, onEdit, onRemove }) => {
       )}
 
       <div className={styles.actions}>
+        {needsTranslation && (
+          <button
+            className={styles.actionBtn}
+            onClick={() => onTranslate(menuSlot.menuSlotId)}
+            title="Oversæt til engelsk"
+          >
+            <FiGlobe />
+          </button>
+        )}
         <button
           className={styles.actionBtn}
           onClick={() => onEdit(menuSlot.menuSlotId)}
