@@ -72,7 +72,11 @@ const KitchenTopBar = () => {
               )}
             </div>
 
-            <NavLink to="/kitchen/profile" className={styles.profile}>
+            <NavLink 
+            to="/kitchen/profile" 
+            className={styles.profile}
+            onClick={closeMenu}
+            > 
               <Avatar
                 firstName={user?.firstName}
                 lastName={user?.lastName}
