@@ -1,4 +1,4 @@
-import styles from './IngredientRequestPage.module.css';
+import styles from './KitchenIngredientRequestPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import { useNavigate, useLocation, useOutletContext } from 'react-router';
@@ -12,7 +12,6 @@ import ingredientRequestService from '../../services/ingredientRequestService';
 import menuService from '../../../menus/services/menuService';
 import { STATUS_OPTIONS } from '../../utils/statusOptions';
 import { useAuth } from '../../../../context/AuthContext';
-
 
   const IngredientRequestPage = () => {
   const navigate = useNavigate();
