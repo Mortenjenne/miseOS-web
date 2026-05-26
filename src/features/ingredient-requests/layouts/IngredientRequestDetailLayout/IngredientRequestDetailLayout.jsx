@@ -3,17 +3,21 @@ import Badge from '../../../../components/ui/Badge/Badge';
 import { formatDate } from '../../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-
-const formatRequestType = (type) => {
-  const map = {
-    GENERAL: 'Generel',
-    DISH_SPECIFIC: 'Til en specifik ret',
-  };
-  return map[type] ?? type;
-};
+import { UNIT_OPTIONS } from '../../utils/unitOptions';
+import { REQUEST_TYPE_OPTIONS } from '../../utils/requestTypes';
 
 const IngredientRequestDetailLayout = ({ request, children }) => {
   const navigate = useNavigate();
+
+  console.log(request);
+
+  const formatUnit = (unit) => {
+    return UNIT_OPTIONS.find((o) => o.value === unit)?.label ?? unit;
+  };
+
+  const formatRequestType = (type) => {
+    return REQUEST_TYPE_OPTIONS.find((o) => o.value === type)?.label ?? type;
+  };
 
   return (
     <div className={styles.container}>
@@ -28,11 +32,11 @@ const IngredientRequestDetailLayout = ({ request, children }) => {
           <Badge status={request.status} />
         </div>
         <p className={styles.subtitle}>
-          {request.quantity} {request.unit}
+          {request.quantity} {formatUnit(request.unit)}
           {request.requestType === 'DISH_SPECIFIC' && request.dish && (
             <>
-              {' '}
-              — til <strong>{request.dish.nameDA}</strong>
+              {` ${request.name.toLowerCase()} `}
+               til <span className={styles.dishChip}>{request.dish.dishNameDA}</span>
             </>
           )}
         </p>
@@ -58,7 +62,7 @@ const IngredientRequestDetailLayout = ({ request, children }) => {
             <div className={styles.field}>
               <span className={styles.label}>Ret</span>
               <span className={styles.value}>
-                {request.dish?.nameDA ?? (
+                {request.dish.dishNameDA ?? (
                   <span className={styles.muted}>—</span>
                 )}
               </span>
@@ -73,7 +77,7 @@ const IngredientRequestDetailLayout = ({ request, children }) => {
           <div className={styles.field}>
             <span className={styles.label}>Oprettet af</span>
             <span className={styles.value}>
-              {request.createdBy?.firstName} {request.createdBy?.lastName}
+              {request.requestedBy?.firstName} {request.requestedBy?.lastName}
             </span>
           </div>
 
@@ -83,6 +87,26 @@ const IngredientRequestDetailLayout = ({ request, children }) => {
               {formatDate(request.createdAt)}
             </span>
           </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>Behandlet af</span>
+            <span className={styles.value}>
+              {request.reviewedBy ? (
+                `${request.reviewedBy.firstName} ${request.reviewedBy.lastName}`
+              ) : (
+                <span className={styles.muted}>Afventer</span>
+              )}
+            </span>
+          </div>
+
+          {request.reviewedAt && (
+            <div className={styles.field}>
+              <span className={styles.label}>Behandlet</span>
+              <span className={styles.value}>
+                {formatDate(request.reviewedAt)}
+              </span>
+            </div>
+          )}
 
           {request.preferredSupplier && (
             <div className={styles.field}>

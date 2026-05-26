@@ -34,6 +34,10 @@ const IngredientRequestPage = () => {
   const hasStation = !!user?.station;
 
   useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+      window.history.replaceState({}, '');
+    }
     const fetchRequests = async () => {
       setIsLoading(true);
       try {
@@ -68,11 +72,15 @@ const IngredientRequestPage = () => {
 
   const handleCreateRequest = async (formData) => {
     try {
-    const data = await ingredientRequestService.create(formData);
-    setRequests((prev) => [data, ...prev]);
-    notify('success', `Forspørgsel på ${data.name} blev oprettet`);
+      const data = await ingredientRequestService.create(formData);
+      setRequests((prev) => [data, ...prev]);
+      notify('success', `Forspørgsel på ${data.name} blev oprettet`);
     } catch (error) {
-      notify('error', error.message || 'Noget gik galt ved oprettelse af ingrediens forspørgsel')
+      notify(
+        'error',
+        error.message ||
+          'Noget gik galt ved oprettelse af ingrediens forspørgsel',
+      );
     }
   };
 
@@ -85,8 +93,10 @@ const IngredientRequestPage = () => {
   };
 
   const activeMenu = selectedWeek === 'THIS' ? menu : nextWeekMenu;
-  
-  const stationSlots = (activeMenu?.menuSlots ?? []).filter( (slot) => slot.station.id === user.station.id);
+
+  const stationSlots = (activeMenu?.menuSlots ?? []).filter(
+    (slot) => slot.station.id === user.station.id,
+  );
 
   const dishOptions = stationSlots
     .filter((slot) => slot.menuDish)

@@ -31,6 +31,7 @@ import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
 import UnderDevelopmentPage from './pages/UnderDevelopmentPage/UnderDevelopmentPage';
 import IngredientRequestPage from './features/ingredient-requests/pages/IngredientRequestPage/IngredientRequestPage';
+import KitchenIngredientRequestDetailPage from './features/ingredient-requests/pages/KitchenIngredientRequestDetailPage/KitchenIngredientRequestDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -140,6 +141,7 @@ function App() {
               />
               <Route path="inspiration" element={<InspirationPage />} />
               <Route path="requests" element={<IngredientRequestPage />} />
+              <Route path="/kitchen/requests/:id" element={<KitchenIngredientRequestDetailPage />} />
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>
