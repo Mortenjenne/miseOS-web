@@ -1,4 +1,14 @@
 .actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 500px) {
+  .actions {
+    justify-content: center;
+  }
+
 }

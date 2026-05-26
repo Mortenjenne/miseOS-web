@@ -4,7 +4,11 @@ import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import { useState } from 'react';
 
-const KitchenIngredientRequestDetail = ({ request, handleDelete }) => {
+const KitchenIngredientRequestDetail = ({
+  request,
+  handleDelete,
+  handleToggleEdit,
+}) => {
   const [showConfirm, setShowConfirm] = useState(false);
 
   return (
@@ -16,6 +20,13 @@ const KitchenIngredientRequestDetail = ({ request, handleDelete }) => {
               name="Annuller anmodning"
               onClick={() => setShowConfirm(true)}
               variant="danger"
+            />
+
+            <Button
+              name="Rediger anmodning"
+              type="button"
+              onClick={handleToggleEdit}
+              variant="primary"
             />
           </div>
         )}

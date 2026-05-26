@@ -14,11 +14,6 @@ import { STATUS_OPTIONS } from '../../utils/statusOptions';
 import { useAuth } from '../../../../context/AuthContext';
 import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
 
-const getNextWeekAndYear = () => {
-  const { week, year } = getCurrentWeekAndYear();
-  return week >= 52 ? { week: 1, year: year + 1 } : { week: week + 1, year };
-};
-
 const IngredientRequestPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
