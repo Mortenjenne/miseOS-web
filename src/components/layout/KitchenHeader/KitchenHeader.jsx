@@ -32,16 +32,32 @@ const KitchenTopBar = () => {
           className={`${styles.menuContainer} ${isMenuOpen ? styles.menuOpen : ''}`}
         >
           <nav className={styles.nav}>
-            <NavLink to="/kitchen/suggestions" className={navClass}>
+            <NavLink
+              to="/kitchen/suggestions"
+              className={navClass}
+              onClick={closeMenu}
+            >
               Forslag
             </NavLink>
-            <NavLink to="/kitchen/inspiration" className={navClass}>
+            <NavLink
+              to="/kitchen/inspiration"
+              className={navClass}
+              onClick={closeMenu}
+            >
               Inspiration
             </NavLink>
-            <NavLink to="/kitchen/menu" className={navClass}>
+            <NavLink
+              to="/kitchen/menu"
+              className={navClass}
+              onClick={closeMenu}
+            >
               Ugemenu
             </NavLink>
-            <NavLink to="/kitchen/requests" className={navClass}>
+            <NavLink
+              to="/kitchen/requests"
+              className={navClass}
+              onClick={closeMenu}
+            >
               Vareanmodninger
             </NavLink>
           </nav>
@@ -56,7 +72,11 @@ const KitchenTopBar = () => {
               )}
             </div>
 
-            <NavLink to="/kitchen/profile" className={styles.profile}>
+            <NavLink 
+            to="/kitchen/profile" 
+            className={styles.profile}
+            onClick={closeMenu}
+            > 
               <Avatar
                 firstName={user?.firstName}
                 lastName={user?.lastName}

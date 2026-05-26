@@ -17,7 +17,7 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
   const emptyForm = {
     nameDA: prefill?.nameDA ?? '',
     descriptionDA: prefill?.descriptionDA ?? '',
-    stationId: user.station.id,
+    stationId: user?.station?.id ?? null,
     allergenIds: [],
     targetWeek: '',
     targetYear: '',

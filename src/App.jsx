@@ -7,8 +7,8 @@ import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
+import PublicMenuPage from './features/menus/pages/PublicMenuPage/PublicMenuPage';
 import LoginPage from './features/auth/pages/Login/LoginPage';
-import MenuPage from './pages/Menu/MenuPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
@@ -25,6 +25,11 @@ import AllergenManagementPage from './features/allergens/pages/AllergenManagemen
 import AllergenDetailPage from './features/allergens/pages/AllergenDetailPage/AllergenDetailPage';
 import DishManagementPage from './features/dishes/pages/DishManagementPage/DishManagementPage';
 import DishDetailPage from './features/dishes/pages/DishDetailPage/DishDetailPage';
+import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuManagementPage';
+import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
+import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
+import KitchenIngredientRequestPage from './features/ingredient-requests/pages/KitchenIngredientRequestPage/KitchenIngredientRequestPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -34,8 +39,8 @@ function App() {
       <NotificationProvider>
         <Routes>
           <Route element={<PublicLayout />}>
-            <Route index element={<MenuPage />} />
-            <Route path="/menu" element={<MenuPage />} />
+            <Route index element={<PublicMenuPage />} />
+            <Route path="/menu" element={<PublicMenuPage />} />
             <Route path="/takeaway" element={<Takeaway />} />
           </Route>
 
@@ -85,10 +90,17 @@ function App() {
               path='admin/dishes'
               element={<DishManagementPage />} 
               />
-
               <Route 
               path='admin/dishes/:id'
               element={<DishDetailPage />} 
+              />
+              <Route 
+              path='admin/menus'
+              element={<MenuManagementPage />} 
+              />
+              <Route 
+              path='admin/menus/:id'
+              element={<MenuEditorPage />} 
               />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>
@@ -103,17 +115,19 @@ function App() {
           >
             <Route path="kitchen" element={<KitchenLayout />}>
               <Route index element={<Navigate to="menu" replace />} />
-              <Route path="menu" element={<MenuPage />} />
+              <Route path="menu" element={<PublicMenuPage />} />
               <Route path="suggestions" element={<KitchenSuggestionsPage />} />
               <Route
                 path="suggestions/:id"
                 element={<KitchenSuggestionDetailPage />}
               />
               <Route path="inspiration" element={<InspirationPage />} />
-              {/* <Route path="requests" element={<IngredientRequestsPage />} /> */}
+              <Route path="requests" element={<KitchenIngredientRequestPage />} />
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>
+          <Route path="/forbidden" element={<ForbiddenPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </NotificationProvider>
     </AuthProvider>

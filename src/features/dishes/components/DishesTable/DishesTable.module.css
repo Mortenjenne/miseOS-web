@@ -78,11 +78,6 @@
   text-overflow: ellipsis;
 }
 
-.overdue {
-  color: var(--color-danger);
-  font-weight: var(--weight-medium);
-}
-
 .chevron {
   color: var(--color-text-muted);
   display: flex;

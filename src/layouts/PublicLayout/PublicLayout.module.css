@@ -10,4 +10,5 @@
   margin: 0 auto;
   background-color: var(--color-bg-surface);
   padding: var(--spacing-md) var(--spacing-lg);
+  width: 100%;
 }

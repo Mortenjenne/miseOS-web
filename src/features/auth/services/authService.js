@@ -1,4 +1,4 @@
-import apiClient from '../../../services/apiClient';
+import apiClient from '../../../api/apiClient';
 
 const login = async (credentials) => {
   const loginData = await apiClient('/auth/login', {

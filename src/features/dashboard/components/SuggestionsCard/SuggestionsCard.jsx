@@ -1,21 +1,26 @@
 import styles from '../shared/DashboardCards.module.css';
 import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
-import Button from '../../../../components/ui/Button/Button';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 import { formatStationName } from '../../../../utils/formatters';
+import { useNavigate } from 'react-router';
 
 const SuggestionsCard = ( {cols, suggestions} ) => {
+
+  const navigate = useNavigate();
+
   return (
     <Card cols={cols}>
       <div className={styles.cardHeader}>
         <h3 className={styles.cardTitle}>Seneste ret-forslag</h3>
-        <Button name="Se alle" variant="secondary" />
       </div>
 
       <div className={styles.listContainer}>
         {suggestions.map((suggestion) => (
-          <div key={suggestion.id} className={styles.listItem}>
+          <div 
+          key={suggestion.id} 
+          onClick={ () => navigate(`/admin/dish-suggestions/${suggestion.id}`)}
+          className={`${styles.listItem} ${styles.clickable}`}>
             <div className={styles.itemInfo}>
               <h4 className={styles.itemName}>{suggestion.nameDA}</h4>
               <p className={styles.itemSubtext}>
@@ -28,7 +33,7 @@ const SuggestionsCard = ( {cols, suggestions} ) => {
         ))}
       </div>
       <div className={styles.footer}>
-        <SeeAllLink to={'admin/dish-suggestions'} />
+        <SeeAllLink to={'/admin/dish-suggestions'} />
       </div>
     </Card>
   );

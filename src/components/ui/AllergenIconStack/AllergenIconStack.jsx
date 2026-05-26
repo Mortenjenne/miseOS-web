@@ -13,7 +13,6 @@ const AllergenIconStack = ({ allergens = [], max = 4 }) => {
         <div key={a.id} className={styles.item}>
           <AllergenIcon
             displayNumber={a.displayNumber}
-            name={a.nameDA}
             size="xs"
           />
         </div>

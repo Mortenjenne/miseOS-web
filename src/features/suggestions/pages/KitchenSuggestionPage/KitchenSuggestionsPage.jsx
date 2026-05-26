@@ -10,19 +10,19 @@ import SearchFilterBar from '../../../../components/forms/SearchFilterBar/Search
 import { useNotification } from '../../../../context/NotificationContext';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { STATUS_OPTIONS } from '../../utils/statusOptions';
+import { useAuth } from '../../../../context/AuthContext';
 
 const KitchenSuggestionsPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
   const { allergens } = useOutletContext();
   const { notify } = useNotification();
   const [suggestions, setSuggestion] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const prefill = location.state?.inspirationDish ?? null;
-  const [filter, setFilter] = useState({
-    status: 'ALL',
-    search: '',
-  });
+  const [filter, setFilter] = useState({ status: 'ALL', search: '',});
+  const hasStation = !!user?.station;
 
   useEffect(() => {
     if (location.state?.successMessage) {
@@ -59,7 +59,8 @@ const KitchenSuggestionsPage = () => {
 
   const filteredSuggestions = suggestions
     .filter((s) => filter.status === 'ALL' || s.dishStatus === filter.status)
-    .filter((s) =>
+    .filter(
+      (s) =>
         s.nameDA.toLowerCase().includes(filter.search.toLowerCase()) ||
         s.targetWeek.toString().includes(filter.search),
     )
@@ -77,11 +78,17 @@ const KitchenSuggestionsPage = () => {
           <div className={styles.cardHeader}>
             <h2>Nyt forslag</h2>
           </div>
-          <SuggestionForm
-            allergens={allergens}
-            onSubmit={handleCreateSuggestion}
-            prefill={prefill}
-          />
+          {hasStation ? (
+            <SuggestionForm
+              allergens={allergens}
+              onSubmit={handleCreateSuggestion}
+              prefill={prefill}
+            />
+          ) : (
+            <p className={styles.noStation}>
+              Din bruger er ikke tilknyttet en station. Kontakt din køkkenchef.
+            </p>
+          )}
         </Card>
 
         <Card variant="flat">

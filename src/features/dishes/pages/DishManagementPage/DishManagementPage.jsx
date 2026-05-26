@@ -70,9 +70,9 @@ const DishManagementPage = () => {
     navigate(`/admin/dishes/${id}`);
   };
 
-  const handleSubmit = async (body) => {
+  const handleSubmit = async (formData) => {
     try {
-      const dish = await dishService.create(body);
+      const dish = await dishService.create(formData);
       setDishes((prev) => [...prev, dish])
     } catch (error) {
       throw error;
