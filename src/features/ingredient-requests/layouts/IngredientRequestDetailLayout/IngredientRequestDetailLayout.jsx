@@ -3,21 +3,10 @@ import Badge from '../../../../components/ui/Badge/Badge';
 import { formatDate } from '../../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import { UNIT_OPTIONS } from '../../utils/unitOptions';
-import { REQUEST_TYPE_OPTIONS } from '../../utils/requestTypes';
+import { formatUnit, formatRequestType } from '../../utils/formatters' 
 
 const IngredientRequestDetailLayout = ({ request, children }) => {
   const navigate = useNavigate();
-
-  console.log(request);
-
-  const formatUnit = (unit) => {
-    return UNIT_OPTIONS.find((o) => o.value === unit)?.label ?? unit;
-  };
-
-  const formatRequestType = (type) => {
-    return REQUEST_TYPE_OPTIONS.find((o) => o.value === type)?.label ?? type;
-  };
 
   return (
     <div className={styles.container}>

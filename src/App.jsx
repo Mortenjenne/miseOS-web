@@ -32,6 +32,7 @@ import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
 import UnderDevelopmentPage from './pages/UnderDevelopmentPage/UnderDevelopmentPage';
 import KitchenIngredientRequestPage from './features/ingredient-requests/pages/KitchenIngredientRequestPage/KitchenIngredientRequestPage';
 import KitchenIngredientRequestDetailPage from './features/ingredient-requests/pages/KitchenIngredientRequestDetailPage/KitchenIngredientRequestDetailPage';
+import IngredientRequestManagementPage from './features/ingredient-requests/pages/IngredientRequestManagementPage/IngredientRequestManagementPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -105,7 +106,16 @@ function App() {
               element={<MenuEditorPage />} 
               />
 
-                      
+              <Route 
+              path='admin/ingredient-requests'
+              element={<IngredientRequestManagementPage />} 
+              />
+
+              <Route 
+              path='admin/ingredient-requests/:id'
+              element={<UnderDevelopmentPage />} 
+              />
+
               <Route
               path='admin/shopping-list'
               element={<UnderDevelopmentPage />}
