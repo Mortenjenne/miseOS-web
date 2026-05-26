@@ -7,7 +7,6 @@ import { useNotification } from '../../context/NotificationContext';
 import useCurrentMenu from '../../features/menus/hooks/useCurrentMenu';
 import Notification from '../../components/ui/Notification/Notification';
 import useAllergens from '../../features/allergens/hooks/useAllergens';
-import menuService from '../../features/menus/services/menuService';
 
 const KitchenLayout = () => {
   const { notify } = useNotification();

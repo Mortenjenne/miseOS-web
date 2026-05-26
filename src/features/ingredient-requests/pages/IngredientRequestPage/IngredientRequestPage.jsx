@@ -12,9 +12,9 @@ import ingredientRequestService from '../../services/ingredientRequestService';
 import menuService from '../../../menus/services/menuService';
 import { STATUS_OPTIONS } from '../../utils/statusOptions';
 import { useAuth } from '../../../../context/AuthContext';
-import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
 
-const IngredientRequestPage = () => {
+
+  const IngredientRequestPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();

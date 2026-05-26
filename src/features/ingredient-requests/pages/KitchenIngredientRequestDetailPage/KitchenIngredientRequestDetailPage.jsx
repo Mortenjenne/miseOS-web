@@ -8,7 +8,7 @@ import IngredientRequestEditForm from '../../components/IngredientRequestEditFor
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
-import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
+import { getNextWeekAndYear } from '../../utils/getNextWeekAndYearHelper';
 
 const KitchenIngredientRequestDetailPage = () => {
   const { id } = useParams();
@@ -81,13 +81,8 @@ const KitchenIngredientRequestDetailPage = () => {
       }
     };
 
-  console.log(request)
-
   const activeMenu = selectedWeek === 'THIS' ? menu : nextWeekMenu;
-
-  const stationSlots = (activeMenu?.menuSlots ?? []).filter(
-    (slot) => slot.station.id === request?.station.id,
-  );
+  const stationSlots = (activeMenu?.menuSlots ?? []).filter((slot) => slot.station.id === request?.station.id);
 
   const dishOptions = stationSlots
     .filter((slot) => slot.menuDish)

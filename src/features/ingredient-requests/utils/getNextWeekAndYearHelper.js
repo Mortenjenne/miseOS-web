@@ -1,4 +1,4 @@
-import { getCurrentWeekAndYear } from '../../../../utils/dateHelpers';
+import { getCurrentWeekAndYear } from '../../../utils/dateHelpers';
 
 export const getNextWeekAndYear = () => {
   const { week, year } = getCurrentWeekAndYear();
