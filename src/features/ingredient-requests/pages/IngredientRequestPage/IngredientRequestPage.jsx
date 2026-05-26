@@ -1,7 +1,7 @@
-import styles from './KitchenIngredientRequestPage.module.css';
+import styles from './IngredientRequestPage.module.css';
 import { FiTool } from 'react-icons/fi';
 
-const KitchenIngredientRequestPage = () => {
+const IngredientRequestPage = () => {
   return (
     <div className={styles.wrapper}>
       <FiTool className={styles.icon} />
@@ -13,4 +13,4 @@ const KitchenIngredientRequestPage = () => {
   );
 };
 
-export default KitchenIngredientRequestPage;
+export default IngredientRequestPage;

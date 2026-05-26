@@ -29,7 +29,7 @@ import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuMa
 import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
-import KitchenIngredientRequestPage from './features/ingredient-requests/pages/KitchenIngredientRequestPage/KitchenIngredientRequestPage';
+import IngredientRequestPage from './features/ingredient-requests/pages/IngredientRequestPage/IngredientRequestPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -122,7 +122,7 @@ function App() {
                 element={<KitchenSuggestionDetailPage />}
               />
               <Route path="inspiration" element={<InspirationPage />} />
-              <Route path="requests" element={<KitchenIngredientRequestPage />} />
+              <Route path="requests" element={<IngredientRequestPage />} />
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>
