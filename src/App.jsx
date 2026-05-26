@@ -29,6 +29,7 @@ import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuMa
 import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
+import UnderDevelopmentPage from './pages/UnderDevelopmentPage/UnderDevelopmentPage';
 import IngredientRequestPage from './features/ingredient-requests/pages/IngredientRequestPage/IngredientRequestPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
@@ -101,6 +102,22 @@ function App() {
               <Route 
               path='admin/menus/:id'
               element={<MenuEditorPage />} 
+              />
+
+                      
+              <Route
+              path='admin/shopping-list'
+              element={<UnderDevelopmentPage />}
+              />
+        
+              <Route
+              path='admin/takeaway'
+              element={<UnderDevelopmentPage />}
+              />
+
+              <Route
+              path='admin/takeaway-orders'
+              element={<UnderDevelopmentPage />}
               />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>
