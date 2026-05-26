@@ -1,0 +1,28 @@
+.unitContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 400px) {
+  .unitContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.weekToggleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+}
+
+.weekToggle {
+  display: flex;
+  gap: var(--spacing-sm);
+}

@@ -1,4 +1,4 @@
-import fieldConfig from './config/fieldConfig';
+import fieldConfig from './config/fieldconfig';
 
 import {
   validateRequired,

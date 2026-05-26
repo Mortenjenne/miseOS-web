@@ -3,6 +3,7 @@ import apiClient from '../../../api/apiClient';
 const RESOURCE = '/ingredient-requests';
 
 const getAll = async (params = {}) => {
+    const queryString = getQueryParams(params);
   return await apiClient(`${RESOURCE}${queryString ? `?${queryString}` : ''}`);
 };
 

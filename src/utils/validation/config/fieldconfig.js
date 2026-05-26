@@ -3,7 +3,7 @@ const fieldConfig = {
     nameDA: { min: 2, max: 100 },
     descriptionDA: { min: 5, max: 200 },
   },
-    dish: {
+  dish: {
     nameDA: { min: 2, max: 100 },
     descriptionDA: { min: 5, max: 200 },
     nameEN: { min: 2, max: 100 },
@@ -23,6 +23,10 @@ const fieldConfig = {
   menu: {
     week: { min: 1, max: 52 },
     year: { min: 2026, max: 2040 },
+  },
+  ingredientRequest: {
+    name: { min: 2, max: 100 },
+    quantity: { type: 'number', min: 0.1, max: 9999 },
   },
 };
 
