@@ -42,10 +42,7 @@ const MenuManagementPage = () => {
         const data = await menuService.getAll();
         setMenus(data);
       } catch (error) {
-        console.log(error);
-        notify(
-          'error',
-          error.message || 'Noget gik galt ved hentning af menuer.',
+        notify( 'error', error.message || 'Noget gik galt ved hentning af menuer.',
         );
       } finally {
         setIsLoading(false);

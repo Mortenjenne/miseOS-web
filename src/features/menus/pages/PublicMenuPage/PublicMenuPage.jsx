@@ -1,26 +1,22 @@
 import styles from './PublicMenuPage.module.css';
 import { useState, useEffect } from 'react';
 import menuService from '../../services/menuService';
-import Notification from '../../../../components/ui/Notification/Notification';
 import PublicMenuGrid from '../../components/PublicMenuGrid/PublicMenuGrid';
 import WeekNavigation from '../../../../components/ui/WeekNavigation/WeekNavigation';
 import LanguageSwitcher from '../../../../components/ui/LanguageSwitcher/LanguageSwitcher';
-import {
-  getWeekDateString,
-  getCurrentWeekAndYear,
-} from '../../../../utils/dateHelpers';
+import { getWeekDateString, getCurrentWeekAndYear} from '../../../../utils/dateHelpers';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import { useNotification } from '../../../../context/NotificationContext';
 
 const PublicMenuPage = () => {
+  const { notify } = useNotification();
   const [menu, setMenu] = useState(null);
   const [currentWeek, setCurrentWeek] = useState(getCurrentWeekAndYear());
   const [isLoading, setIsLoading] = useState(true);
   const [language, setLanguage] = useState('da');
-  const [errorMessage, setErrorMessage] = useState(null);
 
   useEffect(() => {
     const fetchMenu = async () => {
-      setErrorMessage(null);
       try {
         const data = await menuService.getCurrentWeekMenu();
         setMenu(data);
@@ -29,6 +25,7 @@ const PublicMenuPage = () => {
           year: data.year,
         });
       } catch (error) {
+        notify('error', error.message  || 'Kunne ikke hente denne uges menu');
       } finally {
         setIsLoading(false);
       }
@@ -74,7 +71,6 @@ const PublicMenuPage = () => {
   const fetchMenuByWeekAndYear = async (weekNumber, year) => {
     setIsLoading(true);
     setMenu(null);
-    setErrorMessage(null);
 
     try {
       const data = await menuService.getByWeek({
@@ -84,7 +80,7 @@ const PublicMenuPage = () => {
       setMenu(data);
     } catch (error) {
       if (error?.statusCode !== 404) {
-        setErrorMessage('Kunne ikke hente menuen. Prøv igen senere.');
+      notify('error', error.message  || 'Kunne ikke hente denne uges menu');
       }
     } finally {
       setIsLoading(false);
@@ -97,8 +93,6 @@ const PublicMenuPage = () => {
 
   return (
     <div className={styles.menuContainer}>
-      <Notification type="error" message={errorMessage} />
-
       <header className={styles.menuHeader}>
         <h1 className={styles.menuTitle}>Ugens menu</h1>
 
