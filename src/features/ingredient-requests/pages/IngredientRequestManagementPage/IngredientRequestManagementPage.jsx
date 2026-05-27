@@ -29,13 +29,18 @@ const IngredientRequestManagementPage = () => {
   const { notify } = useNotification();
 
   useEffect(() => {
-    ingredientRequestService
-      .getAll()
-      .then(setRequests)
-      .catch((error) =>
-        notify('error', error.message || 'Kunne ikke hente anmodninger.'),
-      )
-      .finally(() => setIsLoading(false));
+    const fetchRequests = async () => {
+      setIsLoading(true);
+      try {
+        const data = await ingredientRequestService.getAll();
+        setRequests(data);
+      } catch (error) {
+        notify('error', error.message || 'Kunne ikke hente anmodninger.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchRequests();
   }, []);
 
   const handleFilterChange = (key, value) => {
@@ -71,7 +76,7 @@ const IngredientRequestManagementPage = () => {
     <div className={styles.pageContainer}>
       <PageHeader
         title="Vareanmodninger"
-        subtitle="Gennemse og behandl indsendte anmodninger fra køkkenpersonalet"
+        subtitle="Oversigt over indsendte vareanmodninger"
       />
 
       <Card variant="table">

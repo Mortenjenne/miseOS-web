@@ -1,0 +1,75 @@
+.approveSection {
+  border-top: 2px solid var(--color-primary);
+  padding-top: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.approveSectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+}
+
+.approveTitle {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.approveHint {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.quantityRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.quantityRow > :first-child {
+  flex: 0 0 160px;
+}
+
+.unitLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  padding-bottom: var(--spacing-md);
+}
+
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-sm);
+}
+
+@media (max-width: 500px) {
+  .quantityRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quantityRow > :first-child {
+    flex: unset;
+    width: 100%;
+  }
+
+  .unitLabel {
+    padding-bottom: 0;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+  }
+
+  .formActions > * {
+    width: 100%;
+  }
+}

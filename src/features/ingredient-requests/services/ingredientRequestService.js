@@ -31,9 +31,10 @@ const remove = async (id) => {
   });
 };
 
-const approveRequest = async (id) => {
+const approveRequest = async (id, data = {}) => {
   return await apiClient(`${RESOURCE}/${id}/approve`, {
     method: 'PATCH',
+    body: data
   });
 };
 
