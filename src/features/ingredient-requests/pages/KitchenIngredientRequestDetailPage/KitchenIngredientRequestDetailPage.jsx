@@ -3,12 +3,14 @@ import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import ingredientRequestService from '../../services/ingredientRequestService';
+import menuService from '../../../menus/services/menuService';
 import KitchenIngredientRequestDetail from '../../components/KitchenIngredientRequestDetail/KitchenIngredientRequestDetail';
 import IngredientRequestEditForm from '../../components/IngredientRequestEditForm/IngredientRequestEditForm';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { getNextWeekAndYear } from '../../utils/getNextWeekAndYearHelper';
+import { getDishOptions } from '../../utils/getDishOptions';
 
 const KitchenIngredientRequestDetailPage = () => {
   const { id } = useParams();
@@ -54,13 +56,11 @@ const KitchenIngredientRequestDetailPage = () => {
     try {
       const updated = await ingredientRequestService.update(request.id, formData);
       setRequest(updated);
-      notify('success', 'Forspøgsel blev opdateret!');
+      notify('success', `Forspørgsel på ${updated.name} blev opdateret!`);
+      setIsEditing(false);
     } catch (error) {
       notify('error', error.message || 'Noget gik galt ved opdatering af forspørgsel',);
-    } finally {
-      setIsEditing(false);
-    }
-    
+    } 
   };
 
     const handleWeekChange = async (week) => {
@@ -82,14 +82,7 @@ const KitchenIngredientRequestDetailPage = () => {
     };
 
   const activeMenu = selectedWeek === 'THIS' ? menu : nextWeekMenu;
-  const stationSlots = (activeMenu?.menuSlots ?? []).filter((slot) => slot.station.id === request?.station.id);
-
-  const dishOptions = stationSlots
-    .filter((slot) => slot.menuDish)
-    .map((slot) => ({
-      value: slot.menuDish.id,
-      label: slot.menuDish.nameDA,
-    }));
+  const dishOptions = getDishOptions(activeMenu, request?.station?.id);
 
   return (
     <div className={styles.pageContainer}>

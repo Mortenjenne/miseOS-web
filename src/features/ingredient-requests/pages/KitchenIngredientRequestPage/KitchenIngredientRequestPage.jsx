@@ -12,8 +12,10 @@ import ingredientRequestService from '../../services/ingredientRequestService';
 import menuService from '../../../menus/services/menuService';
 import { STATUS_OPTIONS } from '../../utils/statusOptions';
 import { useAuth } from '../../../../context/AuthContext';
+import { getNextWeekAndYear } from '../../utils/getNextWeekAndYearHelper';
+import { getDishOptions } from '../../utils/getDishOptions';
 
-  const IngredientRequestPage = () => {
+  const KitchenIngredientRequestPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -23,7 +25,7 @@ import { useAuth } from '../../../../context/AuthContext';
   const [nextWeekMenu, setNextWeekMenu] = useState(null);
   const [nextWeekLoading, setNextWeekLoading] = useState(false);
   const [selectedWeek, setSelectedWeek] = useState('THIS');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState({ status: 'ALL', search: '' });
   const hasStation = !!user?.station;
 
@@ -33,7 +35,6 @@ import { useAuth } from '../../../../context/AuthContext';
       window.history.replaceState({}, '');
     }
     const fetchRequests = async () => {
-      setIsLoading(true);
       try {
         const data = await ingredientRequestService.getAll();
         setRequests(data);
@@ -68,13 +69,8 @@ import { useAuth } from '../../../../context/AuthContext';
     try {
       const data = await ingredientRequestService.create(formData);
       setRequests((prev) => [data, ...prev]);
-      notify('success', `Forspørgsel på ${data.name} blev oprettet`);
     } catch (error) {
-      notify(
-        'error',
-        error.message ||
-          'Noget gik galt ved oprettelse af ingrediens forspørgsel',
-      );
+      throw error
     }
   };
 
@@ -87,17 +83,7 @@ import { useAuth } from '../../../../context/AuthContext';
   };
 
   const activeMenu = selectedWeek === 'THIS' ? menu : nextWeekMenu;
-
-  const stationSlots = (activeMenu?.menuSlots ?? []).filter(
-    (slot) => slot.station.id === user.station.id,
-  );
-
-  const dishOptions = stationSlots
-    .filter((slot) => slot.menuDish)
-    .map((slot) => ({
-      value: slot.menuDish.id,
-      label: slot.menuDish.nameDA,
-    }));
+  const dishOptions = getDishOptions(activeMenu, user?.station?.id);
 
   const filteredRequests = requests
     .filter((r) => filter.status === 'ALL' || r.status === filter.status)
@@ -157,4 +143,4 @@ import { useAuth } from '../../../../context/AuthContext';
   );
 };
 
-export default IngredientRequestPage;
+export default KitchenIngredientRequestPage;
