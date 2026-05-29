@@ -4,10 +4,24 @@ import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import BackButton from '../../../../components/ui/BackButton/BackButton';
-import { FiPrinter, FiTrash2, FiCheckCircle, FiZap, FiAlertTriangle } from 'react-icons/fi';
+import {
+  FiPrinter,
+  FiTrash2,
+  FiCheckCircle,
+  FiPlusCircle,
+  FiZap,
+  FiAlertTriangle,
+} from 'react-icons/fi';
 import { formatDate } from '../../../../utils/dateHelpers';
 
-const ShoppingListDetailHeader = ({ list, isDraft, onFinalize, onDelete, onPrint }) => {
+const ShoppingListDetailHeader = ({
+  list,
+  isDraft,
+  onFinalize,
+  onDelete,
+  onCreate,
+  onPrint,
+}) => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   return (
@@ -16,20 +30,17 @@ const ShoppingListDetailHeader = ({ list, isDraft, onFinalize, onDelete, onPrint
 
       <div className={styles.header}>
         <div className={styles.meta}>
-          <div className={styles.titleRow}>
-            <h2 className={styles.title}>{formatDate(list.deliveryDate)}</h2>
-            <div className={styles.badges}>
-              <Badge status={list.status} />
-              {list.normalized ? (
-                <span className={styles.normalizedBadge}>
-                  <FiZap size={11} /> AI normaliseret
-                </span>
-              ) : (
-                <span className={styles.fallbackBadge}>
-                  <FiAlertTriangle size={11} /> Original navne
-                </span>
-              )}
-            </div>
+          <div className={styles.badges}>
+            <Badge status={list.status} />
+            {list.normalized ? (
+              <span className={styles.normalizedBadge}>
+                <FiZap size={11} /> AI normaliseret
+              </span>
+            ) : (
+              <span className={styles.fallbackBadge}>
+                <FiAlertTriangle size={11} /> Original navne
+              </span>
+            )}
           </div>
 
           <p className={styles.metaText}>
@@ -43,9 +54,22 @@ const ShoppingListDetailHeader = ({ list, isDraft, onFinalize, onDelete, onPrint
         </div>
 
         <div className={styles.actions}>
-          <Button type="button" name="Print" variant="secondary" icon={<FiPrinter />} onClick={onPrint} />
+          <Button
+            type="button"
+            name="Print"
+            variant="secondary"
+            icon={<FiPrinter />}
+            onClick={onPrint}
+          />
           {isDraft && (
             <>
+              <Button
+                type="button"
+                name="Opret vare"
+                variant="secondary"
+                icon={<FiPlusCircle />}
+                onClick={onCreate}
+              />
               <Button
                 type="button"
                 name="Slet"
@@ -60,7 +84,11 @@ const ShoppingListDetailHeader = ({ list, isDraft, onFinalize, onDelete, onPrint
                 icon={<FiCheckCircle />}
                 onClick={onFinalize}
                 disabled={!list.allOrdered}
-                title={!list.allOrdered ? 'Alle varer skal markeres som bestilt først' : undefined}
+                title={
+                  !list.allOrdered
+                    ? 'Alle varer skal markeres som bestilt først'
+                    : undefined
+                }
               />
             </>
           )}

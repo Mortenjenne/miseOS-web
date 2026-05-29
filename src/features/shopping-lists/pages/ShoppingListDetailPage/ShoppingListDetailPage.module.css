@@ -1,5 +1,13 @@
 .pageContainer {
-  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  gap: var(--spacing-lg);
+}
+
+.contentWrapper {
+    width: 100%;
+
 }
 
 @media print {

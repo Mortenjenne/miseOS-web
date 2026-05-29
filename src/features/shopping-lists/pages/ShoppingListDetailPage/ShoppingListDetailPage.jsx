@@ -2,6 +2,7 @@ import styles from './ShoppingListDetailPage.module.css';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useNotification } from '../../../../context/NotificationContext';
+import { formatDate } from '../../../../utils/dateHelpers';
 import shoppingListService from '../../services/shoppingListService';
 import ShoppingListDetailHeader from '../../components/ShoppingListDetailHeader/ShoppingListDetailHeader';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
@@ -9,6 +10,9 @@ import Card from '../../../../components/ui/Card/Card';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import ShoppingListItemsTable from '../../components/ShoppingListItemsTable/ShoppingListItemsTable';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
+import Modal from '../../../../components/ui/Modal/Modal';
+import CreateShoppingListItemForm from '../../components/CreateShoppingListItemForm/CreateShoppingListItemForm';
+import EditShoppingListItemForm from '../../components/EditShoppingListItemForm/EditShoppingListItemForm';
 
 const ShoppingListDetailPage = () => {
   const { id } = useParams();
@@ -17,7 +21,8 @@ const ShoppingListDetailPage = () => {
 
   const [list, setList] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isEditing, setIsEditing] = useState(null);
+  const [editingItem, setEditingItem] = useState(null);
+  const [showAddItem, setShowAddItem] = useState(false);
 
   useEffect(() => {
     const fetchList = async () => {
@@ -73,6 +78,20 @@ const ShoppingListDetailPage = () => {
     }
   };
 
+  const handleUpdateItem = async (data) => {
+    const updated = await shoppingListService.updateItem(
+      id,
+      editingItem.id,
+      data,
+    );
+    setList(updated);
+  };
+
+  const handleAddItem = async (data) => {
+    const updated = await shoppingListService.addItem(id, data);
+    setList(updated);
+  };
+
   const handleRemoveItem = async (itemId) => {
     try {
       const updated = await shoppingListService.removeItem(id, itemId);
@@ -83,11 +102,16 @@ const ShoppingListDetailPage = () => {
     }
   };
 
+  
   return (
     <div className={styles.pageContainer}>
       <PageHeader
-        title="Indkøbsliste"
-        subtitle="Administrer og afslutte indkøbsliste"
+        title={
+          list
+            ? `Til levering – ${formatDate(list.deliveryDate)}`
+            : 'Indkøbsliste'
+        }
+        subtitle="Administrer og afslut indkøbsliste"
       />
 
       <div className={styles.contentWrapper}>
@@ -102,6 +126,7 @@ const ShoppingListDetailPage = () => {
                 onFinalize={handleFinalize}
                 onDelete={handleDelete}
                 onPrint={() => window.print()}
+                onCreate={() => setShowAddItem(true)}
               />
 
               <ShoppingListItemsTable
@@ -117,6 +142,41 @@ const ShoppingListDetailPage = () => {
           )}
         </Card>
       </div>
+
+      {editingItem && (
+        <Modal
+          onClose={() => setEditingItem(null)}
+          className={styles.itemModal}
+        >
+          <Card variant="flat">
+            <div className={styles.modalHeader}>
+              <h2>Rediger vare</h2>
+            </div>
+            <EditShoppingListItemForm
+              item={editingItem}
+              onSubmit={handleUpdateItem}
+              onCancel={() => setEditingItem(null)}
+            />
+          </Card>
+        </Modal>
+      )}
+
+      {showAddItem && (
+        <Modal
+          onClose={() => setShowAddItem(false)}
+          className={styles.itemModal}
+        >
+          <Card variant="flat">
+            <div className={styles.modalHeader}>
+              <h2>Tilføj vare manuelt</h2>
+            </div>
+            <CreateShoppingListItemForm
+              onSubmit={handleAddItem}
+              onCancel={() => setShowAddItem(false)}
+            />
+          </Card>
+        </Modal>
+      )}
     </div>
   );
 };

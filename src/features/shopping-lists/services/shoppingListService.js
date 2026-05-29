@@ -67,8 +67,8 @@ const orderOne = async (shoppingListId, itemId) => {
 };
 
 const orderAll = async (shoppingListId) => {
-  return await apiClient(`${RESOURCE}/${shoppingListId}/items/ordered`, {
-    method: 'PATCH',
+  return await apiClient(`${RESOURCE}/${shoppingListId}/items/order-all`, {
+    method: 'PUT',
   });
 };
 

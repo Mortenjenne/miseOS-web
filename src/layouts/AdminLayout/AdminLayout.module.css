@@ -25,3 +25,22 @@
   padding: var(--spacing-sm);
   overflow-y: auto;
 }
+
+
+@media print {
+  .container {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .mainArea {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  .pageContent {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}

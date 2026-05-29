@@ -1,5 +1,4 @@
 import styles from './ShoppingListItemsTable.module.css';
-import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import { FiCheck, FiEdit2, FiTrash2 } from 'react-icons/fi';
 import { formatUnit } from '../../../ingredient-requests/utils/formatters';
@@ -18,10 +17,13 @@ const ShoppingListItemsTable = ({
   const [deleteItemId, setDeleteItemId] = useState(null);
   const unorderedCount = items.filter((i) => !i.ordered).length;
 
+  const sortedItems = [...items].sort((a, b) =>
+    (a.supplier ?? '').localeCompare(b.supplier ?? '', 'da'),
+  );
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.tableHeader}>
-        <span className={styles.count}>{items.length} varer</span>
         {isDraft && !allOrdered && unorderedCount > 0 && (
           <Button
             type="button"
@@ -45,7 +47,7 @@ const ShoppingListItemsTable = ({
             </tr>
           </thead>
           <tbody>
-            {items.map((item) => (
+            {sortedItems.map((item) => (
               <tr
                 key={item.id}
                 className={`${styles.row} ${item.ordered ? styles.orderedRow : ''}`}
@@ -62,20 +64,29 @@ const ShoppingListItemsTable = ({
                 </td>
                 <td className={styles.orderedCell}>
                   {item.ordered ? (
-                    <span className={styles.orderedCheck}>
-                      <FiCheck />
-                    </span>
+                    <>
+                      <span className={styles.orderedCheck}>
+                        <FiCheck />
+                      </span>
+                      <span className={styles.printCheck}>✓</span>
+                    </>
                   ) : isDraft ? (
-                    <button
-                      type="button"
-                      className={styles.orderToggle}
-                      onClick={() => onOrderOne(item.id)}
-                      title="Markér som bestilt"
-                    >
-                      <span className={styles.emptyCircle} />
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className={styles.orderToggle}
+                        onClick={() => onOrderOne(item.id)}
+                        title="Markér som bestilt"
+                      >
+                        <span className={styles.emptyCircle} />
+                      </button>
+                      <span className={styles.printCircle} />
+                    </>
                   ) : (
-                    '—'
+                    <>
+                      <span className={styles.screenDash}>—</span>
+                      <span className={styles.printCircle} />
+                    </>
                   )}
                 </td>
                 {isDraft && (
@@ -106,15 +117,16 @@ const ShoppingListItemsTable = ({
             ))}
           </tbody>
         </table>
+
         {deleteItemId && (
           <ConfirmDialog
             title="Fjern ingrediens fra indkøbslisten"
             message="Er du sikker på, at du vil fjerne denne vare fra listen?"
             onConfirm={() => {
-              onRemoveItem(deletingItemId);
-              setDeletingItemId(null);
+              onRemoveItem(deleteItemId);
+              setDeleteItemId(null);
             }}
-            onCancel={() => setDeletingItemId(null)}
+            onCancel={() => setDeleteItemId(null)}
           />
         )}
       </div>

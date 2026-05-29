@@ -16,6 +16,7 @@ const Badge = ({ status, label }) => {
     DISABLED: styles.neutral,
     DRAFT: styles.neutral,
     PUBLISHED: styles.success,
+    FINALIZED: styles.success,
   };
 
   const labelTranslations = {
@@ -30,6 +31,7 @@ const Badge = ({ status, label }) => {
     DISABLED: 'Deaktiveret',
     DRAFT: 'Kladde',
     PUBLISHED: 'Udgivet',
+    FINALIZED: 'Afsluttet',
   };
 
   const colorClass = statusColorMap[normalizedStatus] || styles.neutral;
