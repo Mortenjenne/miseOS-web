@@ -19,7 +19,7 @@ const RouteSelect = ({ collapsed }) => {
   return (
     <div className={styles.routeContainer}>
       <Route
-        to="admin/dashboard"
+        to="/admin/dashboard"
         title="Dashboard"
         Icon={FiGrid}
         collapsed={collapsed}
@@ -43,13 +43,13 @@ const RouteSelect = ({ collapsed }) => {
         collapsed={collapsed}
       />
       <Route
-        to="admin/dishes"
+        to="/admin/dishes"
         title="Retter"
         Icon={FiLayers}
         collapsed={collapsed}
       />
       <Route
-        to="admin/menus"
+        to="/admin/menus"
         title="Ugemenuer"
         Icon={FiCalendar}
         collapsed={collapsed}
@@ -60,13 +60,13 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route
-        to="admin/ingredient-requests"
+        to="/admin/ingredient-requests"
         title="Vareanmodninger"
         Icon={FiClipboard}
         collapsed={collapsed}
       />
       <Route
-        to="admin/shopping-list"
+        to="/admin/shopping-list"
         title="Indkøbsliste"
         Icon={FiShoppingCart}
         collapsed={collapsed}
@@ -77,13 +77,13 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route
-        to="admin/takeaway"
+        to="/admin/takeaway"
         title="Takeaway-tilbud"
         Icon={FiPackage}
         collapsed={collapsed}
       />
       <Route
-        to="admin/takeaway-orders"
+        to="/admin/takeaway-orders"
         title="Takeaway-ordrer"
         Icon={FiFileText}
         collapsed={collapsed}
@@ -94,19 +94,19 @@ const RouteSelect = ({ collapsed }) => {
         </div>
       )}
       <Route 
-      to="admin/users" 
+      to="/admin/users" 
       title="Brugere" 
       Icon={FiUsers} 
       collapsed={collapsed} 
       />
       <Route
-        to="admin/stations"
+        to="/admin/stations"
         title="Stationer"
         Icon={FiMapPin}
         collapsed={collapsed}
       />
       <Route
-        to="admin/allergens"
+        to="/admin/allergens"
         title="Allergener"
         Icon={FiAlertTriangle}
         collapsed={collapsed}

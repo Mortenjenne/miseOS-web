@@ -29,7 +29,11 @@ import MenuManagementPage from './features/menus/pages/MenuManagementPage/MenuMa
 import MenuEditorPage from './features/menus/pages/MenuEditorPage/MenuEditorPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ForbiddenPage from './pages/ForbiddenPage/ForbiddenPage';
+import UnderDevelopmentPage from './pages/UnderDevelopmentPage/UnderDevelopmentPage';
 import KitchenIngredientRequestPage from './features/ingredient-requests/pages/KitchenIngredientRequestPage/KitchenIngredientRequestPage';
+import KitchenIngredientRequestDetailPage from './features/ingredient-requests/pages/KitchenIngredientRequestDetailPage/KitchenIngredientRequestDetailPage';
+import IngredientRequestManagementPage from './features/ingredient-requests/pages/IngredientRequestManagementPage/IngredientRequestManagementPage';
+import AdminIngredientRequestDetailPage from './features/ingredient-requests/pages/AdminIngredientRequestDetailPage/AdminIngredientRequestDetailPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -102,6 +106,31 @@ function App() {
               path='admin/menus/:id'
               element={<MenuEditorPage />} 
               />
+
+              <Route 
+              path='admin/ingredient-requests'
+              element={<IngredientRequestManagementPage />} 
+              />
+
+              <Route 
+              path='admin/ingredient-requests/:id'
+              element={<AdminIngredientRequestDetailPage />} 
+              />
+
+              <Route
+              path='admin/shopping-list'
+              element={<UnderDevelopmentPage />}
+              />
+        
+              <Route
+              path='admin/takeaway'
+              element={<UnderDevelopmentPage />}
+              />
+
+              <Route
+              path='admin/takeaway-orders'
+              element={<UnderDevelopmentPage />}
+              />
               <Route path="admin/profile" element={<UserProfilePage />} />
             </Route>
           </Route>
@@ -123,6 +152,7 @@ function App() {
               />
               <Route path="inspiration" element={<InspirationPage />} />
               <Route path="requests" element={<KitchenIngredientRequestPage />} />
+              <Route path="/kitchen/requests/:id" element={<KitchenIngredientRequestDetailPage />} />
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
           </Route>

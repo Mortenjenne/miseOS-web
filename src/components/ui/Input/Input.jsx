@@ -5,6 +5,8 @@ const Input = ({
   type = 'text',
   value,
   name,
+  min,
+  max,
   onChange,
   placeholder = 'none',
   required,
@@ -23,6 +25,8 @@ const Input = ({
             type={type}
             name={name}
             value={value}
+            min={min}
+            max={max}
             onChange={onChange}
             required={required}
             placeholder={placeholder}

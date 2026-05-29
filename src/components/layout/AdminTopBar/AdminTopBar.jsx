@@ -10,23 +10,28 @@ import {
 import { formatUserRole } from '../../../utils/formatters';
 import LogOut from '../../../components/layout/LogOut/LogOut';
 
-const routeLabels = {
-  '/admin/dashboard': 'Dashboard',
-  '/admin/dish-suggestions': 'Ret-forslag',
-  '/admin/dish-suggestions/:id': 'Ret-forslag detajler',
-  '/admin/users/:id': 'Bruger detajler',
-  '/admin/profile': 'Bruger profil',
-  '/admin/menu-inspirations': 'Menu inspiration',
-  '/admin/menus': 'Uge menuer',
-};
+const routeLabels = [
+  { route: '/admin/dashboard', label: 'Dashboard' },
+  { route: '/admin/dish-suggestions', label: 'Ret-forslag' },
+  { route: '/admin/ingredient-requests', label: 'Vareanmodninger' },
+  { route: '/admin/menu-inspirations', label: 'Menu inspiration' },
+  { route: '/admin/menus', label: 'Ugemenuer' },
+  { route: '/admin/dishes', label: 'Retter' },
+  { route: '/admin/users', label: 'Brugere' },
+  { route: '/admin/profile', label: 'Profil' },
+  { route: '/admin/stations', label: 'Stationer' },
+  { route: '/admin/allergens', label: 'Allergener' },
+  { route: '/admin/shopping-list', label: 'Indkøbsliste' },
+];
 
 const AdminTopBar = ({ totalPending }) => {
   const navigate = useNavigate();
   const { user, logOut } = useAuth();
   const { pathname } = useLocation();
-  const pageTitle = routeLabels[pathname] || 'MiseOS';
   const greeting = getGreetingWelcomeMessage();
   const todaysDate = getTodaysFormattedDate();
+  const pageTitle =
+    routeLabels.find((r) => pathname.startsWith(r.route))?.label ?? 'MiseOS';
 
   const goToProfile = () => {
     navigate('/admin/profile');

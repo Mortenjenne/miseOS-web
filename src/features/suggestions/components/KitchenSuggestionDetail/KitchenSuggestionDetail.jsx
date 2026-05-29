@@ -18,7 +18,7 @@ const KitchenSuggestionDetail = ({
           <div className={styles.actions}>
             <Button
               name="Slet forslag"
-              onClick={handleDelete}
+              onClick={() => setShowConfirm(true)}
               variant="danger"
             />
             <Button
