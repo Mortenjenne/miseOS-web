@@ -1,5 +1,5 @@
 import styles from './AdminIngredientRequestDetailPage.module.css';
-import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import ingredientRequestService from '../../services/ingredientRequestService';

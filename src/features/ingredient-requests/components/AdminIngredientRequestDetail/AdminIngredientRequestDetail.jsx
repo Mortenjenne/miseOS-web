@@ -12,7 +12,7 @@ import { validateField } from '../../../../utils/validation/fieldValidators';
 const AdminIngredientRequestDetail = ({ request, onApprove, onReject }) => {
   const [showRejectConfirm, setShowRejectConfirm] = useState(false);
   const [approveData, setApproveData] = useState({
-    quantity: String(request.quantity),
+    quantity: request.quantity,
     note: request.note ?? '',
   });
   const [quantityError, setQuantityError] = useState('');

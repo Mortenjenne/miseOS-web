@@ -18,6 +18,7 @@ const KitchenIngredientRequestDetail = ({
           <div className={styles.actions}>
             <Button
               name="Annuller anmodning"
+              type='button'
               onClick={() => setShowConfirm(true)}
               variant="danger"
             />

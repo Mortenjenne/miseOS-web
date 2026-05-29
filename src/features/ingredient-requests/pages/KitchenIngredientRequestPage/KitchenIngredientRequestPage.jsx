@@ -66,12 +66,8 @@ import { getDishOptions } from '../../utils/getDishOptions';
   };
 
   const handleCreateRequest = async (formData) => {
-    try {
       const data = await ingredientRequestService.create(formData);
       setRequests((prev) => [data, ...prev]);
-    } catch (error) {
-      throw error
-    }
   };
 
   const handleSeeMore = (id) => {
