@@ -34,6 +34,7 @@ import KitchenIngredientRequestPage from './features/ingredient-requests/pages/K
 import KitchenIngredientRequestDetailPage from './features/ingredient-requests/pages/KitchenIngredientRequestDetailPage/KitchenIngredientRequestDetailPage';
 import IngredientRequestManagementPage from './features/ingredient-requests/pages/IngredientRequestManagementPage/IngredientRequestManagementPage';
 import AdminIngredientRequestDetailPage from './features/ingredient-requests/pages/AdminIngredientRequestDetailPage/AdminIngredientRequestDetailPage';
+import ShoppingListManagementPage from './features/shopping-lists/pages/ShoppingListManagementPage/ShoppingListManagementPage';
 
 const Takeaway = () => <h1>Takeaway Offers</h1>;
 
@@ -119,7 +120,7 @@ function App() {
 
               <Route
               path='admin/shopping-list'
-              element={<UnderDevelopmentPage />}
+              element={<ShoppingListManagementPage />}
               />
         
               <Route

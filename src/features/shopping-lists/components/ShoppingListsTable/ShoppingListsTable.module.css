@@ -41,18 +41,13 @@
   background-color: var(--color-bg-section);
 }
 
-.table th:nth-child(2),
-.table td:nth-child(2) {
-  width: 25%;
-}
-
 .row:last-child td {
   border-bottom: none;
 }
 
 .table th:last-child,
 .table td:last-child {
-  width: 72px;
+  width: 64px;
   text-align: center;
 }
 

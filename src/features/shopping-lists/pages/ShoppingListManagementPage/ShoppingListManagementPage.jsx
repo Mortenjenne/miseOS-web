@@ -4,20 +4,35 @@ import { useNotification } from '../../../../context/NotificationContext';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import shoppingListService from '../../services/shoppingListService';
+import Card from '../../../../components/ui/Card/Card';
+import Modal from '../../../../components/ui/Modal/Modal';
+import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
+import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmptyState';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import Button from '../../../../components/ui/Button/Button';
+import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
+import ShoppingListsTable from '../../components/ShoppingListsTable/ShoppingListsTable';
+import GenerateShoppingListForm from '../../components/GenerateShoppingListForm/GenerateShoppingListForm';
+import { FiPlusCircle } from 'react-icons/fi';
+
+const DEFAULT_FILTER = {
+  status: 'DRAFT',
+  search: '',
+};
 
 const ShoppingListManagementPage = () => {
   const { notify } = useNotification();
   const navigate = useNavigate();
-
   const [lists, setLists] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
   const [statusFilter, setStatusFilter] = useState('DRAFT');
 
   useEffect(() => {
     const fetchShoppingLists = async () => {
       try {
-        const data = shoppingListService.getAll();
+        const data = await shoppingListService.getAll();
         setLists(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente indkøbslister');
@@ -29,7 +44,9 @@ const ShoppingListManagementPage = () => {
     fetchShoppingLists();
   }, []);
 
-    const handleGenerate = async (payLoad) => {
+  console.log(lists)
+
+  const handleGenerate = async (payLoad) => {
     const data = await shoppingListService.create(payLoad);
     setLists((prev) => [data, ...prev]);
     setShowForm(false);
@@ -37,14 +54,20 @@ const ShoppingListManagementPage = () => {
 
   const handleOnView = (id) => {
     navigate(`/admin/shopping-lists/${id}`);
-  }
+  };
+
+  const handleFilterChange = (key, value) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilter = () => setFilter(DEFAULT_FILTER);
 
   const filteredLists = lists
-    .filter((l) => !statusFilter || l.status === statusFilter)
+    .filter((l) => filter.status === 'ALL' || l.status === filter.status)
     .sort((a, b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
 
   return (
-      <div className={styles.pageContainer}>
+    <div className={styles.pageContainer}>
       <PageHeader
         title="Indkøbslister"
         subtitle="Opret og administrer indkøbslister"
@@ -76,8 +99,8 @@ const ShoppingListManagementPage = () => {
           <LoadingSpinner text="Henter indkøbslister..." inline />
         ) : (
           <>
-            <MenusTable menus={filteredLists} onView={handleOnView} />
-            {filteredMenus.length === 0 && (
+            <ShoppingListsTable lists={filteredLists} onView={handleOnView} />
+            {filteredLists.length === 0 && (
               <TableEmptyState
                 text="Ingen indkøbslister matcher din søgning."
                 onReset={resetFilter}
@@ -87,12 +110,15 @@ const ShoppingListManagementPage = () => {
         )}
       </Card>
       {showForm && (
-        <MenuCreateModal onClose={() => setShowForm(false)}>
-          <MenuCreateForm
+        <Modal
+          onClose={() => setShowForm(false)}
+          className={styles.generateModal}
+        >
+          <GenerateShoppingListForm
             onCancel={() => setShowForm(false)}
-            onSubmit={handleSubmit}
+            onSubmit={handleGenerate}
           />
-        </MenuCreateModal>
+        </Modal>
       )}
     </div>
   );

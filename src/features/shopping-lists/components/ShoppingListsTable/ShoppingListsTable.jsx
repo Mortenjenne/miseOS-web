@@ -3,35 +3,36 @@ import { formatDate, getWeekDateString } from '../../../../utils/dateHelpers';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
 
-const ShoppingListsTable = ({ menus, onView }) => {
+const ShoppingListsTable = ({ lists, onView }) => {
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>
         <thead>
           <tr>
             <th>Leveringsdato</th>
-            <th>Status</th>
             <th>Antal varer</th>
             <th>Oprettet af</th>
             <th>Oprettet</th>
+                        <th>Status</th>
             <th />
           </tr>
         </thead>
         <tbody>
-          {menus?.map((m) => (
-            <tr key={m.id} className={styles.row} onClick={() => onView(m.id)}>
-              <td>{formatDate(list.deliveryDate)}</td>
+          {lists?.map((l) => (
+            <tr key={l.id} className={styles.row} onClick={() => onView(l.id)}>
+              <td>{formatDate(l.deliveryDate)}</td>
+
+              <td>{l.itemCount}</td>
               <td>
-                <Badge status={l.status} />
+                {l.createdBy.firstName} {l.createdBy.lastName}
               </td>
-              <td>{list.itemCount}</td>
-              <td>
-                {list.createdBy.firstName} {list.createdBy.lastName}
-              </td>
-              <td>{formatDate(list.createdAt)}</td>
+              <td>{formatDate(l.createdAt)}</td>
+                            <td><Badge status={l.status} /></td>
               <td className={styles.chevron}>
-                <ChevronRight size={16} />
+                <FiChevronRight />
               </td>
+
+
             </tr>
           ))}
         </tbody>
