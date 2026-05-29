@@ -1,0 +1,10 @@
+.pageContainer {
+  padding: var(--spacing-lg);
+}
+
+@media print {
+  .pageContainer {
+    padding: 0;
+    max-width: 100%;
+  }
+}
