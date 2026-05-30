@@ -27,7 +27,6 @@ const ShoppingListManagementPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [filter, setFilter] = useState(DEFAULT_FILTER);
-  const [statusFilter, setStatusFilter] = useState('DRAFT');
 
   useEffect(() => {
     const fetchShoppingLists = async () => {
@@ -43,8 +42,6 @@ const ShoppingListManagementPage = () => {
 
     fetchShoppingLists();
   }, []);
-
-  console.log(lists)
 
   const handleGenerate = async (payLoad) => {
     const data = await shoppingListService.create(payLoad);

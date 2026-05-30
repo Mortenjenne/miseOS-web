@@ -15,7 +15,7 @@ import {
 import { formatDate } from '../../../../utils/dateHelpers';
 
 const ShoppingListDetailHeader = ({
-  list,
+  allOrdered,
   isDraft,
   onFinalize,
   onDelete,
@@ -26,32 +26,8 @@ const ShoppingListDetailHeader = ({
 
   return (
     <>
-      <BackButton to="/admin/shopping-lists" label="Indkøbslister" />
-
       <div className={styles.header}>
-        <div className={styles.meta}>
-          <div className={styles.badges}>
-            <Badge status={list.status} />
-            {list.normalized ? (
-              <span className={styles.normalizedBadge}>
-                <FiZap size={11} /> AI normaliseret
-              </span>
-            ) : (
-              <span className={styles.fallbackBadge}>
-                <FiAlertTriangle size={11} /> Original navne
-              </span>
-            )}
-          </div>
-
-          <p className={styles.metaText}>
-            Oprettet af {list.createdBy.firstName} {list.createdBy.lastName}
-            {' · '}
-            {formatDate(list.createdAt)}
-            {' · '}
-            {list.itemCount} {list.itemCount === 1 ? 'vare' : 'varer'}
-            {list.finalizedAt && ` · Afsluttet ${formatDate(list.finalizedAt)}`}
-          </p>
-        </div>
+        <BackButton to="/admin/shopping-lists" label="Indkøbslister" />
 
         <div className={styles.actions}>
           <Button
@@ -83,9 +59,9 @@ const ShoppingListDetailHeader = ({
                 variant="primary"
                 icon={<FiCheckCircle />}
                 onClick={onFinalize}
-                disabled={!list.allOrdered}
+                disabled={!allOrdered}
                 title={
-                  !list.allOrdered
+                  !allOrdered
                     ? 'Alle varer skal markeres som bestilt først'
                     : undefined
                 }

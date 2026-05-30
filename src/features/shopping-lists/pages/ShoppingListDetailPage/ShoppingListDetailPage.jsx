@@ -124,13 +124,13 @@ const ShoppingListDetailPage = () => {
         subtitle="Administrer og afslut indkøbsliste"
       />
 
-      <Card variant="flat">
+      <Card variant="table">
         {isLoading || !list ? (
           <LoadingSpinner text="Henter indkøbsliste..." inline />
         ) : (
           <>
             <ShoppingListDetailHeader
-              list={list}
+              allOrdered={list.allOrdered}
               isDraft={list.status === 'DRAFT'}
               onFinalize={handleFinalize}
               onDelete={handleDelete}
@@ -139,9 +139,7 @@ const ShoppingListDetailPage = () => {
             />
 
             <ShoppingListItemsTable
-              items={list.items}
-              isDraft={list.status === 'DRAFT'}
-              allOrdered={list.allOrdered}
+              list={list}
               onOrderOne={handleOrderOne}
               onOrderAll={handleOrderAll}
               onEditItem={(item) => setEditingItem(item)}

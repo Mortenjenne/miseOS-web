@@ -15,6 +15,10 @@
     
     --color-danger: #F78166;
     --color-danger-hover: #e06c53;
+
+    --color-success: #84A05A;
+--color-success-bg: #f0f4ea;
+--color-warning-bg: #fef3c7;
     
     /* Colors: Text */
     --color-text-primary: #1c1917;

@@ -66,7 +66,7 @@ const RouteSelect = ({ collapsed }) => {
         collapsed={collapsed}
       />
       <Route
-        to="/admin/shopping-list"
+        to="/admin/shopping-lists"
         title="Indkøbsliste"
         Icon={FiShoppingCart}
         collapsed={collapsed}

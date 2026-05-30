@@ -1,5 +1,5 @@
 .tableWrapper {
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .table {
@@ -45,6 +45,7 @@
   border-bottom: none;
 }
 
+
 .table th:last-child,
 .table td:last-child {
   width: 64px;
@@ -55,7 +56,6 @@
   color: var(--color-text-muted);
   display: flex;
   align-items: center;
-  justify-content: center;
   font-size: 18px;
   transition:
     transform 0.15s ease,

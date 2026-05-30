@@ -120,7 +120,7 @@ function App() {
               />
 
               <Route
-              path='admin/shopping-list'
+              path='admin/shopping-lists'
               element={<ShoppingListManagementPage />}
               />
 

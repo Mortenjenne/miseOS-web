@@ -1,50 +1,11 @@
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
-  padding: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
   border-bottom: 1px solid var(--color-border);
   flex-wrap: wrap;
-}
-
-.meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.badges {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-}
-
-.normalizedBadge,
-.fallbackBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  padding: 2px var(--spacing-sm);
-  border-radius: var(--radius-full);
-}
-
-.normalizedBadge {
-  color: var(--color-success);
-  background: var(--color-success-bg);
-}
-
-.fallbackBadge {
-  color: var(--color-warning);
-  background: var(--color-warning-bg);
-}
-
-.metaText {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin: 0;
 }
 
 .actions {
@@ -55,17 +16,10 @@
 }
 
 @media (max-width: 600px) {
-  .header {
-    flex-direction: column;
-  }
-  .actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
+  .header { flex-direction: column; align-items: flex-start; }
+  .actions { width: 100%; justify-content: flex-end; }
 }
 
 @media print {
-  .actions {
-    display: none;
-  }
+  .header { display: none; }
 }
