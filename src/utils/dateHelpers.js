@@ -111,6 +111,25 @@ export const getTodaysFormattedDate = () => {
   return date.charAt(0).toUpperCase() + date.slice(1);
 };
 
+export const getWeekAndYearFromDate = (dateInput) => {
+  const date = new Date(dateInput);
+  const target = new Date(date.valueOf());
+
+  const dayNr = (date.getDay() + 6) % 7;
+  target.setDate(target.getDate() - dayNr + 3);
+
+  const year = target.getFullYear();
+
+  const firstThursday = new Date(year, 0, 4);
+  const firstDayNr = (firstThursday.getDay() + 6) % 7;
+  firstThursday.setDate(firstThursday.getDate() - firstDayNr + 3);
+
+  const week =
+    1 + Math.round((target - firstThursday) / (7 * 24 * 60 * 60 * 1000));
+
+  return { week, year };
+};
+
 const getMondayOfWeek = (year, weekNumber) => {
   const firstDayOfYear = new Date(year, 0, 1);
   const monday = new Date(firstDayOfYear);

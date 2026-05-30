@@ -14,6 +14,7 @@ import SearchFilterBar from '../../../../components/forms/SearchFilterBar/Search
 import ShoppingListsTable from '../../components/ShoppingListsTable/ShoppingListsTable';
 import GenerateShoppingListForm from '../../components/GenerateShoppingListForm/GenerateShoppingListForm';
 import { FiPlusCircle } from 'react-icons/fi';
+import { formatDate, getWeekAndYearFromDate } from '../../../../utils/dateHelpers';
 
 const DEFAULT_FILTER = {
   status: 'DRAFT',
@@ -59,9 +60,28 @@ const ShoppingListManagementPage = () => {
 
   const resetFilter = () => setFilter(DEFAULT_FILTER);
 
+  const searchTerm = filter.search.trim().toLowerCase();
+
   const filteredLists = lists
-    .filter((l) => filter.status === 'ALL' || l.status === filter.status)
-    .sort((a, b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
+  .filter((l) => filter.status === 'ALL' || l.status === filter.status)
+  .filter((l) => {
+    if (!searchTerm) return true;
+        const { week, year } = getWeekAndYearFromDate(l.deliveryDate);
+
+    const searchable = [
+      String(l.deliveryDate),
+      formatDate(l.deliveryDate),
+      `uge ${week}`,
+      `uge${week}`,
+      String(year),
+      `${l.createdBy.firstName} ${l.createdBy.lastName}`,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return searchable.includes(searchTerm);
+  })
+  .sort((a, b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
 
   return (
     <div className={styles.pageContainer}>
@@ -78,7 +98,7 @@ const ShoppingListManagementPage = () => {
               options={STATUS_OPTIONS}
               valueKey="status"
               searchKey="search"
-              placeholder="Søg på uge eller år"
+              placeholder="Søg på dag/uge/år"
               layout="row"
             />
 
@@ -90,7 +110,7 @@ const ShoppingListManagementPage = () => {
             />
           </div>
         </div>
-        <div className={styles.tableCount}>{filteredLists.length} menuer</div>
+        <div className={styles.tableCount}>{filteredLists.length} indkøbslister</div>
 
         {isLoading ? (
           <LoadingSpinner text="Henter indkøbslister..." inline />
