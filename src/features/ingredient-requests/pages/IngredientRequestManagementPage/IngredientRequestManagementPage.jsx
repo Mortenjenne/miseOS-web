@@ -88,6 +88,7 @@ const IngredientRequestManagementPage = () => {
             valueKey="status"
             searchKey="search"
             placeholder="Søg på ingrediens eller navn"
+            layout="row"
           />
           <div className={styles.filterGroup}>
             <StationFilter
