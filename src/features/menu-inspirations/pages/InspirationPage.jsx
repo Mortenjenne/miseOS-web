@@ -66,32 +66,45 @@ const InspirationPage = () => {
 
   return (
     <div className={styles.pageContainer}>
-      <PageHeader
-        title="Menu Inspiration"
-        subtitle="Få AI-genererede menuidéer baseret på vejr, sæson og dit køkken"
-      />
-
-      <div className={styles.actionContainer}>
-        <Button
-          name={
-            isStreaming
-              ? 'Genererer forslag...'
-              : hasGenerated
-                ? 'Generér nye forslag'
-                : 'Hent inspiration'
-          }
-          onClick={handleShowSuggestions}
-          variant="primary"
-          disabled={isStreaming}
+      <div className={styles.topRow}>
+        <PageHeader
+          title="Menu Inspiration"
+          subtitle="Få AI-genererede menuidéer baseret på vejr, sæson og dit køkken"
         />
+        {hasGenerated && (
+          <div className={styles.pageAction}>
+            <Button
+              name={isStreaming ? 'Genererer...' : 'Generér nye forslag'}
+              onClick={handleShowSuggestions}
+              variant="secondary"
+              disabled={isStreaming}
+            />
+          </div>
+        )}
       </div>
 
       <Notification type="error" message={error} inline={true} />
+
       {statusMessages.length > 0 && (
         <StatusBar
           messages={statusMessages}
           isWorking={isStreaming || statusQueue.length > 0}
         />
+      )}
+
+      {!hasGenerated && !isStreaming && statusMessages.length === 0 && (
+        <div className={styles.emptyState}>
+          <p className={styles.emptyTitle}>Klar til dagens inspiration?</p>
+          <p className={styles.emptySubtext}>
+            AI'en analyserer vejr, sæson og dit køkken og foreslår retter du kan
+            bruge som udgangspunkt.
+          </p>
+          <Button
+            name="Hent inspiration"
+            onClick={handleShowSuggestions}
+            variant="primary"
+          />
+        </div>
       )}
 
       <div className={styles.grid}>
