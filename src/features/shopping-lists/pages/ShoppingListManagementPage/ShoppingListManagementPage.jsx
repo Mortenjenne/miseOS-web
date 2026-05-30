@@ -3,6 +3,8 @@ import { STATUS_OPTIONS } from '../../utils/statusOptions';
 import { useNotification } from '../../../../context/NotificationContext';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
+import { FiPlusCircle } from 'react-icons/fi';
+import { formatDate, getWeekAndYearFromDate} from '../../../../utils/dateHelpers';
 import shoppingListService from '../../services/shoppingListService';
 import Card from '../../../../components/ui/Card/Card';
 import Modal from '../../../../components/ui/Modal/Modal';
@@ -13,8 +15,6 @@ import Button from '../../../../components/ui/Button/Button';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import ShoppingListsTable from '../../components/ShoppingListsTable/ShoppingListsTable';
 import GenerateShoppingListForm from '../../components/GenerateShoppingListForm/GenerateShoppingListForm';
-import { FiPlusCircle } from 'react-icons/fi';
-import { formatDate, getWeekAndYearFromDate } from '../../../../utils/dateHelpers';
 
 const DEFAULT_FILTER = {
   status: 'DRAFT',
@@ -63,25 +63,25 @@ const ShoppingListManagementPage = () => {
   const searchTerm = filter.search.trim().toLowerCase();
 
   const filteredLists = lists
-  .filter((l) => filter.status === 'ALL' || l.status === filter.status)
-  .filter((l) => {
-    if (!searchTerm) return true;
-        const { week, year } = getWeekAndYearFromDate(l.deliveryDate);
+    .filter((l) => filter.status === 'ALL' || l.status === filter.status)
+    .filter((l) => {
+      if (!searchTerm) return true;
+      const { week, year } = getWeekAndYearFromDate(l.deliveryDate);
 
-    const searchable = [
-      String(l.deliveryDate),
-      formatDate(l.deliveryDate),
-      `uge ${week}`,
-      `uge${week}`,
-      String(year),
-      `${l.createdBy.firstName} ${l.createdBy.lastName}`,
-    ]
-      .join(' ')
-      .toLowerCase();
+      const searchable = [
+        String(l.deliveryDate),
+        formatDate(l.deliveryDate),
+        `uge ${week}`,
+        `uge${week}`,
+        String(year),
+        `${l.createdBy.firstName} ${l.createdBy.lastName}`,
+      ]
+        .join(' ')
+        .toLowerCase();
 
-    return searchable.includes(searchTerm);
-  })
-  .sort((a, b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
+      return searchable.includes(searchTerm);
+    })
+    .sort((a, b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
 
   return (
     <div className={styles.pageContainer}>
@@ -110,7 +110,9 @@ const ShoppingListManagementPage = () => {
             />
           </div>
         </div>
-        <div className={styles.tableCount}>{filteredLists.length} indkøbslister</div>
+        <div className={styles.tableCount}>
+          {filteredLists.length} indkøbslister
+        </div>
 
         {isLoading ? (
           <LoadingSpinner text="Henter indkøbslister..." inline />
