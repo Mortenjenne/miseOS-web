@@ -28,8 +28,7 @@ const DishManagementPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { notify } = useNotification();
-  const { stations } = useOutletContext();
-  const { allergens } = useOutletContext();
+  const { stations, allergens } = useOutletContext();
   const stationOptions = createStationOptions(stations);
   const [dishes, setDishes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -79,7 +78,7 @@ const DishManagementPage = () => {
     }
   };
 
-  const resetFilter = () => handleFilterChange(DEFAULT_FILTER);
+  const resetFilter = () => setFilter(DEFAULT_FILTER);
 
   const searchTerm = filter.search.trim().toLowerCase();
   const filteredDishes = dishes

@@ -64,7 +64,6 @@ const CreateShoppingListItemForm = ({ onSubmit, onCancel }) => {
 
   return (
     <FormLayout onSubmit={handleSubmit}>
-    <div className={styles.unitContainer}>
       <Input
         label="Ingrediensnavn"
         type="text"
@@ -122,7 +121,6 @@ const CreateShoppingListItemForm = ({ onSubmit, onCancel }) => {
           disabled={isSubmitting}
         />
       </div>
-    </div>
     </FormLayout>
   );
 };

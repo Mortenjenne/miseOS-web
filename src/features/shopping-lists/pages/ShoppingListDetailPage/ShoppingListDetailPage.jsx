@@ -18,7 +18,6 @@ const ShoppingListDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { notify } = useNotification();
-
   const [list, setList] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [editingItem, setEditingItem] = useState(null);
@@ -79,17 +78,29 @@ const ShoppingListDetailPage = () => {
   };
 
   const handleUpdateItem = async (data) => {
-    const updated = await shoppingListService.updateItem(
-      id,
-      editingItem.id,
-      data,
-    );
-    setList(updated);
+    try {
+      const updated = await shoppingListService.updateItem(
+        id,
+        editingItem.id,
+        data,
+      );
+      setList(updated);
+      setEditingItem(null);
+      notify('success', 'Vare opdateret');
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke opdatere vare');
+    }
   };
 
   const handleAddItem = async (data) => {
-    const updated = await shoppingListService.addItem(id, data);
-    setList(updated);
+    try {
+      const updated = await shoppingListService.addItem(id, data);
+      setList(updated);
+      setShowAddItem(false);
+      notify('success', 'Vare tilføjet');
+    } catch (error) {
+      notify('error', error.message || 'Kunne ikke tilføje vare');
+    }
   };
 
   const handleRemoveItem = async (itemId) => {
@@ -102,7 +113,6 @@ const ShoppingListDetailPage = () => {
     }
   };
 
-  
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -114,34 +124,32 @@ const ShoppingListDetailPage = () => {
         subtitle="Administrer og afslut indkøbsliste"
       />
 
-      <div className={styles.contentWrapper}>
-        <Card variant="flat">
-          {isLoading || !list ? (
-            <LoadingSpinner text="Henter indkøbsliste..." inline />
-          ) : (
-            <>
-              <ShoppingListDetailHeader
-                list={list}
-                isDraft={list.status === 'DRAFT'}
-                onFinalize={handleFinalize}
-                onDelete={handleDelete}
-                onPrint={() => window.print()}
-                onCreate={() => setShowAddItem(true)}
-              />
+      <Card variant="flat">
+        {isLoading || !list ? (
+          <LoadingSpinner text="Henter indkøbsliste..." inline />
+        ) : (
+          <>
+            <ShoppingListDetailHeader
+              list={list}
+              isDraft={list.status === 'DRAFT'}
+              onFinalize={handleFinalize}
+              onDelete={handleDelete}
+              onPrint={() => window.print()}
+              onCreate={() => setShowAddItem(true)}
+            />
 
-              <ShoppingListItemsTable
-                items={list.items}
-                isDraft={list.status === 'DRAFT'}
-                allOrdered={list.allOrdered}
-                onOrderOne={handleOrderOne}
-                onOrderAll={handleOrderAll}
-                onEditItem={(item) => setEditingItem(item)}
-                onRemoveItem={handleRemoveItem}
-              />
-            </>
-          )}
-        </Card>
-      </div>
+            <ShoppingListItemsTable
+              items={list.items}
+              isDraft={list.status === 'DRAFT'}
+              allOrdered={list.allOrdered}
+              onOrderOne={handleOrderOne}
+              onOrderAll={handleOrderAll}
+              onEditItem={(item) => setEditingItem(item)}
+              onRemoveItem={handleRemoveItem}
+            />
+          </>
+        )}
+      </Card>
 
       {editingItem && (
         <Modal
