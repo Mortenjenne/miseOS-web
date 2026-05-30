@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { useAuth } from './AuthContext';
 import notificationService from '../features/notifications/services/notificationService';
-import useNotificationSocket from '../features/notifications/hooks/useNotificationSocket';
+import useNotificationWebSocket from '../features/notifications/hooks/useNotificationWebSocket';
 
 const RealtimeNotificationsContext = createContext(null);
 
@@ -74,7 +74,7 @@ export const RealtimeNotificationsProvider = ({ children }) => {
     [refreshSnapshot],
   );
 
-  useNotificationSocket(token, handleMessage);
+  useNotificationWebSocket(token, handleMessage);
 
   return (
     <RealtimeNotificationsContext.Provider

@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navigate } from 'react-router-dom';
 import { NotificationProvider } from './context/NotificationContext';
+import { RealtimeNotificationsProvider } from './context/RealtimeNotificationsContext';
 import ProtectedRoute from './components/routes/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
@@ -43,6 +44,7 @@ function App() {
   return (
     <AuthProvider>
       <NotificationProvider>
+        <RealtimeNotificationsProvider>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route index element={<PublicMenuPage />} />
@@ -166,6 +168,7 @@ function App() {
           <Route path="/forbidden" element={<ForbiddenPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </RealtimeNotificationsProvider>
       </NotificationProvider>
     </AuthProvider>
   );

@@ -1,10 +1,10 @@
-import styles from '/StaffToastItem.module.css';
+import styles from './StaffToastItem.module.css';
 import { FiCheck, FiX, FiXCircle } from 'react-icons/fi';
 
 const APPROVED_TYPES = ['REQUEST_APPROVED', 'SUGGESTION_APPROVED'];
 
 const getTitle = (notificationType) => {
-    
+
   switch (notificationType) {
     case 'REQUEST_APPROVED': return 'Vareanmodning godkendt';
     case 'REQUEST_REJECTED': return 'Vareanmodning afvist';

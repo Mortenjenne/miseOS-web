@@ -7,6 +7,7 @@ import { useNotification } from '../../context/NotificationContext';
 import useCurrentMenu from '../../features/menus/hooks/useCurrentMenu';
 import Notification from '../../components/ui/Notification/Notification';
 import useAllergens from '../../features/allergens/hooks/useAllergens';
+import StaffToast from '../../features/notifications/components/StaffToast/StaffToast';
 
 const KitchenLayout = () => {
   const { notify } = useNotification();
@@ -26,6 +27,7 @@ const KitchenLayout = () => {
   return (
     <div className={styles.layoutWrapper}>
       <KitchenHeader />
+      <StaffToast />
       <main className={styles.content}>
         <Notification
           type={notification?.type}
