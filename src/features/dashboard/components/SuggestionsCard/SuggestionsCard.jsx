@@ -33,7 +33,10 @@ const SuggestionsCard = ( {cols, suggestions} ) => {
         ))}
       </div>
       <div className={styles.footer}>
-        <SeeAllLink to={'/admin/dish-suggestions'} />
+        <SeeAllLink 
+        to={'/admin/dish-suggestions'}
+        text='Gå til ret-forslag' 
+        />
       </div>
     </Card>
   );

@@ -1,6 +1,5 @@
 import styles from './ShoppingListDetailHeader.module.css';
 import { useState } from 'react';
-import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import BackButton from '../../../../components/ui/BackButton/BackButton';
@@ -9,10 +8,7 @@ import {
   FiTrash2,
   FiCheckCircle,
   FiPlusCircle,
-  FiZap,
-  FiAlertTriangle,
 } from 'react-icons/fi';
-import { formatDate } from '../../../../utils/dateHelpers';
 
 const ShoppingListDetailHeader = ({
   allOrdered,

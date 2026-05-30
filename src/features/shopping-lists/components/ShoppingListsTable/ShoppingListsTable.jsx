@@ -1,8 +1,7 @@
 import styles from './ShoppingListsTable.module.css';
-import { formatDate, getWeekDateString } from '../../../../utils/dateHelpers';
+import { formatDate } from '../../../../utils/dateHelpers';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
-import { useState } from 'react';
 
 const ShoppingListsTable = ({ lists, onView }) => {
   return (

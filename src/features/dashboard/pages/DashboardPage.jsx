@@ -10,23 +10,27 @@ import MenuStatusCard from '../components/MenuStatusCard/MenuStatusCard';
 import LoadingSpinner from '../../../components/ui/LoadingSpinner/LoadingSpinner';
 import dishSuggestionsService from '../../../features/suggestions/services/dishSuggestionService';
 import menuService from '../../menus/services/menuService';
+import ingredientRequestService from '../../ingredient-requests/services/ingredientRequestService';
 
 const DashboardPage = () => {
   const { snapShot } = useOutletContext();
   const [suggestions, setSuggestions] = useState([]);
   const [menus, setMenus] = useState([]);
+  const [requests, setRequests] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const { notify } = useNotification();
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const [suggestionsData, menusData] = await Promise.all([
+        const [suggestionsData, menusData, requestsData] = await Promise.all([
           dishSuggestionsService.getAll({ orderBy: 'createdAt', limit: 5 }),
           menuService.getAll(),
+          ingredientRequestService.getAll()
         ]);
         setSuggestions(suggestionsData);
         setMenus(menusData.slice(0, 5));
+        setRequests(requestsData.slice(0, 5));
       } catch (error) {
         notify('error', error.message || 'Noget gik galt');
       } finally {
@@ -61,8 +65,15 @@ const DashboardPage = () => {
             value={2}
             cols={4}
           />
-          <RequestsCard cols={8} />
-          <TakeawayCard cols={4} />
+          <RequestsCard 
+          cols={8}
+          requests={requests} 
+          />
+
+          <TakeawayCard 
+          cols={4} 
+          />
+
           <SuggestionsCard
             cols={6}
             suggestions={suggestions ? suggestions : []}

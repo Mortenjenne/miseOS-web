@@ -15,7 +15,6 @@ const TakeawayCard = ( {cols} ) => {
     <Card cols={cols}>
       <div className={styles.cardHeader}>
         <h3 className={styles.cardTitle}>Dagens Takeaway</h3>
-        <Button name="Gå til salg" variant="secondary" />
       </div>
 
       <div className={styles.listContainer}>
