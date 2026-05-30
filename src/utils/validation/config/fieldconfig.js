@@ -28,6 +28,10 @@ const fieldConfig = {
     name: { min: 2, max: 100 },
     quantity: { type: 'number', min: 0.1, max: 9999 },
   },
+  shoppingListItem: {
+  ingredientName: { min: 2, max: 100 },
+  quantity: { type: 'number', min: 0.1, max: 9999 },
+},
 };
 
 export default fieldConfig;

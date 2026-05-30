@@ -94,6 +94,7 @@ const AdminSuggestionPage = () => {
             valueKey="status"
             searchKey="search"
             placeholder="Søg på ret-navn eller uge"
+            layout='row'
           />
 
           <div className={styles.filterGroup}>

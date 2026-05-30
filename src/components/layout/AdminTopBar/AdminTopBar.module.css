@@ -112,3 +112,9 @@
     background-color: var(--color-bg-muted);
   }
 }
+
+@media print {
+  .topBarContainer {
+    display: none !important;
+  }
+}

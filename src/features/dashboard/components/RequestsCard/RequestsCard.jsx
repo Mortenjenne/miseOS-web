@@ -3,57 +3,62 @@ import cardStyles from '../shared/DashboardCards.module.css';
 import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
+import { useNavigate } from 'react-router';
+import { formatUnit } from '../../../ingredient-requests/utils/formatters';
+import { formatRequestType } from '../../../ingredient-requests/utils/requestTypes';
 
-const RequestsCard = ( {cols} ) => {
+const RequestsCard = ({ cols, requests = [] }) => {
+  const navigate = useNavigate();
+
   return (
     <Card cols={cols}>
-      <div className={styles.requestCard}>
-        <div className={styles.header}>
-          <h3 className={styles.title}>Seneste vareanmodninger</h3>
-        </div>
+      <div className={cardStyles.cardHeader}>
+        <h3 className={cardStyles.cardTitle}>Seneste vareanmodninger</h3>
+      </div>
 
-        <RequestTable />
+      <div className={styles.tableContainer}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Ingrediens</th>
+              <th>Mængde</th>
+              <th>Note</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {requests.length === 0 ? (
+              <tr>
+                <td colSpan={4} className={styles.empty}>Ingen vareanmodninger</td>
+              </tr>
+            ) : (
+              requests.map((r) => (
+                <tr
+                  key={r.id}
+                  className={styles.row}
+                  onClick={() => navigate(`/admin/ingredient-requests/${r.id}`)}
+                >
+                  <td>{r.name}</td>
+                  <td>{r.quantity} {formatUnit(r.unit)}</td>
+                  <td className={styles.noteCell}>
+                    <span className={styles.note}>{r.note ?? '—'}</span>
+                  </td>
+                  <td>{formatRequestType(r.requestType)}</td>
+                  <td><Badge status={r.status} /></td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
 
-        <div className={cardStyles.footer}>
-            <SeeAllLink to={'/ingredient-requests'} />
-        </div>
+      <div className={cardStyles.footer}>
+        <SeeAllLink 
+        to="/admin/ingredient-requests"
+        text='Gå til vareanmodninger' />
       </div>
     </Card>
-  );
-};
-
-const RequestTable = () => {
-  return (
-    <div className={styles.tableContainer}>
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th>Navn</th>
-            <th>Mængde</th>
-            <th>Note</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Hvedemel</td>
-            <td>10 Kg</td>
-            <td>Til brød</td>
-            <td>
-              <Badge status={'APPROVED'} label={'Godkendt'} />
-            </td>
-          </tr>
-          <tr>
-            <td>Frisk dild</td>
-            <td>5 Bdt</td>
-            <td>Til laks</td>
-            <td>
-              <Badge status={'PENDING'} label={'Afventer'} />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
   );
 };
 
