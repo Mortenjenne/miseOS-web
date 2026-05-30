@@ -47,7 +47,6 @@ const ShoppingListManagementPage = () => {
   const handleGenerate = async (payLoad) => {
     const data = await shoppingListService.create(payLoad);
     setLists((prev) => [data, ...prev]);
-    setShowForm(false);
   };
 
   const handleOnView = (id) => {

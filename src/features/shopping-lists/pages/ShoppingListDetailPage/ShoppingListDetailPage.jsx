@@ -9,7 +9,6 @@ import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import Card from '../../../../components/ui/Card/Card';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import ShoppingListItemsTable from '../../components/ShoppingListItemsTable/ShoppingListItemsTable';
-import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import Modal from '../../../../components/ui/Modal/Modal';
 import CreateShoppingListItemForm from '../../components/CreateShoppingListItemForm/CreateShoppingListItemForm';
 import EditShoppingListItemForm from '../../components/EditShoppingListItemForm/EditShoppingListItemForm';
@@ -86,9 +85,8 @@ const ShoppingListDetailPage = () => {
       );
       setList(updated);
       setEditingItem(null);
-      notify('success', 'Vare opdateret');
     } catch (error) {
-      notify('error', error.message || 'Kunne ikke opdatere vare');
+      throw error;
     }
   };
 
@@ -97,9 +95,8 @@ const ShoppingListDetailPage = () => {
       const updated = await shoppingListService.addItem(id, data);
       setList(updated);
       setShowAddItem(false);
-      notify('success', 'Vare tilføjet');
     } catch (error) {
-      notify('error', error.message || 'Kunne ikke tilføje vare');
+      throw error;
     }
   };
 

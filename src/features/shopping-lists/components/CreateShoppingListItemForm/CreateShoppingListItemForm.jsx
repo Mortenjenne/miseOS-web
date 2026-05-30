@@ -6,7 +6,7 @@ import Select from '../../../../components/forms/Select/Select';
 import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import { UNIT_OPTIONS } from '../../../ingredient-requests/utils/unitOptions';
-import { validateCreateShoppingListItem } from '../../../../utils/validation/formValidators/validateShoppingListItem';
+import { validateCreateShoppingListItem } from '../../utils/validateShoppingListItem';
 
 const emptyForm = {
   ingredientName: '',

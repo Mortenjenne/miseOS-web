@@ -6,7 +6,7 @@ import Select from '../../../../components/forms/Select/Select';
 import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import { UNIT_OPTIONS } from '../../../ingredient-requests/utils/unitOptions';
-import { validateEditShoppingListItem } from '../../../../utils/validation/formValidators/validateShoppingListItem';
+import { validateEditShoppingListItem } from '../../utils/validateShoppingListItem';
 
 const EditShoppingListItemForm = ({ item, onSubmit, onCancel }) => {
   const { notify } = useNotification();
@@ -36,7 +36,8 @@ const EditShoppingListItemForm = ({ item, onSubmit, onCancel }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { errors: newErrors, hasErrors } = validateEditShoppingListItem(formData);
+    const { errors: newErrors, hasErrors } =
+      validateEditShoppingListItem(formData);
 
     if (hasErrors) {
       setErrors(newErrors);
