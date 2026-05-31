@@ -2,10 +2,7 @@ import styles from './UserDetail.module.css';
 import { FiArrowLeft } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
 import { formatDate } from '../../../../utils/dateHelpers';
-import {
-  formatStationName,
-  formatUserRole,
-} from '../../../../utils/formatters';
+import { formatUserRole} from '../../../../utils/formatters';
 import { useNavigate } from 'react-router';
 
 const UserDetail = ({ user, children }) => {
@@ -50,7 +47,7 @@ const UserDetail = ({ user, children }) => {
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
             <span className={styles.value}>
-              {formatStationName(user.station?.name)}
+              {user.station?.name}
             </span>
           </div>
           <div className={styles.field}>

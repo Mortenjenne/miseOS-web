@@ -2,7 +2,6 @@ import styles from './SuggestionDetailLayout.module.css';
 import Badge from '../../../components/ui/Badge/Badge';
 import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
 import { getWeekDateString, formatDate } from '../../../utils/dateHelpers';
-import { formatStationName } from '../../../utils/formatters';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 
@@ -53,7 +52,7 @@ const SuggestionDetailLayout = ({ suggestion, children }) => {
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
             <span className={styles.value}>
-              {formatStationName(suggestion.station?.name)}
+              {suggestion.station?.name}
             </span>
           </div>
           <div className={styles.field}>

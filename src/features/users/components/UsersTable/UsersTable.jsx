@@ -1,10 +1,7 @@
 import styles from './UsersTable.module.css';
 import { FiChevronRight } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
-import {
-  formatStationName,
-  formatUserRole,
-} from '../../../../utils/formatters';
+import {formatUserRole} from '../../../../utils/formatters';
 
 const UsersTable = ({ users, onView }) => {
   return (
@@ -35,7 +32,7 @@ const UsersTable = ({ users, onView }) => {
                 </div>
               </td>
               <td>{formatUserRole(u.userRole)}</td>
-              <td>{formatStationName(u.station?.name)}</td>
+              <td>{u.station?.name}</td>
               <td>{u.email}</td>
               <td>
                 <FiChevronRight className={styles.chevron} />

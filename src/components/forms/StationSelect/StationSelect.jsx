@@ -1,5 +1,4 @@
 import styles from '../shared/selectStyles.module.css';
-import { formatStationName } from '../../../utils/formatters';
 
 const StationSelect = ({ stations, value, onChange }) => {
   return (
@@ -12,7 +11,7 @@ const StationSelect = ({ stations, value, onChange }) => {
 
       {stations.map((station) => (
         <option key={station.id} value={station.id}>
-          {formatStationName(station.name)}
+          {station.name}
         </option>
       ))}
     </select>

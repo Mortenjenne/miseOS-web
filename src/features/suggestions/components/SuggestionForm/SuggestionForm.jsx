@@ -6,7 +6,7 @@ import AllergenSelector from '../../../../components/ui/AllergenSelector/Allerge
 import WeekSelector from '../../../../components/forms/WeekSelector/WeekSelector';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validation/fieldValidators';
-import { mapError } from '../../../../utils/errorMapper';
+import { mapError } from '../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';
 
@@ -60,7 +60,11 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
 
     const newErrors = {
       nameDA: validateField('suggestion', 'nameDA', suggestion.nameDA),
-      descriptionDA: validateField('suggestion', 'descriptionDA', suggestion.descriptionDA),
+      descriptionDA: validateField(
+        'suggestion',
+        'descriptionDA',
+        suggestion.descriptionDA,
+      ),
       targetWeek: suggestion.targetWeek ? '' : 'Vælg en uge',
       general: '',
     };
