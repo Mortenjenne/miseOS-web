@@ -4,7 +4,7 @@ import Section from '../../../../components/layout/Section/Section';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
-import { validateChangePassword } from '../../../../utils/validation/authValidators';
+import { validateChangePassword } from '../../../../features/auth/utils/authValidators';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const emptyErrors = {

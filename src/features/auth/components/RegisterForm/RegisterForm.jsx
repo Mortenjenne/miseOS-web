@@ -1,24 +1,14 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { FiUser, FiMail, FiLock } from 'react-icons/fi';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
-import authService from '../../services/authService';
-import styles from './RegisterForm.module.css';
-import { validateRegistration } from '../../../../utils/validation/authValidators';
 import Notification from '../../../../components/ui/Notification/Notification';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import { validateRegistration } from '../../utils/authValidators';
+import { authErrorTranslations } from '../../utils/errorTranslations';
+import styles from './RegisterForm.module.css';
 
-const errorTranslations = {
-  'A user with this email already exists':
-    'Der findes allerede en bruger med denne email.',
-  'Password must be at least 8 characters':
-    'Adgangskoden skal være mindst 8 tegn.',
-  'Password must contain at least one uppercase letter':
-    'Adgangskoden skal indeholde mindst ét stort bogstav.',
-};
-
-const emptyErrors = {
+const emptyForm = {
   firstName: '',
   lastName: '',
   email: '',
@@ -26,20 +16,10 @@ const emptyErrors = {
   confirmPassword: '',
 };
 
-const RegisterForm = ({ onCancel }) => {
-  const navigate = useNavigate();
+const RegisterForm = ({ onSubmit, onCancel }) => {
+  const [formData, setFormData] = useState(emptyForm);
+  const [errors, setErrors] = useState(emptyForm);
   const [formError, setFormError] = useState(null);
-  const [formSuccess, setFormSuccess] = useState(null);
-
-  const [formData, setFormData] = useState({
-    email: '',
-    firstName: '',
-    lastName: '',
-    password: '',
-    confirmPassword: '',
-  });
-
-  const [errors, setErrors] = useState(emptyErrors);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
@@ -51,46 +31,28 @@ const RegisterForm = ({ onCancel }) => {
     }
   };
 
-  const handleRegister = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setFormError(null);
-    setFormSuccess(null);
 
-    const { errors: validationErrors, hasErrors } =
-      validateRegistration(formData);
-
+    const { errors: validationErrors, hasErrors } = validateRegistration(formData);
     if (hasErrors) {
       setErrors(validationErrors);
       return;
     }
 
-    setErrors(emptyErrors);
+    setErrors(emptyForm);
     const { confirmPassword, ...newUser } = formData;
 
+    setIsSubmitting(true);
     try {
-      setIsSubmitting(true);
-      const createdUser = await authService.register(newUser);
-      setFormSuccess(
-        `Velkommen ${createdUser.firstName} ${createdUser.lastName}. Du viderestilles til login...`,
-      );
-      setTimeout(() => navigate('/login'), 2000);
+      await onSubmit(newUser);
     } catch (error) {
-      console.log(error);
-      const translated =
-        errorTranslations[error.message] ||
-        'Der opstod en fejl. Tjek dine indtastninger.';
-      const msg = (error.message || '').toLowerCase();
-
-      if (msg.includes('email')) {
+      const translated = authErrorTranslations[error.message] ||'Der opstod en fejl. Tjek dine indtastninger.';
+      if (error.message?.toLowerCase().includes('email')) {
         setErrors((prev) => ({ ...prev, email: translated }));
-      } else if (msg.includes('password')) {
-        setErrors((prev) => ({ ...prev, password: translated }));
-      } else if (msg.includes('first name')) {
-        setErrors((prev) => ({ ...prev, firstName: translated }));
-      } else if (msg.includes('last name')) {
-        setErrors((prev) => ({ ...prev, lastName: translated }));
       } else {
-        setFormError('error', translated);
+        setFormError(translated);
       }
     } finally {
       setIsSubmitting(false);
@@ -100,8 +62,7 @@ const RegisterForm = ({ onCancel }) => {
   return (
     <>
       <Notification message={formError} type="error" inline={true} />
-      <Notification message={formSuccess} type="success" inline={true} />
-      <FormLayout onSubmit={handleRegister}>
+      <FormLayout onSubmit={handleSubmit}>
         <Input
           label="Fornavn"
           type="text"
@@ -138,18 +99,20 @@ const RegisterForm = ({ onCancel }) => {
           icon={<FiMail size={16} />}
           required
         />
+
         <Input
           label="Password"
           type="password"
           name="password"
           value={formData.password}
           onChange={handleChange}
-          placeholder="Password"
+          placeholder="Minimum 8 tegn • 1 stort bogstav • 1 tal"
           hasError={!!errors.password}
           errorMessage={errors.password}
           icon={<FiLock size={16} />}
           required
         />
+
         <Input
           label="Bekræft password"
           type="password"
@@ -168,6 +131,7 @@ const RegisterForm = ({ onCancel }) => {
             type="submit"
             variant="primary"
             name={isSubmitting ? 'Opretter...' : 'Opret bruger'}
+            disabled={isSubmitting}
           />
           <Button
             type="button"
