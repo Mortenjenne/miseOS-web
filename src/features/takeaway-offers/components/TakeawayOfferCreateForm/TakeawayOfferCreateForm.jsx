@@ -6,6 +6,7 @@ import Card from '../../../../components/ui/Card/Card';
 import Select from '../../../../components/forms/Select/Select';
 import { useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
+import { validateTakeawayOffer } from '../../utils/validateOffer';
 
 const TakeawayOfferCreateForm = ({ dishes, onSubmit, onCancel }) => {
   const { notify } = useNotification();
@@ -80,7 +81,6 @@ const TakeawayOfferCreateForm = ({ dishes, onSubmit, onCancel }) => {
             placeholder="Vælg en ret"
             hasError={!!errors.dishId}
             errorMessage={errors.dishId}
-            required
           />
 
           <div className={styles.row}>
@@ -93,7 +93,6 @@ const TakeawayOfferCreateForm = ({ dishes, onSubmit, onCancel }) => {
               placeholder="Fx. 20"
               hasError={!!errors.offeredPortions}
               errorMessage={errors.offeredPortions}
-              required
             />
             <Input
               label="Pris (kr.)"
@@ -104,7 +103,6 @@ const TakeawayOfferCreateForm = ({ dishes, onSubmit, onCancel }) => {
               placeholder="Fx. 65"
               hasError={!!errors.price}
               errorMessage={errors.price}
-              required
             />
           </div>
 

@@ -74,9 +74,7 @@ const TakeawayManagementPage = () => {
       if (filter.status === 'SOLD_OUT') return o.soldOut;
       return true;
     })
-    .filter(
-      (o) => !searchTerm || o.dish.nameDA.toLowerCase().includes(searchTerm),
-    );
+    .filter( (o) => !searchTerm || o.dish.nameDA.toLowerCase().includes(searchTerm));
 
     const todaysDishes = menu ? getTodaysDishes(menu.menuSlots) : [];
 
