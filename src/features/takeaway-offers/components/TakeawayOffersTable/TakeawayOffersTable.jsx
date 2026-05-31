@@ -3,8 +3,6 @@ import { FiChevronRight } from 'react-icons/fi';
 import Badge from '../../../../components/ui/Badge/Badge';
 
 const TakeawayOffersTable = ({ offers, onView }) => {
-
-    console.log(offers)
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>

@@ -39,6 +39,7 @@ import ShoppingListManagementPage from './features/shopping-lists/pages/Shopping
 import ShoppingListDetailPage from './features/shopping-lists/pages/ShoppingListDetailPage/ShoppingListDetailPage';
 import AdminInspirationPage from './features/menu-inspirations/pages/AdminInspirationPage';
 import TakeawayManagementPage from './features/takeaway-offers/pages/TakeawayManagementPage/TakeawayManagementPage';
+import AdminTakeawayOfferDetailPage from './features/takeaway-offers/pages/AdminTakeawayDetailPage/AdminTakeawayDetailPage';
 
 function App() {
   return (
@@ -134,6 +135,11 @@ function App() {
               <Route
               path='admin/takeaway'
               element={<TakeawayManagementPage />}
+              />
+
+              <Route
+              path='admin/takeaway/:id'
+              element={<AdminTakeawayOfferDetailPage />}
               />
 
               <Route

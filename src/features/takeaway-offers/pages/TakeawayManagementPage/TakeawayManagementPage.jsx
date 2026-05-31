@@ -1,7 +1,7 @@
 import styles from './TakeawayManagementPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import Button from '../../../../components/ui/Button/Button';
 import { FiPlusCircle } from 'react-icons/fi';
 import TakeawayOffersTable from '../../components/TakeawayOffersTable/TakeawayOffersTable';
@@ -20,8 +20,8 @@ import useCurrentMenu from '../../../menus/hooks/useCurrentMenu';
 const DEFAULT_FILTER = { status: 'ALL', search: '' };
 
 const TakeawayManagementPage = () => {
-
   const navigate = useNavigate();
+  const location = useLocation();
   const { notify } = useNotification();
   const [offers, setOffers] = useState([]);
   const { menu } = useCurrentMenu();
@@ -30,12 +30,24 @@ const TakeawayManagementPage = () => {
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
+    if (location.state?.successMessage) {
+      notify('success', location.state.successMessage);
+    }
+    window.history.replaceState({}, '');
+  }, []);
+
+  useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await takeawayOfferService.getAll({ date: getTodayDate() });
+        const data = await takeawayOfferService.getAll({
+          date: getTodayDate(),
+        });
         setOffers(data);
       } catch (error) {
-        notify('error',  error.message || 'Noget gik galt ved hentning af tilbud.');
+        notify(
+          'error',
+          error.message || 'Noget gik galt ved hentning af tilbud.',
+        );
       } finally {
         setIsLoading(false);
       }
@@ -74,9 +86,11 @@ const TakeawayManagementPage = () => {
       if (filter.status === 'SOLD_OUT') return o.soldOut;
       return true;
     })
-    .filter( (o) => !searchTerm || o.dish.nameDA.toLowerCase().includes(searchTerm));
+    .filter(
+      (o) => !searchTerm || o.dish.nameDA.toLowerCase().includes(searchTerm),
+    );
 
-    const todaysDishes = menu ? getTodaysDishes(menu.menuSlots) : [];
+  const todaysDishes = menu ? getTodaysDishes(menu.menuSlots) : [];
 
   return (
     <div className={styles.pageContainer}>
