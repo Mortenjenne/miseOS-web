@@ -10,7 +10,7 @@ import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import PublicMenuPage from './features/menus/pages/PublicMenuPage/PublicMenuPage';
 import LoginPage from './features/auth/pages/LoginPage/LoginPage';
-import RegisterPage from './features/auth/pages/Register/RegisterPage';
+import RegisterPage from './features/auth/pages/RegisterPage/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
 import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
@@ -38,8 +38,6 @@ import AdminIngredientRequestDetailPage from './features/ingredient-requests/pag
 import ShoppingListManagementPage from './features/shopping-lists/pages/ShoppingListManagementPage/ShoppingListManagementPage';
 import ShoppingListDetailPage from './features/shopping-lists/pages/ShoppingListDetailPage/ShoppingListDetailPage';
 
-const Takeaway = () => <h1>Takeaway Offers</h1>;
-
 function App() {
   return (
     <AuthProvider>
@@ -49,7 +47,7 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route index element={<PublicMenuPage />} />
             <Route path="/menu" element={<PublicMenuPage />} />
-            <Route path="/takeaway" element={<Takeaway />} />
+            <Route path="/takeaway" element={<UnderDevelopmentPage />} />
           </Route>
 
           <Route element={<AuthLayout />}>
