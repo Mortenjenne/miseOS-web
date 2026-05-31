@@ -27,13 +27,15 @@ const DEFAULT_FILTER = {
 const DishManagementPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const prefill = location.state?.inspirationDish ?? null;
+  const hasPrefill = prefill ? true : false;
   const { notify } = useNotification();
   const { stations, allergens } = useOutletContext();
   const stationOptions = createStationOptions(stations);
   const [dishes, setDishes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState(DEFAULT_FILTER);
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(hasPrefill);
 
     useEffect(() => {
     if (location.state?.successMessage) {
@@ -118,7 +120,8 @@ const DishManagementPage = () => {
       />
 
       {showForm ? (
-        <DishCreateForm 
+        <DishCreateForm
+        prefill={prefill} 
         onCancel={() => setShowForm(false)}
         onSubmit={handleSubmit}
         allergens={allergens}

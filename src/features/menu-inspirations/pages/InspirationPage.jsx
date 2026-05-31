@@ -110,6 +110,7 @@ const InspirationPage = () => {
       <div className={styles.grid}>
         {inspirations.map((dish, index) => (
           <InspirationCard
+            label={'Brug som forslag'}
             key={index}
             dish={dish}
             onClick={() => handleCreateSuggestion(dish)}

@@ -37,6 +37,7 @@ import IngredientRequestManagementPage from './features/ingredient-requests/page
 import AdminIngredientRequestDetailPage from './features/ingredient-requests/pages/AdminIngredientRequestDetailPage/AdminIngredientRequestDetailPage';
 import ShoppingListManagementPage from './features/shopping-lists/pages/ShoppingListManagementPage/ShoppingListManagementPage';
 import ShoppingListDetailPage from './features/shopping-lists/pages/ShoppingListDetailPage/ShoppingListDetailPage';
+import AdminInspirationPage from './features/menu-inspirations/pages/AdminInspirationPage';
 
 function App() {
   return (
@@ -72,7 +73,7 @@ function App() {
               />
               <Route
                 path="admin/menu-inspirations"
-                element={<InspirationPage />}
+                element={<AdminInspirationPage />}
               />
               <Route path="admin/users" element={<UserManagementPage />} />
               <Route path="admin/users/:id" element={<UserDetailPage />} />
