@@ -1,3 +1,4 @@
+import styles from './SuggestionCreateForm.module.css';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
@@ -10,20 +11,19 @@ import { mapError } from '../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';
 
-const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
+const createEmptyForm = (user, prefill) => ({
+  nameDA: prefill?.nameDA ?? '',
+  descriptionDA: prefill?.descriptionDA ?? '',
+  stationId: user?.station?.id ?? null,
+  allergenIds: [],
+  targetWeek: '',
+  targetYear: '',
+});
+
+const SuggestionCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
   const { user } = useAuth();
   const { notify } = useNotification();
-
-  const emptyForm = {
-    nameDA: prefill?.nameDA ?? '',
-    descriptionDA: prefill?.descriptionDA ?? '',
-    stationId: user?.station?.id ?? null,
-    allergenIds: [],
-    targetWeek: '',
-    targetYear: '',
-  };
-
-  const [suggestion, setSuggestion] = useState(emptyForm);
+  const [suggestion, setSuggestion] = useState(() => createEmptyForm(user, prefill));
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [errors, setErrors] = useState({
@@ -75,7 +75,7 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
     try {
       setIsSubmitting(true);
       await onSubmit(suggestion);
-      setSuggestion(emptyForm);
+      setSuggestion(createEmptyForm(user, null))
       notify('success', 'Forslag sendt!');
     } catch (error) {
       const message = mapError(error);
@@ -133,14 +133,23 @@ const SuggestionForm = ({ allergens, onSubmit, prefill }) => {
           errorMessage={errors.targetWeek}
         />
 
+        <div className={styles.actions}>
+        <Button
+            onClick={onCancel}
+            variant="secondary"
+            name="Fortryd"
+          />
+
         <Button
           type="submit"
           variant="primary"
           name={isSubmitting ? 'Sender forslag....' : 'Send forslag'}
         />
+
+        </div>
       </FormLayout>
     </>
   );
 };
 
-export default SuggestionForm;
+export default SuggestionCreateForm;

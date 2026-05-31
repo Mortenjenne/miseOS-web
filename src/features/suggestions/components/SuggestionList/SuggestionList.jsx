@@ -2,9 +2,13 @@ import styles from './SuggestionList.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
 
-const SuggestionList = ({ dishSuggestions, handleSeeMore }) => {
+const SuggestionList = ({ dishSuggestions, handleSeeMore, count }) => {
   return (
     <div className={styles.list}>
+      <div className={styles.listHeader}>
+        <span className={styles.listTitle}>Dine forslag</span>
+        <span className={styles.listCount}>{count} forslag</span>
+      </div>
       {dishSuggestions.map((suggestion) => (
         <div
           key={suggestion.id}

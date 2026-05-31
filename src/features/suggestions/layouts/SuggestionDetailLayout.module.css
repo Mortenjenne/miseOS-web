@@ -147,4 +147,8 @@
   .allergenGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .container {
+  padding: var(--spacing-xs);
+}
 }
