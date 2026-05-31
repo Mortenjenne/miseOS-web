@@ -1,6 +1,7 @@
 import styles from './SuggestionDetailLayout.module.css';
 import Badge from '../../../components/ui/Badge/Badge';
 import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
+import BackButton from '../../../components/ui/BackButton/BackButton';
 import { getWeekDateString, formatDate } from '../../../utils/dateHelpers';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
@@ -11,11 +12,8 @@ const SuggestionDetailLayout = ({ suggestion, children }) => {
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        <FiArrowLeft />
-        <span>Tilbage</span>
-      </button>
-
+     <BackButton />
+      
       <div className={styles.header}>
         <div className={styles.titleRow}>
           <h1 className={styles.title}>{suggestion.nameDA}</h1>

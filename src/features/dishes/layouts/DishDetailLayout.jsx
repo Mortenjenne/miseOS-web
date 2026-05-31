@@ -4,16 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import Badge from '../../../components/ui/Badge/Badge';
 import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
 import { formatDate, getWeekDateString } from '../../../utils/dateHelpers';
+import BackButton from '../../../components/ui/BackButton/BackButton';
 
 const DishDetailLayout = ({ dish, actions }) => {
   const navigate = useNavigate();
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        <FiArrowLeft />
-        <span>Tilbage</span>
-      </button>
+      <BackButton />
 
       <div className={styles.header}>
         <div className={styles.titleRow}>

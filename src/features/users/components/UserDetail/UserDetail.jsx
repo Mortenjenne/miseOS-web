@@ -1,6 +1,7 @@
 import styles from './UserDetail.module.css';
 import { FiArrowLeft } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
+import BackButton from '../../../../components/ui/BackButton/BackButton';
 import { formatDate } from '../../../../utils/dateHelpers';
 import { formatUserRole} from '../../../../utils/formatters';
 import { useNavigate } from 'react-router';
@@ -10,10 +11,7 @@ const UserDetail = ({ user, children }) => {
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        <FiArrowLeft />
-        <span>Tilbage</span>
-      </button>
+      <BackButton />
 
       <div className={styles.header}>
         <Avatar

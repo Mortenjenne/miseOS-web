@@ -2,17 +2,16 @@ import styles from './AllergenDetail.module.css';
 import { FiArrowLeft } from 'react-icons/fi';
 import { useNavigate } from 'react-router';
 import AllergenIcon from '../../../../components/ui/AllergenIcon/AllergenIcon';
+import BackButton from '../../../../components/ui/BackButton/BackButton';
 
 const AllergenDetail = ({ allergen, children }) => {
   const navigate = useNavigate();
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        <FiArrowLeft />
-        <span>Tilbage</span>
-      </button>
 
+      <BackButton />
+      
       <div className={styles.header}>
         <AllergenIcon
           displayNumber={allergen.displayNumber}
