@@ -27,21 +27,20 @@ const DEFAULT_FILTER = {
 const DishManagementPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const prefill = location.state?.inspirationDish ?? null;
-  const hasPrefill = prefill ? true : false;
+  const [prefill, setPrefill] = useState(location.state?.inspirationDish ?? null);
   const { notify } = useNotification();
   const { stations, allergens } = useOutletContext();
   const stationOptions = createStationOptions(stations);
   const [dishes, setDishes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState(DEFAULT_FILTER);
-  const [showForm, setShowForm] = useState(hasPrefill);
+  const [showForm, setShowForm] = useState(!!prefill);
 
-    useEffect(() => {
+  useEffect(() => {
     if (location.state?.successMessage) {
       notify('success', location.state.successMessage);
-      window.history.replaceState({}, '');
     }
+    window.history.replaceState({}, '');
   }, []);
 
   useEffect(() => {
@@ -74,7 +73,7 @@ const DishManagementPage = () => {
   const handleSubmit = async (formData) => {
     try {
       const dish = await dishService.create(formData);
-      setDishes((prev) => [...prev, dish])
+      setDishes((prev) => [...prev, dish]);
     } catch (error) {
       throw error;
     }
@@ -121,10 +120,13 @@ const DishManagementPage = () => {
 
       {showForm ? (
         <DishCreateForm
-        prefill={prefill} 
-        onCancel={() => setShowForm(false)}
-        onSubmit={handleSubmit}
-        allergens={allergens}
+          prefill={prefill}
+          onCancel={() => {
+            setShowForm(false);
+            setPrefill(null);
+          }}
+          onSubmit={handleSubmit}
+          allergens={allergens}
         />
       ) : (
         <>

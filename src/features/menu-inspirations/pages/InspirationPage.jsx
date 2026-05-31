@@ -11,8 +11,7 @@ import { useOutletContext } from 'react-router';
 
 const InspirationPage = () => {
   const navigate = useNavigate();
-  const { inspirations, setInspirations, hasGenerated, setHasGenerated } =
-    useOutletContext();
+  const { inspirations, setInspirations, hasGenerated, setHasGenerated } = useOutletContext();
   const [error, setError] = useState(null);
   const [statusMessages, setStatusMessages] = useState([]);
   const [statusQueue, setStatusQueue] = useState([]);

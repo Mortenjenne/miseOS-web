@@ -21,7 +21,7 @@ const KitchenSuggestionsPage = () => {
   const [suggestions, setSuggestion] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const prefill = location.state?.inspirationDish ?? null;
-  const [filter, setFilter] = useState({ status: 'ALL', search: '',});
+  const [filter, setFilter] = useState({ status: 'ALL', search: '' });
   const hasStation = !!user?.station;
 
   useEffect(() => {
@@ -29,6 +29,11 @@ const KitchenSuggestionsPage = () => {
       notify('success', location.state.successMessage);
       window.history.replaceState({}, '');
     }
+
+    if (location.state?.inspirationDish || location.state?.successMessage) {
+      window.history.replaceState({}, '');
+    }
+    
     const fetchSuggestions = async () => {
       setIsLoading(true);
       try {
