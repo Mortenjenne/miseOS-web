@@ -5,7 +5,7 @@ import Textarea from '../../../../components/ui/Input/Textarea';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
-import { validateDish } from '../../../../utils/validation/formValidators/validateDish';
+import { validateDish } from '../../utils/validateDish';
 import { useState } from 'react';
 
 const DishEditForm = ({ dish, allergens, onSubmit, onCancel }) => {
@@ -43,8 +43,10 @@ const DishEditForm = ({ dish, allergens, onSubmit, onCancel }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const { errors: validationErrors, hasErrors } =
-      validateDish(formData, dish.hasTranslations);
+    const { errors: validationErrors, hasErrors } = validateDish(
+      formData,
+      dish.hasTranslations,
+    );
 
     setErrors(validationErrors);
 
@@ -53,7 +55,10 @@ const DishEditForm = ({ dish, allergens, onSubmit, onCancel }) => {
     const payload = {
       ...formData,
       nameEN: formData.nameEN.trim() === '' ? null : formData.nameEN.trim(),
-      descriptionEN: formData.descriptionEN.trim() === ''? null : formData.descriptionEN.trim(),
+      descriptionEN:
+        formData.descriptionEN.trim() === ''
+          ? null
+          : formData.descriptionEN.trim(),
     };
 
     try {

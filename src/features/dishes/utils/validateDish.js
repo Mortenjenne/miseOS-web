@@ -1,4 +1,4 @@
-import { validateField } from '../fieldValidators';
+import { validateField } from '../../../utils/validation/fieldValidators';
 
 export const validateDish = (formData, hasTranslations) => {
   const errors = {
@@ -12,7 +12,9 @@ export const validateDish = (formData, hasTranslations) => {
     descriptionEN: '',
   };
 
-  const isAddingTranslations = (formData.nameEN && formData.nameEN.trim() !== '') || (formData.descriptionEN && formData.descriptionEN.trim() !== '');
+  const isAddingTranslations =
+    (formData.nameEN && formData.nameEN.trim() !== '') ||
+    (formData.descriptionEN && formData.descriptionEN.trim() !== '');
 
   const shouldValidateEN = hasTranslations || isAddingTranslations;
 

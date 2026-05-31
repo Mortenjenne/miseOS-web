@@ -4,3 +4,10 @@ export const ROLE_OPTIONS = [
   { value: 'LINE_COOK', label: 'Kok' },
   { value: 'CUSTOMER', label: 'Kunde' },
 ];
+
+export const roleRoutes = {
+  HEAD_CHEF: '/admin/dashboard',
+  SOUS_CHEF: '/admin/dashboard',
+  LINE_COOK: '/kitchen',
+  CUSTOMER: '/',
+};

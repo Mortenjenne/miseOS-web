@@ -120,7 +120,7 @@ const Route = ({ to, Icon, title, collapsed }) => {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `${styles.routeItem} ${isActive ? styles.active : ''}`
+        `${styles.routeItem} ${collapsed ? styles.routeItemCollapsed : ''} ${isActive ? styles.active : ''}`
       }
     >
       <Icon />

@@ -16,3 +16,11 @@
 .backButton:hover {
   color: var(--color-primary);
 }
+
+.backButton svg {
+  transition: transform 0.2s ease;
+}
+
+.backButton:hover svg {
+  transform: translateX(-3px);
+}

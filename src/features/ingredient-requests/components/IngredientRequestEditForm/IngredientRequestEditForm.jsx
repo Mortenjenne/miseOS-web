@@ -7,12 +7,11 @@ import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { useState } from 'react';
-import { mapError } from '../../../../utils/errorMapper';
 import { useNotification } from '../../../../context/NotificationContext';
 import { UNIT_OPTIONS } from '../../utils/unitOptions';
 import { REQUEST_TYPE_OPTIONS } from '../../utils/requestTypes';
 import { getDateBounds } from '../../utils/getDateBoundsHelper';
-import { validateIngredientRequest } from '../../../../utils/validation/formValidators/validateIngredientRequest';
+import { validateIngredientRequest } from '../../utils/validateIngredientRequest';
 
 const IngredientRequestEditForm = ({
   request,
@@ -71,7 +70,7 @@ const IngredientRequestEditForm = ({
         dishId: formData.dishId ? parseInt(formData.dishId) : null,
       });
     } catch (error) {
-      notify('error', mapError(error));
+      notify('error', error.message || 'Noget gik galt ved redigering af anmodning');
     } finally {
       setIsSubmitting(false);
     }

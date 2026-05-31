@@ -16,53 +16,67 @@ const isTokenExpired = (token) => {
 export const AuthProvider = ({ children }) => {
   const navigate = useNavigate();
 
-  const [user, setUser] = useState(() => {
-    const token = localStorage.getItem('token');
-    const saved = localStorage.getItem('user');
-
-    if (!token || !saved) return null;
-
-    if (isTokenExpired(token)) {
+  const [token, setToken] = useState(() => {
+    const t = localStorage.getItem('token');
+    if (!t || isTokenExpired(t)) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       return null;
     }
+    return t;
+  });
 
-    return JSON.parse(saved);
+  const [user, setUser] = useState(() => {
+    if (!localStorage.getItem('token')) return null;
+    const saved = localStorage.getItem('user');
+    return saved ? JSON.parse(saved) : null;
   });
 
   const [authMessage, setAuthMessage] = useState(null);
 
-    const login = (userData, token) => {
-    localStorage.setItem('token', token);
+  const login = (userData, newToken) => {
+    localStorage.setItem('token', newToken);
     localStorage.setItem('user', JSON.stringify(userData));
+    setToken(newToken);
     setUser(userData);
   };
 
   const logOut = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    setToken(null);
     setUser(null);
     navigate('/');
   };
 
   useEffect(() => {
-    const handleUnauthorized = () => {
-      logOut();
-      setAuthMessage('Din session er udløbet. Log ind igen.');
+    const handleUnauthorized = (e) => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setToken(null);
+      setUser(null);
+      setAuthMessage(
+        e?.detail?.message ?? 'Din session er udløbet. Log ind igen.',
+      );
       navigate('/login');
     };
 
+    const handleForbidden = (e) => {
+      navigate('/forbidden');
+    };
+
     window.addEventListener('auth:unauthorized', handleUnauthorized);
+    window.addEventListener('auth:forbidden', handleForbidden);
 
     return () => {
       window.removeEventListener('auth:unauthorized', handleUnauthorized);
+      window.removeEventListener('auth:forbidden', handleForbidden);
     };
-  }, []);
+  }, [navigate]);
 
   return (
     <AuthContext.Provider
-      value={{ user, login, logOut, authMessage, setAuthMessage }}
+      value={{ user, token, login, logOut, authMessage, setAuthMessage }}
     >
       {children}
     </AuthContext.Provider>

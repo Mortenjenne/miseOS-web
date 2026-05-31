@@ -2,8 +2,6 @@ import styles from './DishSelectionCard.module.css';
 import { FiPlus } from 'react-icons/fi';
 
 const DishSelectionCard = ({ dish, onSelect }) => {
-  const lastServed = dish.lastServed || 'Aldrig';
-
   return (
     <button className={styles.dishCard} onClick={() => onSelect(dish)}>
       <div className={styles.dishHeader}>
@@ -16,7 +14,7 @@ const DishSelectionCard = ({ dish, onSelect }) => {
       <span className={styles.dishDesc}>{dish.dishDescription}</span>
 
       <div className={styles.dishMeta}>
-        <span className={styles.lastServed}>Sidst serveret: {lastServed}</span>
+        <span className={styles.lastServed}>Sidst serveret: {dish.lastServed ?? 'Aldrig'}</span>
       </div>
     </button>
   );

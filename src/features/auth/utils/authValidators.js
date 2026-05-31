@@ -5,7 +5,7 @@ import {
   validatePasswordMatch,
   validateMaxLength,
   validateMinLength,
-} from './validators';
+} from '../../../utils/validation/validators';
 
 export const validateRegistration = (formData) => {
   const errors = {

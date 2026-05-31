@@ -2,7 +2,6 @@ import styles from '../shared/DashboardCards.module.css';
 import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
-import { formatStationName } from '../../../../utils/formatters';
 import { useNavigate } from 'react-router';
 
 const SuggestionsCard = ( {cols, suggestions} ) => {
@@ -24,7 +23,7 @@ const SuggestionsCard = ( {cols, suggestions} ) => {
             <div className={styles.itemInfo}>
               <h4 className={styles.itemName}>{suggestion.nameDA}</h4>
               <p className={styles.itemSubtext}>
-                {formatStationName(suggestion?.station.name)} · Foreslået af{' '}
+                {suggestion?.station.name} · Foreslået af{' '}
                 {suggestion.createdBy.firstName}
               </p>
             </div>

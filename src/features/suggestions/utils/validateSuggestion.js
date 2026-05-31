@@ -1,4 +1,4 @@
-import { validateField } from '../fieldValidators';
+import { validateField } from '../../../utils/validation/fieldValidators';
 
 export const validateSuggestion = (formData) => {
   const errors = {

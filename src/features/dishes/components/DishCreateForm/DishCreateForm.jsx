@@ -7,24 +7,19 @@ import AllergenSelector from '../../../../components/ui/AllergenSelector/Allerge
 import Card from '../../../../components/ui/Card/Card';
 import { useState } from 'react';
 import { validateField } from '../../../../utils/validation/fieldValidators';
-import { mapError } from '../../../../utils/errorMapper';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';
 
-const DishCreateForm = ({ allergens, onSubmit, onCancel }) => {
+const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
   const { user } = useAuth();
   const { notify } = useNotification();
-
-  const emptyForm = {
-    nameDA: '',
-    descriptionDA: '',
+  const [dish, setDish] = useState({
+    nameDA: prefill?.nameDA ?? '',
+    descriptionDA: prefill?.descriptionDA ?? '',
     stationId: user.station.id,
     allergenIds: [],
-  };
-
-  const [dish, setDish] = useState(emptyForm);
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const [errors, setErrors] = useState({
     nameDA: '',
     descriptionDA: '',
@@ -49,11 +44,7 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel }) => {
 
     const newErrors = {
       nameDA: validateField('suggestion', 'nameDA', dish.nameDA),
-      descriptionDA: validateField(
-        'suggestion',
-        'descriptionDA',
-        dish.descriptionDA,
-      ),
+      descriptionDA: validateField('suggestion', 'descriptionDA', dish.descriptionDA),
     };
 
     setErrors(newErrors);
@@ -63,11 +54,9 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel }) => {
       setIsSubmitting(true);
       await onSubmit(dish);
       notify('success', `${dish.nameDA} oprettet!`);
-      setDish(emptyForm);
       onCancel();
     } catch (error) {
-      const message = mapError(error);
-      notify('error', message);
+      notify('error', error.message  || 'Kunne ikke oprette ret');
     } finally {
       setIsSubmitting(false);
     }

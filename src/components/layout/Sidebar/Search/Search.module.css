@@ -1,41 +1,62 @@
+.wrapper {
+  position: relative;
+  margin: var(--spacing-sm) 0;
+}
+
 .searchContainer {
-    background-color: var(--color-bg-section);
-    margin-bottom: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
-    position: relative;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    font-size: var(--text-sm);
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
 }
 
 .icon {
-    margin-right: var(--spacing-xs);
-    color: var(--color-text-muted);
+  margin-right: var(--spacing-xs);
+  color: var(--color-text-muted);
+  flex-shrink: 0;
 }
 
 .input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: var(--text-sm);
-
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
 }
 
-.input:focus {
-    outline: none;
+.input::placeholder {
+  color: var(--color-text-muted);
 }
 
-.command {
-    position: absolute;
-    right: var(--spacing-xs);
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--color-bg-main);
-    padding: 0.2rem 0.4rem;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.result {
+  display: flex;
+  width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.result:hover {
+  background-color: var(--color-bg-section);
+  color: var(--color-primary);
 }

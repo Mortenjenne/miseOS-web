@@ -1,10 +1,12 @@
 export const getDateBounds = () => {
-  const today = new Date();
-  const max = new Date();
-  today.setDate(today.getDate() + 1)
-  max.setDate(today.getDate() + 30);
+  const minDate = new Date();
+  const maxDate = new Date();
+  
+  minDate.setDate(minDate.getDate() + 1);
+  maxDate.setDate(maxDate.getDate() + 30);
+  
   return {
-    min: today.toISOString().split('T')[0],
-    max: max.toISOString().split('T')[0],
+    min: minDate.toISOString().split('T')[0],
+    max: maxDate.toISOString().split('T')[0],
   };
 };

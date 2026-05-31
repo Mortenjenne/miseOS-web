@@ -17,9 +17,28 @@ const apiClient = async (
 
   const response = await fetch(`${BASE_URL}${endpoint}`, config);
 
-  if (response.status === 401 && !endpoint.includes('/auth/')) {
-    window.dispatchEvent(new CustomEvent('auth:unauthorized'));
-    throw new Error('UNAUTHORIZED');
+   if (response.status === 401 && !endpoint.includes('/auth/')) {
+    window.dispatchEvent(
+      new CustomEvent('auth:unauthorized', {
+        detail: { message: 'Din session er udløbet. Log ind igen.' },
+      }),
+    );
+
+    const erreor = new Error('UNAUTHORIZED');
+    error.statusCode = 401;
+    throw error;
+  }
+
+  if (response.status === 403 && !endpoint.includes('/auth/')) {
+    window.dispatchEvent(
+      new CustomEvent('auth:forbidden', {
+        detail: { message: 'Du har ikke adgang til denne handling.' },
+      }),
+    );
+
+    const error = new Error('FORBIDDEN');
+    err.statusCode = 403;
+    throw error;
   }
 
   if (!response.ok) {

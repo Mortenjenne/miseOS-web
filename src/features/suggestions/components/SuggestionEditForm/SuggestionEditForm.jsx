@@ -5,7 +5,7 @@ import Textarea from '../../../../components/ui/Input/Textarea';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
-import { validateSuggestion } from '../../../../utils/validation/formValidators/validateSuggestion';
+import { validateSuggestion } from '../../utils/validateSuggestion';
 import { useState } from 'react';
 
 const SuggestionEditForm = ({

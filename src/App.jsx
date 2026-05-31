@@ -2,14 +2,15 @@ import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navigate } from 'react-router-dom';
 import { NotificationProvider } from './context/NotificationContext';
+import { RealtimeNotificationsProvider } from './context/RealtimeNotificationsContext';
 import ProtectedRoute from './components/routes/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import PublicMenuPage from './features/menus/pages/PublicMenuPage/PublicMenuPage';
-import LoginPage from './features/auth/pages/Login/LoginPage';
-import RegisterPage from './features/auth/pages/Register/RegisterPage';
+import LoginPage from './features/auth/pages/LoginPage/LoginPage';
+import RegisterPage from './features/auth/pages/RegisterPage/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';
 import KitchenSuggestionDetailPage from './features/suggestions/pages/KitchenSuggestionDetailPage/KitchenSuggestionDetailPage';
@@ -36,18 +37,18 @@ import IngredientRequestManagementPage from './features/ingredient-requests/page
 import AdminIngredientRequestDetailPage from './features/ingredient-requests/pages/AdminIngredientRequestDetailPage/AdminIngredientRequestDetailPage';
 import ShoppingListManagementPage from './features/shopping-lists/pages/ShoppingListManagementPage/ShoppingListManagementPage';
 import ShoppingListDetailPage from './features/shopping-lists/pages/ShoppingListDetailPage/ShoppingListDetailPage';
-
-const Takeaway = () => <h1>Takeaway Offers</h1>;
+import AdminInspirationPage from './features/menu-inspirations/pages/AdminInspirationPage';
 
 function App() {
   return (
     <AuthProvider>
       <NotificationProvider>
+        <RealtimeNotificationsProvider>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route index element={<PublicMenuPage />} />
             <Route path="/menu" element={<PublicMenuPage />} />
-            <Route path="/takeaway" element={<Takeaway />} />
+            <Route path="/takeaway" element={<UnderDevelopmentPage />} />
           </Route>
 
           <Route element={<AuthLayout />}>
@@ -72,7 +73,7 @@ function App() {
               />
               <Route
                 path="admin/menu-inspirations"
-                element={<InspirationPage />}
+                element={<AdminInspirationPage />}
               />
               <Route path="admin/users" element={<UserManagementPage />} />
               <Route path="admin/users/:id" element={<UserDetailPage />} />
@@ -166,6 +167,7 @@ function App() {
           <Route path="/forbidden" element={<ForbiddenPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </RealtimeNotificationsProvider>
       </NotificationProvider>
     </AuthProvider>
   );

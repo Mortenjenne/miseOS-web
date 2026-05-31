@@ -6,12 +6,11 @@ import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { useState } from 'react';
-import { mapError } from '../../../../utils/errorMapper';
 import { useNotification } from '../../../../context/NotificationContext';
 import { UNIT_OPTIONS } from '../../utils/unitOptions';
 import { REQUEST_TYPE_OPTIONS } from '../../utils/requestTypes';
 import { getDateBounds } from '../../utils/getDateBoundsHelper';
-import { validateIngredientRequest } from '../../../../utils/validation/formValidators/validateIngredientRequest';
+import { validateIngredientRequest } from '../../utils/validateIngredientRequest';
 
 const emptyForm = {
   name: '',
@@ -30,6 +29,7 @@ const IngredientRequestCreateForm = ({
   selectedWeek,
   onWeekChange,
   onSubmit,
+  onCancel,
 }) => {
   const { notify } = useNotification();
   const [formData, setFormData] = useState(emptyForm);
@@ -41,28 +41,29 @@ const IngredientRequestCreateForm = ({
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-        setErrors((prev) => ({ ...prev, [name]: '' }));
-    } 
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleSelectChange = (name) => (value) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-        setErrors((prev) => ({ ...prev, [name]: '' }));
-    } 
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleWeekSwitch = (week) => {
     onWeekChange(week);
     setFormData((prev) => ({ ...prev, dishId: '' }));
     if (errors.dishId) {
-       setErrors((prev) => ({ ...prev, dishId: '' })); 
-    } 
+      setErrors((prev) => ({ ...prev, dishId: '' }));
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { errors: newErrors, hasErrors } = validateIngredientRequest(formData);
+    const { errors: newErrors, hasErrors } =
+      validateIngredientRequest(formData);
     if (hasErrors) {
       setErrors(newErrors);
       return;
@@ -78,7 +79,10 @@ const IngredientRequestCreateForm = ({
       setFormData(emptyForm);
       notify('success', 'Anmodning sendt!');
     } catch (error) {
-      notify('error', mapError(error));
+      notify(
+        'error',
+        error.message || 'Noget gik ved afsending af anmodningen',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -205,12 +209,16 @@ const IngredientRequestCreateForm = ({
         maxLength={200}
       />
 
-      <Button
-        type="submit"
-        variant="primary"
-        name={isSubmitting ? 'Sender...' : 'Send anmodning'}
-        disabled={isSubmitting}
-      />
+      <div className={styles.actions}>
+        <Button onClick={onCancel} variant="secondary" name="Fortryd" />
+
+        <Button
+          type="submit"
+          variant="primary"
+          name={isSubmitting ? 'Sender...' : 'Send anmodning'}
+          disabled={isSubmitting}
+        />
+      </div>
     </FormLayout>
   );
 };

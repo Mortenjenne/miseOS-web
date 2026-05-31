@@ -1,11 +1,9 @@
 import styles from './UserDetail.module.css';
 import { FiArrowLeft } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
+import BackButton from '../../../../components/ui/BackButton/BackButton';
 import { formatDate } from '../../../../utils/dateHelpers';
-import {
-  formatStationName,
-  formatUserRole,
-} from '../../../../utils/formatters';
+import { formatUserRole} from '../../../../utils/formatters';
 import { useNavigate } from 'react-router';
 
 const UserDetail = ({ user, children }) => {
@@ -13,10 +11,7 @@ const UserDetail = ({ user, children }) => {
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>
-        <FiArrowLeft />
-        <span>Tilbage</span>
-      </button>
+      <BackButton />
 
       <div className={styles.header}>
         <Avatar
@@ -50,7 +45,7 @@ const UserDetail = ({ user, children }) => {
           <div className={styles.field}>
             <span className={styles.label}>Station</span>
             <span className={styles.value}>
-              {formatStationName(user.station?.name)}
+              {user.station?.name}
             </span>
           </div>
           <div className={styles.field}>

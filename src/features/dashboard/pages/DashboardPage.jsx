@@ -11,9 +11,10 @@ import LoadingSpinner from '../../../components/ui/LoadingSpinner/LoadingSpinner
 import dishSuggestionsService from '../../../features/suggestions/services/dishSuggestionService';
 import menuService from '../../menus/services/menuService';
 import ingredientRequestService from '../../ingredient-requests/services/ingredientRequestService';
+import { useRealtimeNotifications } from '../../../context/RealtimeNotificationsContext';
 
 const DashboardPage = () => {
-  const { snapShot } = useOutletContext();
+  const { snapshot } = useRealtimeNotifications();
   const [suggestions, setSuggestions] = useState([]);
   const [menus, setMenus] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -25,12 +26,12 @@ const DashboardPage = () => {
       try {
         const [suggestionsData, menusData, requestsData] = await Promise.all([
           dishSuggestionsService.getAll({ orderBy: 'createdAt', limit: 5 }),
-          menuService.getAll(),
-          ingredientRequestService.getAll()
+          menuService.getAll({limit: 5}),
+          ingredientRequestService.getAll({limit: 5})
         ]);
         setSuggestions(suggestionsData);
-        setMenus(menusData.slice(0, 5));
-        setRequests(requestsData.slice(0, 5));
+        setMenus(menusData);
+        setRequests(requestsData);
       } catch (error) {
         notify('error', error.message || 'Noget gik galt');
       } finally {
@@ -43,20 +44,20 @@ const DashboardPage = () => {
 
   return (
     <div className={styles.contentArea}>
-      {isLoading || !snapShot ? (
+      {isLoading || !snapshot ? (
         <LoadingSpinner text="Henter dagens informationer...." inline />
       ) : (
         <>
           <StatCard
             title="Ventende forslag"
-            value={snapShot.pendingDishSuggestions}
+            value={snapshot.pendingDishSuggestions}
             subtext="Kræver din godkendelse"
             cols={4}
           />
           <StatCard
             title="Vareanmodninger"
             subtext="Kræver din godkendelse"
-            value={snapShot.pendingIngredientRequests}
+            value={snapshot.pendingIngredientRequests}
             cols={4}
           />
           <StatCard

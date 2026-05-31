@@ -11,8 +11,7 @@ import { useOutletContext } from 'react-router';
 
 const InspirationPage = () => {
   const navigate = useNavigate();
-  const { inspirations, setInspirations, hasGenerated, setHasGenerated } =
-    useOutletContext();
+  const { inspirations, setInspirations, hasGenerated, setHasGenerated } = useOutletContext();
   const [error, setError] = useState(null);
   const [statusMessages, setStatusMessages] = useState([]);
   const [statusQueue, setStatusQueue] = useState([]);
@@ -110,6 +109,7 @@ const InspirationPage = () => {
       <div className={styles.grid}>
         {inspirations.map((dish, index) => (
           <InspirationCard
+            label={'Brug som forslag'}
             key={index}
             dish={dish}
             onClick={() => handleCreateSuggestion(dish)}

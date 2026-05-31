@@ -1,10 +1,7 @@
 import styles from './ProfileSummary.module.css';
 import Card from '../../../../components/ui/Card/Card';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
-import {
-  formatUserRole,
-  formatStationName,
-} from '../../../../utils/formatters';
+import { formatUserRole} from '../../../../utils/formatters';
 
 const ProfileSummary = ({ profileData }) => {
   return (
@@ -25,7 +22,7 @@ const ProfileSummary = ({ profileData }) => {
           <span className={styles.emailText}>{profileData.email}</span>
           {profileData.station && (
             <span className={styles.stationText}>
-              Station: {formatStationName(profileData.station.name)}
+              Station: {profileData.station.name}
             </span>
           )}
         </div>
