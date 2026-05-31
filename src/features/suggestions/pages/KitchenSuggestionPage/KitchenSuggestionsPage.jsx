@@ -58,6 +58,7 @@ const KitchenSuggestionsPage = () => {
   const handleCreateSuggestion = async (suggestion) => {
     const data = await dishSuggestionService.create(suggestion);
     setSuggestion((prev) => [...prev, data]);
+    setShowForm(false);
   };
 
   const handleSeeMore = (id) => {
@@ -93,10 +94,7 @@ const KitchenSuggestionsPage = () => {
             {hasStation ? (
               <SuggestionCreateForm
                 allergens={allergens}
-                onSubmit={async (suggestion) => {
-                  await handleCreateSuggestion(suggestion);
-                  setShowForm(false);
-                }}
+                onSubmit={handleCreateSuggestion}
                 onCancel={() => setShowForm(false)}
                 prefill={prefill}
               />
