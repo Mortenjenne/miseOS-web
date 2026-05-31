@@ -3,7 +3,7 @@ import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
-import { validateField } from '../../../../utils/validation/fieldValidators';
+import { validateStation } from '../../utils/validateStation';
 import { useState } from 'react';
 
 const StationEditForm = ({ station, onSubmit, onCancel }) => {
@@ -24,17 +24,15 @@ const StationEditForm = ({ station, onSubmit, onCancel }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    const newErrors = {
-      name: validateField('name', formData.name),
-      description: validateField('description', formData.description),
-    };
-
-    setErrors(newErrors);
-
-    const hasErrors = Object.values(newErrors).some(Boolean);
+       const { errors: validationErrors, hasErrors } = validateStation(formData);
+   
+       if (hasErrors) {
+         setErrors(validationErrors);
+         return;
+       }
 
     if (hasErrors) return;
 
