@@ -14,6 +14,7 @@ const COMMANDS = [
   { label: 'Brugere', path: '/admin/users' },
   { label: 'Stationer', path: '/admin/stations' },
   { label: 'Allergener', path: '/admin/allergens' },
+  { label: 'Profil', path: '/admin/profile' }
 ];
 
 const Search = ({ collapsed }) => {
