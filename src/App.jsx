@@ -9,7 +9,7 @@ import AuthLayout from './layouts/AuthLayout/AuthLayout';
 import KitchenLayout from './layouts/KitchenLayout/KitchenLayout';
 import AdminLayout from './layouts/AdminLayout/AdminLayout';
 import PublicMenuPage from './features/menus/pages/PublicMenuPage/PublicMenuPage';
-import LoginPage from './features/auth/pages/Login/LoginPage';
+import LoginPage from './features/auth/pages/LoginPage/LoginPage';
 import RegisterPage from './features/auth/pages/Register/RegisterPage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 import KitchenSuggestionsPage from './features/suggestions/pages/KitchenSuggestionPage/KitchenSuggestionsPage';

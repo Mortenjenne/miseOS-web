@@ -38,16 +38,8 @@
 
 .bellWrapper {
   position: relative;
-  cursor: pointer;
   display: flex;
   align-items: center;
-}
-
-.pageTitle {
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-secondary);
-  letter-spacing: 0.3px;
 }
 
 .bell {
@@ -66,15 +58,21 @@
   border-radius: var(--radius-sm);
 }
 
+.bellOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+}
+
 .bellDropdown {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100%);
   right: 0;
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  min-width: 220px;
+  min-width: 300px;
   z-index: 300;
   overflow: hidden;
 }
@@ -118,8 +116,8 @@
 
 .badge {
   position: absolute;
-  top: -6px;
-  right: -8px;
+  top: -2px;
+  right: -1px;
   background: var(--color-danger);
   color: white;
   font-size: 10px;
@@ -168,7 +166,7 @@
     background-color: var(--color-bg-muted);
   }
 
-  .bellWrapper:hover {
+  .bellBtn:hover {
     background-color: var(--color-bg-muted);
   }
 }

@@ -11,7 +11,7 @@ const login = async (credentials) => {
   });
 
   return {
-    ...fullProfile,
+    user: fullProfile,
     token: loginData.token,
   };
 };

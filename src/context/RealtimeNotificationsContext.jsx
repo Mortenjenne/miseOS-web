@@ -12,10 +12,8 @@ import useNotificationWebSocket from '../features/notifications/hooks/useNotific
 const RealtimeNotificationsContext = createContext(null);
 
 export const RealtimeNotificationsProvider = ({ children }) => {
-  const { user } = useAuth();
-  const token = localStorage.getItem('token');
-  const isAdmin =
-    user?.userRole === 'HEAD_CHEF' || user?.userRole === 'SOUS_CHEF';
+  const { user, token } = useAuth();
+  const isAdmin = user?.userRole === 'HEAD_CHEF' || user?.userRole === 'SOUS_CHEF';
 
   const [snapshot, setSnapshot] = useState({
     pendingDishSuggestions: 0,
@@ -41,38 +39,52 @@ export const RealtimeNotificationsProvider = ({ children }) => {
     if (token) {
       refreshSnapshot();
     }
-  }, [token]);
+  }, [token, refreshSnapshot]);
 
   const dismissStaffEvent = useCallback((id) => {
     setStaffEvents((prev) => prev.filter((e) => e.id !== id));
   }, []);
 
-  const handleMessage = useCallback( (message) => {
-      const { notificationType } = message;
+  const handleMessage = useCallback((message) => {
+    const { notificationType, category, count } = message;
 
-      if (
-        notificationType === 'PENDING_COUNT_UPDATED' ||
-        notificationType === 'NEW_INGREDIENT_REQUEST' ||
-        notificationType === 'NEW_DISH_SUGGESTION'
-      ) {
-        refreshSnapshot();
-        return;
-      }
-
-      if (
-        notificationType === 'REQUEST_APPROVED' ||
-        notificationType === 'REQUEST_REJECTED' ||
-        notificationType === 'SUGGESTION_APPROVED' ||
-        notificationType === 'SUGGESTION_REJECTED'
-      ) {
-        setStaffEvents((prev) => [
+    if (
+      notificationType === 'NEW_INGREDIENT_REQUEST' ||
+      notificationType === 'NEW_DISH_SUGGESTION' ||
+      notificationType === 'PENDING_COUNT_UPDATED'
+    ) {
+      setSnapshot((prev) => {
+        const next = {
           ...prev,
-          { ...message, id: crypto.randomUUID() },
-        ]);
-      }
-    },
-    [refreshSnapshot],
-  );
+          ...(category === 'INGREDIENT_REQUEST' && {
+            pendingIngredientRequests: count,
+          }),
+          ...(category === 'DISH_SUGGESTION' && {
+            pendingDishSuggestions: count,
+          }),
+        };
+        return {
+          ...next,
+          totalPending: next.pendingIngredientRequests + next.pendingDishSuggestions,
+        };
+      });
+      return;
+    }
+
+    if (
+      [
+        'REQUEST_APPROVED',
+        'REQUEST_REJECTED',
+        'SUGGESTION_APPROVED',
+        'SUGGESTION_REJECTED',
+      ].includes(notificationType)
+    ) {
+      setStaffEvents((prev) => [
+        ...prev,
+        { ...message, id: crypto.randomUUID() },
+      ]);
+    }
+  }, []);
 
   useNotificationWebSocket(token, handleMessage);
 
