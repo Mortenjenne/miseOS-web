@@ -2,13 +2,19 @@ import styles from './IngredientRequestList.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
 
-const IngredientRequestList = ({ requests, onSeeMore }) => {
+const IngredientRequestList = ({ requests, onSeeMore, count }) => {
   if (requests.length === 0) {
-    return <p className={styles.empty}>Ingen anmodninger endnu</p>;
+    return <p className={styles.empty}>Ingen anmodninger fundet</p>;
   }
 
   return (
     <div className={styles.list}>
+      <div className={styles.listHeader}>
+        <span className={styles.listTitle}>Dine anmodninger</span>
+        <span className={styles.listCount}>
+          {count} {count === 1 ? 'anmodning' : 'anmodninger'}
+        </span>
+      </div>
       {requests.map((r) => (
         <div
           key={r.id}

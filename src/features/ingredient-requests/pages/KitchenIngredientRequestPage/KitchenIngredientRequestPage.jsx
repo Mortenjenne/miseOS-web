@@ -6,6 +6,8 @@ import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
+import Button from '../../../../components/ui/Button/Button';
+import { FiPlusCircle } from 'react-icons/fi';
 import IngredientRequestCreateForm from '../../components/IngredientRequestCreateForm/IngredientRequestCreateForm';
 import IngredientRequestList from '../../components/IngredientRequestList/IngredientRequestList';
 import ingredientRequestService from '../../services/ingredientRequestService';
@@ -15,7 +17,7 @@ import { useAuth } from '../../../../context/AuthContext';
 import { getNextWeekAndYear } from '../../utils/getNextWeekAndYearHelper';
 import { getDishOptions } from '../../utils/getDishOptions';
 
-  const KitchenIngredientRequestPage = () => {
+const KitchenIngredientRequestPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -26,6 +28,7 @@ import { getDishOptions } from '../../utils/getDishOptions';
   const [nextWeekLoading, setNextWeekLoading] = useState(false);
   const [selectedWeek, setSelectedWeek] = useState('THIS');
   const [isLoading, setIsLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
   const [filter, setFilter] = useState({ status: 'ALL', search: '' });
   const hasStation = !!user?.station;
 
@@ -47,6 +50,10 @@ import { getDishOptions } from '../../utils/getDishOptions';
     fetchRequests();
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [showForm]);
+
   const handleWeekChange = async (week) => {
     setSelectedWeek(week);
     if (week === 'NEXT' && !nextWeekMenu) {
@@ -66,8 +73,9 @@ import { getDishOptions } from '../../utils/getDishOptions';
   };
 
   const handleCreateRequest = async (formData) => {
-      const data = await ingredientRequestService.create(formData);
-      setRequests((prev) => [data, ...prev]);
+    const data = await ingredientRequestService.create(formData);
+    setRequests((prev) => [data, ...prev]);
+    setShowForm(false);
   };
 
   const handleSeeMore = (id) => {
@@ -94,46 +102,56 @@ import { getDishOptions } from '../../utils/getDishOptions';
       />
 
       <div className={styles.contentWrapper}>
-        <Card variant="flat">
-          <div className={styles.cardHeader}>
-            <h2>Ny anmodning</h2>
-          </div>
-          {hasStation ? (
-            <IngredientRequestCreateForm
-              dishOptions={dishOptions}
-              menuDishesLoading={nextWeekLoading}
-              selectedWeek={selectedWeek}
-              onWeekChange={handleWeekChange}
-              onSubmit={handleCreateRequest}
+        {showForm ? (
+          <Card variant="flat">
+            <div className={styles.cardHeader}>
+              <h2>Ny anmodning</h2>
+            </div>
+            {hasStation ? (
+              <IngredientRequestCreateForm
+                dishOptions={dishOptions}
+                menuDishesLoading={nextWeekLoading}
+                selectedWeek={selectedWeek}
+                onWeekChange={handleWeekChange}
+                onSubmit={handleCreateRequest}
+                onCancel={() => setShowForm(false)}
+              />
+            ) : (
+              <p className={styles.noStation}>
+                Din bruger er ikke tilknyttet en station. Kontakt din
+                køkkenchef.
+              </p>
+            )}
+          </Card>
+        ) : (
+          <Card variant="flat">
+            <div className={styles.cardHeader}>
+              <Button
+                icon={<FiPlusCircle />}
+                name="Ny anmodning"
+                variant="primary"
+                onClick={() => setShowForm(true)}
+              />
+            </div>
+            <SearchFilterBar
+              filter={filter}
+              onChange={handleFilterChange}
+              options={STATUS_OPTIONS}
+              valueKey="status"
+              searchKey="search"
+              placeholder="Søg på ingrediensnavn"
             />
-          ) : (
-            <p className={styles.noStation}>
-              Din bruger er ikke tilknyttet en station. Kontakt din køkkenchef.
-            </p>
-          )}
-        </Card>
-
-        <Card variant="flat">
-          <div className={styles.cardHeader}>
-            <h2>Dine anmodninger</h2>
-          </div>
-          <SearchFilterBar
-            filter={filter}
-            onChange={handleFilterChange}
-            options={STATUS_OPTIONS}
-            valueKey="status"
-            searchKey="search"
-            placeholder="Søg på ingrediensnavn"
-          />
-          {isLoading ? (
-            <LoadingSpinner text="Henter anmodninger..." inline />
-          ) : (
-            <IngredientRequestList
-              requests={filteredRequests}
-              onSeeMore={handleSeeMore}
-            />
-          )}
-        </Card>
+            {isLoading ? (
+              <LoadingSpinner text="Henter anmodninger..." inline />
+            ) : (
+              <IngredientRequestList
+                requests={filteredRequests}
+                onSeeMore={handleSeeMore}
+                count={filteredRequests.length}
+              />
+            )}
+          </Card>
+        )}
       </div>
     </div>
   );
