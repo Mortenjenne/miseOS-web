@@ -85,6 +85,11 @@ const DishDetailLayout = ({ dish, actions }) => {
           </div>
 
           <div className={styles.field}>
+            <span className={styles.label}>Senest brugt i menu</span>
+            <span className={styles.value}>{dish.lastServed ?? '-'}</span>
+          </div>
+
+          <div className={styles.field}>
             <span className={styles.label}>Oprettet</span>
             <span className={styles.value}>{formatDate(dish.createdAt)}</span>
           </div>
