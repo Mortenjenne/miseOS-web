@@ -63,15 +63,6 @@ const KitchenTopBar = () => {
           </nav>
 
           <div className={styles.right}>
-            <div className={styles.bellWrapper}>
-              <FiBell className={styles.bell} />
-              {notificationCount > 0 && (
-                <span className={styles.badge}>
-                  {notificationCount > 9 ? '9+' : notificationCount}
-                </span>
-              )}
-            </div>
-
             <NavLink 
             to="/kitchen/profile" 
             className={styles.profile}
