@@ -6,12 +6,11 @@ import Button from '../../../../components/ui/Button/Button';
 import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { useState } from 'react';
-import { mapError } from '../../../../utils/errorMapper';
 import { useNotification } from '../../../../context/NotificationContext';
 import { UNIT_OPTIONS } from '../../utils/unitOptions';
 import { REQUEST_TYPE_OPTIONS } from '../../utils/requestTypes';
 import { getDateBounds } from '../../utils/getDateBoundsHelper';
-import { validateIngredientRequest } from '../../../../utils/validation/formValidators/validateIngredientRequest';
+import { validateIngredientRequest } from '../../utils/validateIngredientRequest';
 
 const emptyForm = {
   name: '',
@@ -78,7 +77,7 @@ const IngredientRequestCreateForm = ({
       setFormData(emptyForm);
       notify('success', 'Anmodning sendt!');
     } catch (error) {
-      notify('error', mapError(error));
+      notify('error', error.message || 'Noget gik ved afsending af anmodningen');
     } finally {
       setIsSubmitting(false);
     }
