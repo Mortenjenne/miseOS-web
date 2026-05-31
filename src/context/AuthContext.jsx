@@ -51,7 +51,10 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const handleUnauthorized = () => {
-      logOut();
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setToken(null);
+      setUser(null);
       setAuthMessage('Din session er udløbet. Log ind igen.');
       navigate('/login');
     };

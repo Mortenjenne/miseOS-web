@@ -109,6 +109,10 @@ const getQueryParams = (params) => {
     query.append('lang', params.lang);
   }
 
+  if (params.limit) {
+    query.append('limit', params.limit);
+  }
+
   return query.toString();
 };
 

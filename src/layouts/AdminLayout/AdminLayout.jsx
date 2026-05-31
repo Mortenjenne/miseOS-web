@@ -35,7 +35,6 @@ const AdminLayout = () => {
               setInspirations,
               hasGenerated,
               setHasGenerated,
-              snapShot: snapshot,
             }}
           />
         </div>

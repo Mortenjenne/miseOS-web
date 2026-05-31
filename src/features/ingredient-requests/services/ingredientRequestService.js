@@ -3,7 +3,7 @@ import apiClient from '../../../api/apiClient';
 const RESOURCE = '/ingredient-requests';
 
 const getAll = async (params = {}) => {
-    const queryString = getQueryParams(params);
+  const queryString = getQueryParams(params);
   return await apiClient(`${RESOURCE}${queryString ? `?${queryString}` : ''}`);
 };
 
@@ -34,7 +34,7 @@ const remove = async (id) => {
 const approveRequest = async (id, data = {}) => {
   return await apiClient(`${RESOURCE}/${id}/approve`, {
     method: 'PATCH',
-    body: data
+    body: data,
   });
 };
 
@@ -61,6 +61,10 @@ const getQueryParams = (params) => {
 
   if (params.stationId) {
     query.append('stationId', params.stationId);
+  }
+
+  if (params.limit) {
+    query.append('limit', params.limit);
   }
 
   return query.toString();

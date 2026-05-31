@@ -7,10 +7,14 @@ const useNotificationSocket = (token, onMessage) => {
   const wsRef = useRef(null);
   const stoppedRef = useRef(false);
   const retryRef = useRef(0);
+  const onMessageRef = useRef(onMessage);
+
+  useEffect(() => {
+    onMessageRef.current = onMessage;
+  });
 
   useEffect(() => {
     if (!token) return;
-
     stoppedRef.current = false;
 
     const connect = () => {
@@ -25,7 +29,7 @@ const useNotificationSocket = (token, onMessage) => {
       ws.onmessage = (event) => {
         try {
           const message = JSON.parse(event.data);
-          onMessage?.(message);
+          onMessageRef.current?.(message);
         } catch {
           console.warn('Failed to parse WebSocket message', event.data);
         }
@@ -33,9 +37,7 @@ const useNotificationSocket = (token, onMessage) => {
 
       ws.onclose = (event) => {
         if (stoppedRef.current) return;
-
         if (event.code === 1008) return;
-
         const delay = Math.min(1000 * 2 ** retryRef.current, MAX_RETRY_DELAY);
         retryRef.current++;
         setTimeout(connect, delay);
