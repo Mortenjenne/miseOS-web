@@ -5,8 +5,8 @@ import FormLayout from '../../../../layouts/FormLayout/FormLayout';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';
-import { validateAllergen } from '../../../../utils/validation/formValidators/validateAllergen';
-import { mapAllergenFieldError } from '../../../../utils/errors/allergenErrorMapper';
+import { validateAllergen } from '../../utils/validateAllergen';
+import { mapAllergenFieldError } from '../../utils/allergenErrorMapper';
 
 const emptyForm = {
   nameDA: '',
