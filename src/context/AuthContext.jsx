@@ -50,18 +50,29 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    const handleUnauthorized = () => {
+    const handleUnauthorized = (e) => {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       setToken(null);
       setUser(null);
-      setAuthMessage('Din session er udløbet. Log ind igen.');
+      setAuthMessage(
+        e?.detail?.message ?? 'Din session er udløbet. Log ind igen.',
+      );
       navigate('/login');
     };
+
+    const handleForbidden = (e) => {
+      navigate('/forbidden');
+    };
+
     window.addEventListener('auth:unauthorized', handleUnauthorized);
-    return () =>
+    window.addEventListener('auth:forbidden', handleForbidden);
+
+    return () => {
       window.removeEventListener('auth:unauthorized', handleUnauthorized);
-  }, []);
+      window.removeEventListener('auth:forbidden', handleForbidden);
+    };
+  }, [navigate]);
 
   return (
     <AuthContext.Provider

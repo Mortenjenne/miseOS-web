@@ -31,7 +31,6 @@ const useNotificationSocket = (token, onMessage) => {
           const message = JSON.parse(event.data);
           onMessageRef.current?.(message);
         } catch {
-          console.warn('Failed to parse WebSocket message', event.data);
         }
       };
 
