@@ -11,18 +11,20 @@ import TableEmptyState from '../../../../components/ui/TableEmptyState/TableEmpt
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import TakeawayOfferCreateForm from '../../components/TakeawayOfferCreateForm/TakeawayOfferCreateForm';
 import takeawayOfferService from '../../services/takeawayOfferService';
-import dishService from '../../../dishes/services/dishService';
 import { OFFER_STATUS_OPTIONS } from '../../utils/offerStatusOptions';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
 import { getTodayDate } from '../../../../utils/dateHelpers';
+import { getTodaysDishes } from '../../utils/getTodaysDishes';
+import useCurrentMenu from '../../../menus/hooks/useCurrentMenu';
 
 const DEFAULT_FILTER = { status: 'ALL', search: '' };
 
 const TakeawayManagementPage = () => {
+
   const navigate = useNavigate();
   const { notify } = useNotification();
   const [offers, setOffers] = useState([]);
-  const [dishes, setDishes] = useState([]);
+  const { menu } = useCurrentMenu();
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState(DEFAULT_FILTER);
   const [showForm, setShowForm] = useState(false);
@@ -30,17 +32,10 @@ const TakeawayManagementPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [offersData, dishesData] = await Promise.all([
-          takeawayOfferService.getAll({ date: getTodayDate() }),
-          dishService.getAll(),
-        ]);
-        setOffers(offersData);
-        setDishes(dishesData);
+        const data = await takeawayOfferService.getAll({ date: getTodayDate() });
+        setOffers(data);
       } catch (error) {
-        notify(
-          'error',
-          error.message || 'Noget gik galt ved hentning af tilbud.',
-        );
+        notify('error',  error.message || 'Noget gik galt ved hentning af tilbud.');
       } finally {
         setIsLoading(false);
       }
@@ -83,6 +78,8 @@ const TakeawayManagementPage = () => {
       (o) => !searchTerm || o.dish.nameDA.toLowerCase().includes(searchTerm),
     );
 
+    const todaysDishes = menu ? getTodaysDishes(menu.menuSlots) : [];
+
   return (
     <div className={styles.pageContainer}>
       <PageHeader
@@ -92,7 +89,7 @@ const TakeawayManagementPage = () => {
 
       {showForm && (
         <TakeawayOfferCreateForm
-          dishes={dishes}
+          dishes={todaysDishes}
           onSubmit={handleSubmit}
           onCancel={() => setShowForm(false)}
         />

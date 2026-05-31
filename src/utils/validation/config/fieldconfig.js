@@ -32,6 +32,10 @@ const fieldConfig = {
   ingredientName: { min: 2, max: 100 },
   quantity: { type: 'number', min: 0.1, max: 9999 },
 },
+takeawayOffer: {
+  offeredPortions: { type: 'number', min: 1, max: 999 },
+  price: { type: 'number', min: 0.1, max: 99999 },
+},
 };
 
 export default fieldConfig;
