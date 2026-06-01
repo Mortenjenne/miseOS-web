@@ -7,12 +7,19 @@ const Button = ({
   onClick,
   type = 'button',
   variant = 'primary',
-  disabled = false, 
+  iconOnly = 'false',
+  disabled = false,
 }) => {
   const buttonClass = `${classes.btn} ${classes[variant]}`;
 
   return (
-    <button type={type} className={buttonClass} onClick={onClick} disabled={disabled} title={title}>
+    <button
+      type={type}
+      className={buttonClass}
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+    >
       {icon && <span className={classes.icon}>{icon}</span>}
       {name}
     </button>

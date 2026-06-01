@@ -40,6 +40,7 @@ import ShoppingListDetailPage from './features/shopping-lists/pages/ShoppingList
 import AdminInspirationPage from './features/menu-inspirations/pages/AdminInspirationPage';
 import TakeawayManagementPage from './features/takeaway-offers/pages/TakeawayManagementPage/TakeawayManagementPage';
 import AdminTakeawayOfferDetailPage from './features/takeaway-offers/pages/AdminTakeawayDetailPage/AdminTakeawayDetailPage';
+import PublicTakeawayPage from './features/takeaway-offers/pages/PublicTakeawayPage/PublicTakeawayPage';
 
 function App() {
   return (
@@ -50,7 +51,7 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route index element={<PublicMenuPage />} />
             <Route path="/menu" element={<PublicMenuPage />} />
-            <Route path="/takeaway" element={<UnderDevelopmentPage />} />
+            <Route path="/takeaway" element={<PublicTakeawayPage />} />
           </Route>
 
           <Route element={<AuthLayout />}>

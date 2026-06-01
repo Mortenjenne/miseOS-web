@@ -10,7 +10,7 @@ const DAY_MAP = {
 
 export const getTodaysDishes = (menuSlots) => {
   //const todayBackendDay = DAY_MAP[new Date().getDay()];
-    const todayBackendDay = 'FRIDAY';
+    const todayBackendDay = 'MONDAY';
   return menuSlots
     .filter((s) => s.dayOfWeek === todayBackendDay && s.menuDish !== null)
     .map((s) => s.menuDish);
