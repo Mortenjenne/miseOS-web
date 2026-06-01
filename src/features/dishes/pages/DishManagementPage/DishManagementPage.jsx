@@ -49,11 +49,7 @@ const DishManagementPage = () => {
         const data = await dishService.getAll();
         setDishes(data);
       } catch (error) {
-        console.log(error);
-        notify(
-          'error',
-          error.message || 'Noget gik galt ved hentning af retter.',
-        );
+        notify('error', error.message || 'Noget gik galt ved hentning af retter.');
       } finally {
         setIsLoading(false);
       }
@@ -82,6 +78,7 @@ const DishManagementPage = () => {
   const resetFilter = () => setFilter(DEFAULT_FILTER);
 
   const searchTerm = filter.search.trim().toLowerCase();
+
   const filteredDishes = dishes
     .filter((d) => {
       if (filter.active === 'ALL') return true;
@@ -127,6 +124,7 @@ const DishManagementPage = () => {
           }}
           onSubmit={handleSubmit}
           allergens={allergens}
+          stations={stations}
         />
       ) : (
         <>

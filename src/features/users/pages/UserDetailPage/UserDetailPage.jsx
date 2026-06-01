@@ -195,7 +195,7 @@ const UserDetailPage = () => {
               <StationSelect
                 stations={stations}
                 value={selectedValue}
-                onChange={setSelectedValue}
+                onChange={(e) => setSelectedValue(e.target.value)}
               />
 
               <div className={styles.actionsGroup}>

@@ -9,8 +9,9 @@ import { useState } from 'react';
 import { validateField } from '../../../../utils/validation/fieldValidators';
 import { useAuth } from '../../../../context/AuthContext';
 import { useNotification } from '../../../../context/NotificationContext';
+import StationSelect from '../../../../components/forms/StationSelect/StationSelect';
 
-const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
+const DishCreateForm = ({ allergens, stations, onSubmit, onCancel, prefill }) => {
   const { user } = useAuth();
   const { notify } = useNotification();
   const [dish, setDish] = useState({
@@ -23,6 +24,7 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
   const [errors, setErrors] = useState({
     nameDA: '',
     descriptionDA: '',
+    stationId: ''
   });
 
   const handleChange = (e) => {
@@ -45,6 +47,7 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
     const newErrors = {
       nameDA: validateField('suggestion', 'nameDA', dish.nameDA),
       descriptionDA: validateField('suggestion', 'descriptionDA', dish.descriptionDA),
+      stationId: !dish.stationId ? 'Vælg en station' : '',
     };
 
     setErrors(newErrors);
@@ -56,6 +59,7 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
       notify('success', `${dish.nameDA} oprettet!`);
       onCancel();
     } catch (error) {
+      console.log(error)
       notify('error', error.message  || 'Kunne ikke oprette ret');
     } finally {
       setIsSubmitting(false);
@@ -79,7 +83,6 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
             placeholder="Fx. Butter chicken"
             hasError={!!errors.nameDA}
             errorMessage={errors.nameDA}
-            required
           />
 
           <Textarea
@@ -90,8 +93,16 @@ const DishCreateForm = ({ allergens, onSubmit, onCancel, prefill }) => {
             placeholder="Fx: Cremet butter chicken med ris, stegt blomkål, sprøde cashewnødder og frisk koriander"
             hasError={!!errors.descriptionDA}
             errorMessage={errors.descriptionDA}
-            required
             maxLength={200}
+          />
+
+          <StationSelect
+          label={'Hvilken station skal retten tilhører'}
+          stations={stations}
+          value={dish.stationId}
+          onChange={handleChange}
+          hasError={!!errors.stationId}
+          errorMessage={errors.stationId}
           />
 
           <AllergenSelector
