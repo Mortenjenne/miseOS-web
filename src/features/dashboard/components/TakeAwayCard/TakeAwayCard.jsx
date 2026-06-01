@@ -3,13 +3,9 @@ import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
 import Button from '../../../../components/ui/Button/Button';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
+import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 
-const TakeawayCard = ( {cols} ) => {
-
-  const offers = [
-    { id: 1, dish: { nameDA: "Boller i karry" }, availablePortions: 6, offeredPortions: 20, soldOut: false },
-    { id: 2, dish: { nameDA: "Stegt flæsk" }, availablePortions: 0, offeredPortions: 35, soldOut: true }
-  ];
+const TakeawayCard = ( {cols, offers = [], isLoading } ) => {
 
   return (
     <Card cols={cols}>
@@ -17,30 +13,28 @@ const TakeawayCard = ( {cols} ) => {
         <h3 className={styles.cardTitle}>Dagens Takeaway</h3>
       </div>
 
-      <div className={styles.listContainer}>
-        {offers.map(offer => (
-          <div 
-           key={offer.id}
-           className={`${styles.listItem} ${styles.clickable}`}>
-            <div className={styles.itemInfo}>
-              <h4 className={styles.itemName}>{offer.dish.nameDA}</h4>
-              <p className={styles.itemSubtext}>
-                {offer.availablePortions} ud af {offer.offeredPortions} portioner tilbage
-              </p>
+      {isLoading ? (
+        <LoadingSpinner text="Henter tilbud..." inline />
+      ) : offers.length === 0 ? (
+        <p className={styles.emptyText}>Ingen tilbud i dag</p>
+      ) : (
+        <div className={styles.listContainer}>
+          {offers.map(offer => (
+            <div key={offer.id} className={`${styles.listItem} ${styles.clickable}`}>
+              <div className={styles.itemInfo}>
+                <h4 className={styles.itemName}>{offer.dish.dishNameDA}</h4>
+                <p className={styles.itemSubtext}>
+                  {offer.availablePortions} ud af {offer.offeredPortions} portioner tilbage
+                </p>
+              </div>
+              <Badge status={offer.soldOut ? 'SOLD_OUT' : 'ENABLED'} />
             </div>
-            
-            <Badge 
-              status={offer.soldOut ? 'SOLD_OUT' : 'ENABLED'} 
-              label={offer.soldOut ? 'Udsolgt' : 'Aktiv'} 
-            />
-          </div>
-        ))}
+          ))}
+        </div>
+      )}
 
-        <div className={styles.footer}>
-        <SeeAllLink 
-        text='Gå til take-away'
-        to={'admin/take-away'} />
-      </div>
+      <div className={styles.footer}>
+        <SeeAllLink text="Gå til takeaway" to="/admin/takeaway" />
       </div>
     </Card>
   );

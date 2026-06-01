@@ -39,15 +39,10 @@ const TakeawayManagementPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await takeawayOfferService.getAll({
-          date: getTodayDate(),
-        });
+        const data = await takeawayOfferService.getAll();
         setOffers(data);
       } catch (error) {
-        notify(
-          'error',
-          error.message || 'Noget gik galt ved hentning af tilbud.',
-        );
+        notify('error', error.message || 'Noget gik galt ved hentning af tilbud.');
       } finally {
         setIsLoading(false);
       }
