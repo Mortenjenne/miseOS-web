@@ -30,7 +30,7 @@
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: var(--spacing-xxs);
+  margin-bottom: var(--spacing-xs);
 }
 
 .list {
