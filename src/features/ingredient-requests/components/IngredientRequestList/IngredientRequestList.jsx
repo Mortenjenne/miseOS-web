@@ -1,6 +1,7 @@
 import styles from './IngredientRequestList.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import { FiChevronRight } from 'react-icons/fi';
+import { formatUnit } from '../../utils/formatters' 
 
 const IngredientRequestList = ({ requests, onSeeMore, count }) => {
   if (requests.length === 0) {
@@ -24,7 +25,7 @@ const IngredientRequestList = ({ requests, onSeeMore, count }) => {
           <div className={styles.info}>
             <h3 className={styles.name}>{r.name}</h3>
             <span className={styles.meta}>
-              {r.quantity} {r.unit.toLowerCase()} · {r.deliveryDate}
+              {r.quantity} {formatUnit(r.unit).toLowerCase()} · {r.deliveryDate}
             </span>
           </div>
           <div className={styles.right}>
