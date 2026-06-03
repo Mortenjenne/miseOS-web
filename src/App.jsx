@@ -151,29 +151,24 @@ function App() {
             </Route>
           </Route>
 
-          <Route
-            element={
-              <ProtectedRoute
-                allowedRoles={['HEAD_CHEF', 'SOUS_CHEF', 'LINE_COOK']}
-              />
-            }
-          >
+          <Route element={ <ProtectedRoute allowedRoles={['HEAD_CHEF', 'SOUS_CHEF', 'LINE_COOK']} /> } >
+
             <Route path="kitchen" element={<KitchenLayout />}>
               <Route index element={<Navigate to="menu" replace />} />
               <Route path="menu" element={<PublicMenuPage />} />
               <Route path="suggestions" element={<KitchenSuggestionsPage />} />
-              <Route
-                path="suggestions/:id"
-                element={<KitchenSuggestionDetailPage />}
-              />
+              <Route path="suggestions/:id" element={<KitchenSuggestionDetailPage />} />
               <Route path="inspiration" element={<InspirationPage />} />
               <Route path="requests" element={<KitchenIngredientRequestPage />} />
-              <Route path="/kitchen/requests/:id" element={<KitchenIngredientRequestDetailPage />} />
+              <Route path="requests/:id" element={<KitchenIngredientRequestDetailPage />} />
               <Route path="profile" element={<UserProfilePage />} />
             </Route>
+
           </Route>
+
           <Route path="/forbidden" element={<ForbiddenPage />} />
           <Route path="*" element={<NotFoundPage />} />
+          
         </Routes>
         </RealtimeNotificationsProvider>
       </NotificationProvider>
