@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import KitchenHeader from '../../components/layout/KitchenHeader/KitchenHeader';
 import Footer from '../../components/layout/Footer/Footer';
 import styles from './KitchenLayout.module.css';
@@ -9,7 +9,6 @@ import useAllergens from '../../features/allergens/hooks/useAllergens';
 import StaffToast from '../../features/notifications/components/StaffToast/StaffToast';
 
 const KitchenLayout = () => {
-  const { notify } = useNotification();
   const { notification } = useNotification();
   const { allergens } = useAllergens();
   const [inspirations, setInspirations] = useState([]);

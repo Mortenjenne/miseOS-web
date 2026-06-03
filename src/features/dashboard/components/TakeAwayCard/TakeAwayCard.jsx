@@ -1,7 +1,6 @@
 import styles from '../shared/DashboardCards.module.css'
 import Card from '../../../../components/ui/Card/Card';
 import Badge from '../../../../components/ui/Badge/Badge';
-import Button from '../../../../components/ui/Button/Button';
 import SeeAllLink from '../../../../components/ui/SeeAllLink/SeeAllLink';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 

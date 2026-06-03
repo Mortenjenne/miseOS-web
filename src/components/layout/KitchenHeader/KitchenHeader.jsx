@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { FiBell, FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
 import { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import Avatar from '../../ui/Avatar/Avatar';
@@ -11,7 +11,6 @@ import { formatUserRole } from '../../../utils/formatters';
 const KitchenTopBar = () => {
   const { user, logOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const notificationCount = 2;
 
   const closeMenu = () => setIsMenuOpen(false);
 

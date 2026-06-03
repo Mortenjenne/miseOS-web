@@ -1,5 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
-import { Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/routes/ProtectedRoute/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout/PublicLayout';
 import AuthLayout from './layouts/AuthLayout/AuthLayout';
@@ -39,7 +38,7 @@ import TakeawayManagementPage from './features/takeaway-offers/pages/TakeawayMan
 import AdminTakeawayOfferDetailPage from './features/takeaway-offers/pages/AdminTakeawayDetailPage/AdminTakeawayDetailPage';
 import PublicTakeawayPage from './features/takeaway-offers/pages/PublicTakeawayPage/PublicTakeawayPage';
 
-function AppRoutes() {
+const AppRoutes = () => {
   return (
         <Routes>
           <Route element={<PublicLayout />}>

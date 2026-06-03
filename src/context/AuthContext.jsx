@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }) => {
       navigate('/login');
     };
 
-    const handleForbidden = (e) => {
+    const handleForbidden = () => {
       navigate('/forbidden');
     };
 

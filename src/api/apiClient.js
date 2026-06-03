@@ -24,7 +24,7 @@ const apiClient = async (
       }),
     );
 
-    const erreor = new Error('UNAUTHORIZED');
+    const error = new Error('UNAUTHORIZED');
     error.statusCode = 401;
     throw error;
   }
@@ -37,7 +37,7 @@ const apiClient = async (
     );
 
     const error = new Error('FORBIDDEN');
-    err.statusCode = 403;
+    error.statusCode = 403;
     throw error;
   }
 

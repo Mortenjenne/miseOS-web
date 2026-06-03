@@ -1,7 +1,6 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import styles from './ForbiddenPage.module.css';
 import { FiAlertTriangle } from 'react-icons/fi';
-import Notification from '../../components/ui/Notification/Notification';
 import { roleRoutes } from '../../utils/constants';
 import { useAuth } from '../../context/AuthContext';
 

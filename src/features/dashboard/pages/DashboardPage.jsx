@@ -1,18 +1,16 @@
 import styles from './DashboardPage.module.css';
-import { useOutletContext } from 'react-router';
 import { useEffect, useState } from 'react';
 import { useNotification } from '../../../context/NotificationContext';
+import { useRealtimeNotifications } from '../../../context/RealtimeNotificationsContext';
 import StatCard from '../components/StatCard/StatCard';
 import RequestsCard from '../components/RequestsCard/RequestsCard';
 import SuggestionsCard from '../components/SuggestionsCard/SuggestionsCard';
 import TakeawayCard from '../components/TakeAwayCard/TakeAwayCard';
 import MenuStatusCard from '../components/MenuStatusCard/MenuStatusCard';
-import LoadingSpinner from '../../../components/ui/LoadingSpinner/LoadingSpinner';
 import dishSuggestionsService from '../../../features/suggestions/services/dishSuggestionService';
 import menuService from '../../menus/services/menuService';
 import ingredientRequestService from '../../ingredient-requests/services/ingredientRequestService';
 import takeawayOfferService from '../../takeaway-offers/services/takeawayOfferService';
-import { useRealtimeNotifications } from '../../../context/RealtimeNotificationsContext';
 
 const DashboardPage = () => {
   const { snapshot } = useRealtimeNotifications();

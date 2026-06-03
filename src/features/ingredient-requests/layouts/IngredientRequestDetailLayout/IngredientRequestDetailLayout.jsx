@@ -2,13 +2,9 @@ import styles from './IngredientRequestDetailLayout.module.css';
 import Badge from '../../../../components/ui/Badge/Badge';
 import BackButton from '../../../../components/ui/BackButton/BackButton';
 import { formatDate } from '../../../../utils/dateHelpers';
-import { useNavigate } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
 import { formatUnit, formatRequestType } from '../../utils/formatters' 
 
 const IngredientRequestDetailLayout = ({ request, children }) => {
-  const navigate = useNavigate();
-
   return (
     <div className={styles.container}>
       <BackButton />
