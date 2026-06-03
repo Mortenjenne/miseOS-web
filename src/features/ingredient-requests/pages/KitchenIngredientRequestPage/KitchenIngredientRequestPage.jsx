@@ -1,7 +1,8 @@
 import styles from './KitchenIngredientRequestPage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import { useNavigate, useLocation, useOutletContext } from 'react-router';
+import { useNavigate, useLocation } from 'react-router';
+import useCurrentMenu from '../../../menus/hooks/useCurrentMenu';
 import Card from '../../../../components/ui/Card/Card';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
@@ -23,7 +24,7 @@ const KitchenIngredientRequestPage = () => {
   const { user } = useAuth();
   const { notify } = useNotification();
   const [requests, setRequests] = useState([]);
-  const { menu } = useOutletContext();
+  const { menu } = useCurrentMenu();
   const [nextWeekMenu, setNextWeekMenu] = useState(null);
   const [nextWeekLoading, setNextWeekLoading] = useState(false);
   const [selectedWeek, setSelectedWeek] = useState('THIS');

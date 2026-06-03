@@ -3,11 +3,8 @@ import Badge from '../../../components/ui/Badge/Badge';
 import AllergenIcon from '../../../components/ui/AllergenIcon/AllergenIcon';
 import BackButton from '../../../components/ui/BackButton/BackButton';
 import { getWeekDateString, formatDate } from '../../../utils/dateHelpers';
-import { useNavigate } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
 
 const SuggestionDetailLayout = ({ suggestion, children }) => {
-  const navigate = useNavigate();
   const isPending = suggestion.dishStatus === 'PENDING';
 
   return (

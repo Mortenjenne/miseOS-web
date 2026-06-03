@@ -42,4 +42,5 @@
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: 1.4;
+  margin-top: var(--spacing-2xs);
 }

@@ -49,14 +49,17 @@ export const getCurrentWeekAndYear = () => {
   return { week, year };
 };
 
-export const getUpcomingWeeks = (numWeeks = 8, {startFromNextWeek = true} = {}) => {
+export const getUpcomingWeeks = (
+  numWeeks = 8,
+  { startFromNextWeek = true } = {},
+) => {
   const { week: startWeek, year: startYear } = getCurrentWeekAndYear();
   const weeks = [];
 
   let currentWeek = startWeek;
   let currentYear = startYear;
 
-    if (startFromNextWeek) {
+  if (startFromNextWeek) {
     currentWeek++;
     if (currentWeek > 52) {
       currentWeek = 1;
@@ -129,6 +132,8 @@ export const getWeekAndYearFromDate = (dateInput) => {
 
   return { week, year };
 };
+
+export const getTodayDate = () => new Date().toISOString().split('T')[0];
 
 const getMondayOfWeek = (year, weekNumber) => {
   const firstDayOfYear = new Date(year, 0, 1);

@@ -4,7 +4,6 @@ import Logo from '../../../../components/ui/Logo/Logo';
 import RegisterForm from '../../components/RegisterForm/RegisterForm';
 import Notification from '../../../../components/ui/Notification/Notification';
 import authService from '../../services/authService';
-import { authErrorTranslations } from '../../utils/errorTranslations';
 import styles from './RegisterPage.module.css';
 
 const RegisterPage = () => {

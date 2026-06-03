@@ -1,5 +1,4 @@
 import styles from './StationDetail.module.css';
-import { FiArrowLeft } from 'react-icons/fi';
 import Avatar from '../../../../components/ui/Avatar/Avatar';
 import BackButton from '../../../../components/ui/BackButton/BackButton';
 import { formatDate } from '../../../../utils/dateHelpers';
