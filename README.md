@@ -6,8 +6,8 @@ This repository contains the React frontend for the MiseOS system. It connects t
 **Live:** [miseos.corral.dk](https://miseos.corral.dk/)  
 **API documentation:** [corral.dk/miseos-api-doc](https://corral.dk/docs/miseos-api-doc/)  
 **Backend repository:** [github.com/Mortenjenne/miseOS](https://github.com/Mortenjenne/miseOS)  
-**Portfolio & development blog:** [corral.dk/projects/miseos](https://corral.dk/projects/miseos/)
-**YouTube demo video:** [youtube.com/watch?v=demo](https://www.youtube.com/watch?v=demo) _(coming soon)_
+**Portfolio & development blog:** [corral.dk/projects/miseos](https://corral.dk/projects/miseos/)  
+**YouTube demo video:** [youtube.com/watch?v=demo](https://www.youtube.com/watch?v=demo) _(coming soon)_  
 
 ---
 
@@ -24,6 +24,8 @@ The system is built around the idea that quality comes from station-level owners
 ---
 
 ## Features
+
+The system supports 3 main user groups with distinct workflows:
 
 **Kitchen staff (LINE_COOK)**
 - Submit dish proposals with allergens and target week
@@ -127,7 +129,7 @@ The project is in active development and testing in a real kitchen environment. 
 | Shopping lists, notifications | Complete |
 | Users, stations, allergens | Complete |
 | Menu inspirations (AI/SSE) | Complete |
-| Takeaway offers (admin) | In progress |
+| Takeaway offers (admin) | Complete |
 | Takeaway orders (customer flow) | In progress |
 
 ---
