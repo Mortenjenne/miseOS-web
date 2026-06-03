@@ -27,7 +27,7 @@ const DashboardPage = () => {
   useEffect(() => {
     const fetchSuggestions = async () => {
       try {
-        const suggestions = await dishSuggestionsService.getAll({ limit: 5 });
+        const suggestions = await dishSuggestionsService.getAll({ limit: 5, orderBy: 'createdAt' });
         setSuggestions(suggestions);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente forslag');
