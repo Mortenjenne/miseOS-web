@@ -1,0 +1,15 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 25vh var(--spacing-md) var(--spacing-md);
+  z-index: 50;
+}
+
+.modal {
+  width: min(720px, 100%);
+  transform: translateX(100px);
+}

@@ -1,0 +1,57 @@
+.dayCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-xs);
+}
+
+.dayName {
+  color: var(--color-primary);
+  font-size: var(--text-xl);
+  font-family: var(--font-primary);
+}
+
+.dateText {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-top: calc(var(--spacing-xxs) * -1);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-sm);
+}
+
+.addStationList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.addStationBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: none;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.addStationBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-bg-section);
+}
+
+.plusIcon {
+  font-size: var(--text-base);
+  flex-shrink: 0;
+}

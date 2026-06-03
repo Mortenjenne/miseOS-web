@@ -1,0 +1,12 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding-bottom: var(--spacing-xxl);
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 768px;
+}

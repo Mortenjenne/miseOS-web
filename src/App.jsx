@@ -1,23 +1,17 @@
-import { Routes, Route } from 'react-router-dom';
-import PublicLayout from './layouts/PublicLayout/PublicLayout';
-import Login from './components/Login/Login';
-import Menu from './components/Menu/Menu';
-import Register from './components/Register/Register';
-
-const Takeaway = () => <h1>Takeaway Offers</h1>;
+import { AuthProvider } from './context/AuthContext';
+import { NotificationProvider } from './context/NotificationContext';
+import { RealtimeNotificationsProvider } from './context/RealtimeNotificationsContext';
+import AppRoutes from './AppRoutes';
 
 function App() {
   return (
-    <Routes>
-      <Route element={<PublicLayout />}>
-        <Route path="/" element={<Menu />} />
-        <Route path="/menu" element={<Menu />} />
-        <Route path="/takeaway" element={<Takeaway />} />
-      </Route>
-
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-    </Routes>
+    <AuthProvider>
+      <NotificationProvider>
+        <RealtimeNotificationsProvider>
+          <AppRoutes />
+        </RealtimeNotificationsProvider>
+      </NotificationProvider>
+    </AuthProvider>
   );
 }
 
