@@ -31,7 +31,6 @@ export const RealtimeNotificationsProvider = ({ children }) => {
       const data = await notificationService.getSnapShot();
       setSnapshot(data);
     } catch (error) {
-      console.log(error);
     }
   }, [isAdmin]);
 

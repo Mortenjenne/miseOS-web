@@ -52,14 +52,10 @@ const AllergenManagementPage = () => {
   };
 
   const handleSubmit = async (formData) => {
-    try {
       const data = await allergenService.create(formData);
       setAllergens((prev) => [...prev, data]);
       setShowForm(false);
       notify('success', `${data.nameDA} blev oprettet.`);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const filteredAllergens = allergens.length
