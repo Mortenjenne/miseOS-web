@@ -4,7 +4,7 @@ import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import styles from './AdminSuggestionDetail.module.css';
 import { useState } from 'react';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import SuggestionEditForm from '../SuggestionEditForm/SuggestionEditForm';
 
 const AdminSuggestionDetail = ({

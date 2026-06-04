@@ -1,6 +1,6 @@
 import styles from './MenuCreateForm.module.css';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Card from '../../../../components/ui/Card/Card';
 import { useMemo, useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';

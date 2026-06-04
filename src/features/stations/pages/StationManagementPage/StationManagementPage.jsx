@@ -58,14 +58,10 @@ const StationManagementPage = () => {
     : [];
 
   const handleSubmit = async (formData) => {
-    try {
       const data = await stationService.create(formData);
       setStations((prev) => [...prev, data]);
       setShowForm(false);
       notify('success', `${data.name} blev oprettet.`);
-    } catch (error) {
-      throw error;
-    }
   };
 
   return (

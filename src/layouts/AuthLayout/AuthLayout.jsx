@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 const AuthLayout = () => {
   const { notification } = useNotification();
   const { authMessage } = useAuth();
+
   return (
     <div className={styles.splitContainer}>
       <div className={styles.formSide}>

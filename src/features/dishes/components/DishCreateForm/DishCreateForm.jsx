@@ -2,7 +2,7 @@ import styles from './DishCreateForm.module.css';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import Card from '../../../../components/ui/Card/Card';
 import { useState } from 'react';
@@ -59,7 +59,6 @@ const DishCreateForm = ({ allergens, stations, onSubmit, onCancel, prefill }) =>
       notify('success', `${dish.nameDA} oprettet!`);
       onCancel();
     } catch (error) {
-      console.log(error)
       notify('error', error.message  || 'Kunne ikke oprette ret');
     } finally {
       setIsSubmitting(false);

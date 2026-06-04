@@ -1,7 +1,7 @@
 import styles from './AllergenCreateForm.module.css';
 import { useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';

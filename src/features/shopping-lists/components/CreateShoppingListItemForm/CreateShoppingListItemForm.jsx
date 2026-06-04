@@ -4,7 +4,7 @@ import { useNotification } from '../../../../context/NotificationContext';
 import Input from '../../../../components/ui/Input/Input';
 import Select from '../../../../components/forms/Select/Select';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import { UNIT_OPTIONS } from '../../../ingredient-requests/utils/unitOptions';
 import { validateCreateShoppingListItem } from '../../utils/validateShoppingListItem';
 

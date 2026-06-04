@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FiMail, FiLock } from 'react-icons/fi';
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 
 const LoginForm = ({ onSubmit }) => {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
