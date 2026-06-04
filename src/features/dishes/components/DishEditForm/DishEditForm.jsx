@@ -1,5 +1,5 @@
 import styles from './DishEditForm.module.css';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';

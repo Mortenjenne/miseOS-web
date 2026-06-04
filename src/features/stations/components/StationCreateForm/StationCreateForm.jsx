@@ -1,6 +1,6 @@
 import styles from './StationCreateForm.module.css';
 import { useState } from 'react';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import FormHeader from '../../../../components/layout/FormHeader/FormHeader';

@@ -2,7 +2,7 @@ import styles from './GenerateShoppingListForm.module.css';
 import { useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Select from '../../../../components/forms/Select/Select';
 import { LANGUAGE_OPTIONS } from '../../utils/languageOptions';
 import Input from '../../../../components/ui/Input/Input';

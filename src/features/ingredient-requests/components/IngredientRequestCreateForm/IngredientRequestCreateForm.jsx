@@ -3,7 +3,7 @@ import Input from '../../../../components/ui/Input/Input';
 import Select from '../../../../components/forms/Select/Select';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
 import { useState } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';

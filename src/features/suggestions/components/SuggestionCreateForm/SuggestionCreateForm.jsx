@@ -2,7 +2,7 @@ import styles from './SuggestionCreateForm.module.css';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import AllergenSelector from '../../../../components/ui/AllergenSelector/AllergenSelector';
 import WeekSelector from '../../../../components/forms/WeekSelector/WeekSelector';
 import { useState } from 'react';
