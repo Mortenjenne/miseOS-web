@@ -59,7 +59,6 @@ const DishCreateForm = ({ allergens, stations, onSubmit, onCancel, prefill }) =>
       notify('success', `${dish.nameDA} oprettet!`);
       onCancel();
     } catch (error) {
-      console.log(error)
       notify('error', error.message  || 'Kunne ikke oprette ret');
     } finally {
       setIsSubmitting(false);

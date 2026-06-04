@@ -67,12 +67,8 @@ const DishManagementPage = () => {
   };
 
   const handleSubmit = async (formData) => {
-    try {
       const dish = await dishService.create(formData);
       setDishes((prev) => [...prev, dish]);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const resetFilter = () => setFilter(DEFAULT_FILTER);

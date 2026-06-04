@@ -72,7 +72,6 @@ const DishDetailPage = () => {
 
   const handleRemove = async () => {
     try {
-      console.log(id);
       await dishService.remove(id);
       navigate('/admin/dishes', {
         state: { successMessage: `${dish.nameDA} blev slettet.` },
