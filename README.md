@@ -7,7 +7,7 @@ This repository contains the React frontend for the MiseOS system. It connects t
 **API documentation:** [corral.dk/miseos-api-doc](https://corral.dk/docs/miseos-api-doc/)  
 **Backend repository:** [github.com/Mortenjenne/miseOS](https://github.com/Mortenjenne/miseOS)  
 **Portfolio & development blog:** [corral.dk/projects/miseos](https://corral.dk/projects/miseos/)  
-**YouTube demo video:** [youtube.com/watch?v=demo](https://www.youtube.com/watch?v=demo) _(coming soon)_  
+**YouTube demo video:** [MiseOS Frontend Demo](https://www.youtube.com/watch?v=-ko0fL-c4CI)
 
 ---
 
