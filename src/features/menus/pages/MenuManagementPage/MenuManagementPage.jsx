@@ -61,12 +61,8 @@ const MenuManagementPage = () => {
   };
 
   const handleSubmit = async (formData) => {
-    try {
       const menu = await menuService.create(formData);
       setMenus((prev) => [...prev, menu]);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const resetFilter = () => setFilter(DEFAULT_FILTER);

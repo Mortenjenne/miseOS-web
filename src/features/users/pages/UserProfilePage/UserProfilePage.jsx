@@ -39,15 +39,11 @@ const UserProfilePage = () => {
   };
 
   const handlePasswordUpdate = async (formData) => {
-    try {
       await userService.changePassword(profileData.id, {
         currentPassword: formData.currentPassword,
         newPassword: formData.newPassword,
       });
       notify('success', 'Din adgangskode er blevet ændret');
-    } catch (error) {
-      throw error;
-    }
   };
 
   return (

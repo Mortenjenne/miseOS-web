@@ -24,7 +24,7 @@ const KitchenSuggestionsPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const prefill = location.state?.inspirationDish ?? null;
   const [filter, setFilter] = useState({ status: 'ALL', search: '' });
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(!!prefill);
   const hasStation = !!user?.station;
 
   useEffect(() => {

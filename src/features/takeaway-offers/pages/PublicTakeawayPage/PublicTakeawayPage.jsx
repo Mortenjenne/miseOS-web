@@ -9,7 +9,6 @@ import TakeawayOfferList from '../../components/TakeawayOfferList/TakeawayOfferL
 import TakeawayCart from '../../components/TakeawayCart/TakeawayCart';
 import Card from '../../../../components/ui/Card/Card';
 import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpinner';
-import { getTodayDate } from '../../../../utils/dateHelpers';
 
 const PublicTakeawayPage = () => {
   const { user } = useAuth();
@@ -23,9 +22,7 @@ const PublicTakeawayPage = () => {
   useEffect(() => {
     const fetchOffers = async () => {
       try {
-        const data = await takeawayOfferService.getAll({
-          //date: getTodayDate(),
-        });
+        const data = await takeawayOfferService.getAll();
         setOffers(data);
       } catch (error) {
         notify('error', error.message || 'Kunne ikke hente tilbud.');

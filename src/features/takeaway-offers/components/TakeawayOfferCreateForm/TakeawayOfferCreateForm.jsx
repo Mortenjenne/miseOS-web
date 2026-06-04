@@ -1,7 +1,7 @@
 import styles from './TakeawayOfferCreateForm.module.css';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Card from '../../../../components/ui/Card/Card';
 import Select from '../../../../components/forms/Select/Select';
 import { useState } from 'react';

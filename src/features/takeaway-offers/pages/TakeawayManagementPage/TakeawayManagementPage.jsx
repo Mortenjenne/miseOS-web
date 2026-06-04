@@ -13,7 +13,6 @@ import TakeawayOfferCreateForm from '../../components/TakeawayOfferCreateForm/Ta
 import takeawayOfferService from '../../services/takeawayOfferService';
 import { OFFER_STATUS_OPTIONS } from '../../utils/offerStatusOptions';
 import SearchFilterBar from '../../../../components/forms/SearchFilterBar/SearchFilterBar';
-import { getTodayDate } from '../../../../utils/dateHelpers';
 import { getTodaysDishes } from '../../utils/getTodaysDishes';
 import useCurrentMenu from '../../../menus/hooks/useCurrentMenu';
 
@@ -51,13 +50,9 @@ const TakeawayManagementPage = () => {
   }, []);
 
   const handleSubmit = async (formData) => {
-    try {
       const offer = await takeawayOfferService.create(formData);
       setOffers((prev) => [...prev, offer]);
       setShowForm(false);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const handleOnView = (id) => {

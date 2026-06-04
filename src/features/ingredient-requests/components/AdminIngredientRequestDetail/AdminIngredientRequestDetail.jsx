@@ -4,7 +4,7 @@ import Button from '../../../../components/ui/Button/Button';
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog/ConfirmDialog';
 import Input from '../../../../components/ui/Input/Input';
 import Textarea from '../../../../components/ui/Input/Textarea';
-import FormLayout from '../../../../layouts/FormLayout/FormLayout';
+import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import { useState } from 'react';
 import { formatUnit } from '../../utils/formatters';
 import { validateField } from '../../../../utils/validation/fieldValidators';

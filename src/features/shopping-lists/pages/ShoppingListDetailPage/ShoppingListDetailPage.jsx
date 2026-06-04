@@ -77,7 +77,6 @@ const ShoppingListDetailPage = () => {
   };
 
   const handleUpdateItem = async (data) => {
-    try {
       const updated = await shoppingListService.updateItem(
         id,
         editingItem.id,
@@ -85,19 +84,12 @@ const ShoppingListDetailPage = () => {
       );
       setList(updated);
       setEditingItem(null);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const handleAddItem = async (data) => {
-    try {
       const updated = await shoppingListService.addItem(id, data);
       setList(updated);
       setShowAddItem(false);
-    } catch (error) {
-      throw error;
-    }
   };
 
   const handleRemoveItem = async (itemId) => {
