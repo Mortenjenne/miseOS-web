@@ -1,25 +1,17 @@
-# MiseOS Web Client
-A kitchen management platform for professional canteens — from dish proposals to published menus.
+# MiseOS web client
 
-This repository contains the React frontend for the MiseOS system. It connects to a Java 17 + Javalin backend deployed at `https://miseos-api.corral.dk/api/v1`.
+MiseOS plans the week in a professional kitchen, from a cook's first idea to the menu the guests read. This repository is the web client, built with React 19 and Vite. The backend is in [miseOS](https://github.com/Mortenjenne/miseOS).
 
-**Live:** [miseos.corral.dk](https://miseos.corral.dk/)  
-**API documentation:** [corral.dk/miseos-api-doc](https://corral.dk/docs/miseos-api-doc/)  
-**Backend repository:** [github.com/Mortenjenne/miseOS](https://github.com/Mortenjenne/miseOS)  
-**Portfolio & development blog:** [corral.dk/projects/miseos](https://corral.dk/projects/miseos/)  
-**YouTube demo video:** [MiseOS Frontend Demo](https://www.youtube.com/watch?v=-ko0fL-c4CI)
+![Planning a week: dishes are placed by day and station](docs/images/editor.webp)
 
----
+It is being used and tested in a real kitchen. The name comes from _mise en place_: having everything in its place before service.
 
-## About
+## Links
 
-MiseOS digitizes the full kitchen planning workflow in a professional canteen. The name comes from _mise en place_ — having everything in its place before service starts.
-
-In many kitchens, menu planning still relies on handwritten notes, Word files, and verbal coordination between stations. MiseOS replaces this with a structured, role-based digital workflow: line cooks submit dish proposals for their station, head chefs curate and assemble the weekly menu, ingredient needs are collected and turned into AI-normalized shopping lists, and a multilingual menu is published for guests.
-
-The system is built around the idea that quality comes from station-level ownership and management curation — not top-down planning.
-
-> Currently being used and tested in a real kitchen environment.
+- [This week's menu](https://miseos.corral.dk/menu)
+- [Video walkthrough](https://www.youtube.com/watch?v=-ko0fL-c4CI)
+- [API documentation](https://corral.dk/docs/miseos-api-doc/)
+- [Project page](https://corral.dk/projects/miseos/)
 
 ---
 
@@ -44,11 +36,11 @@ The system supports 3 main user groups with distinct workflows:
 - Real-time dashboard with live counters via WebSocket
 - Manage dishes in the dish bank (CRUD, active/inactive)
 - Manage users, stations, and allergens
-- Takeaway offer management — create offers from today's menu, enable/disable, track portions _(in progress)_
+- Takeaway offer management — create offers from today's menu, enable/disable, track portions
 
 **Public / guests**
 - Browse the current published weekly menu
-- Browse daily takeaway offers and place orders
+- Browse daily takeaway offers and place orders _(in progress)_
 
 ---
 
@@ -104,7 +96,7 @@ Global state is intentionally minimal — only three React Contexts are used (au
 | `HEAD_CHEF` | Full admin access |
 | `SOUS_CHEF` | Admin access |
 | `LINE_COOK` | Kitchen views only |
-| Public | Read-only menu and takeaway |
+| Public | Read-only menu |
 
 Role-based routing is enforced via a `ProtectedRoute` component that wraps layout-level routes.
 
@@ -120,7 +112,7 @@ Session expiry (401) triggers a global `auth:unauthorized` event that clears sta
 
 ## Project status
 
-The project is in active development and testing in a real kitchen environment. The core workflow (dish proposals → menu publishing → shopping lists) is fully implemented and functional. Some features (takeaway offers, customer ordering flow) are still in progress.
+The project is in active development and testing in a real kitchen environment. The core workflow (dish proposals → menu publishing → shopping lists) is fully implemented and functional. Takeaway ordering for guests is still in progress.
 
 | Area | Status |
 |---|---|
