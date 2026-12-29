@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import styles from './PublicHeader.module.css';
-import LogIn from '../Login/Login';
-import LogOut from '../LogOut/Logout';
+import LogIn from '../LogIn/LogIn';
+import LogOut from '../LogOut/LogOut';
 import Logo from '../../ui/Logo/Logo';
 import { useAuth } from '../../../context/AuthContext';
 

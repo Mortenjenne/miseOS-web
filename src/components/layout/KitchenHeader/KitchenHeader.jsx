@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '../../../context/AuthContext';
 import Avatar from '../../ui/Avatar/Avatar';
 import Logo from '../../ui/Logo/Logo';
-import LogOut from '../LogOut/Logout';
+import LogOut from '../LogOut/LogOut';
 import styles from './KitchenHeader.module.css';
 import { formatUserRole } from '../../../utils/formatters';
 
