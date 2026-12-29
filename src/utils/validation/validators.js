@@ -51,16 +51,8 @@ export const validateEmail = (value) => {
 };
 
 export const validatePassword = (password) => {
-  if (!password || password.length < 8) {
-    return 'Adgangskoden skal være mindst 8 tegn';
-  }
-
-  if (!/[A-Z]/.test(password)) {
-    return 'Adgangskoden skal indeholde mindst ét stort bogstav';
-  }
-
-  if (!/[0-9]/.test(password)) {
-    return 'Adgangskoden skal indeholde mindst ét tal';
+  if (!password || password.length < 12) {
+    return 'Adgangskoden skal være mindst 12 tegn';
   }
 
   return '';

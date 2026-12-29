@@ -5,6 +5,7 @@ import FormLayout from '../../../../components/layout/FormLayout/FormLayout';
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
 import { validateChangePassword } from '../../../../features/auth/utils/authValidators';
+import { translateAuthError } from '../../../../features/auth/utils/errorTranslations';
 import { useNotification } from '../../../../context/NotificationContext';
 
 const emptyErrors = {
@@ -72,7 +73,10 @@ const ChangePasswordForm = ({ onSubmit }) => {
           currentPassword: 'Den nuværende adgangskode er forkert',
         }));
       } else {
-        notify('error', error.message || 'Der opstod en fejl. Prøv igen.');
+        notify(
+          'error',
+          translateAuthError(error, 'Der opstod en fejl. Prøv igen.'),
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -109,7 +113,7 @@ const ChangePasswordForm = ({ onSubmit }) => {
             />
 
             <p className={styles.passwordRequirements}>
-              Minimum 8 tegn • 1 stort bogstav • 1 tal
+              Minimum 12 tegn, gerne flere ord
             </p>
           </div>
 

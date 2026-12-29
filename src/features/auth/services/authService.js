@@ -23,4 +23,11 @@ const register = async (user) => {
   });
 };
 
-export default { login, register };
+const logout = async (token) => {
+  return await apiClient('/auth/logout', {
+    method: 'POST',
+    token,
+  });
+};
+
+export default { login, register, logout };
