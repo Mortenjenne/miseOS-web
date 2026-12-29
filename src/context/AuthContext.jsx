@@ -1,5 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router';
+import authService from '../features/auth/services/authService';
 
 const AuthContext = createContext(null);
 
@@ -41,12 +42,29 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
-  const logOut = () => {
+  const clearSession = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setToken(null);
     setUser(null);
+  };
+
+  const logOut = async () => {
+    const oldToken = token;
+    clearSession();
     navigate('/');
+
+    try {
+      await authService.logout(oldToken);
+    } catch (error) {
+      console.error('Logout on the server failed', error);
+    }
+  };
+
+  const requireNewLogin = () => {
+    clearSession();
+    setAuthMessage(null);
+    navigate('/login');
   };
 
   useEffect(() => {
@@ -76,7 +94,15 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, login, logOut, authMessage, setAuthMessage }}
+      value={{
+        user,
+        token,
+        login,
+        logOut,
+        requireNewLogin,
+        authMessage,
+        setAuthMessage,
+      }}
     >
       {children}
     </AuthContext.Provider>

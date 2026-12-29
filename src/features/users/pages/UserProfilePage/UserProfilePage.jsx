@@ -1,6 +1,7 @@
 import styles from './UserProfilePage.module.css';
 import { useState, useEffect } from 'react';
 import { useNotification } from '../../../../context/NotificationContext';
+import { useAuth } from '../../../../context/AuthContext';
 import userService from '../../services/userService';
 import PageHeader from '../../../../components/layout/PageHeader/PageHeader';
 import ProfileSummary from '../../components/ProfileSummary/ProfileSummary';
@@ -10,6 +11,7 @@ import LoadingSpinner from '../../../../components/ui/LoadingSpinner/LoadingSpin
 
 const UserProfilePage = () => {
   const { notify } = useNotification();
+  const { requireNewLogin } = useAuth();
   const [profileData, setProfileData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -43,7 +45,8 @@ const UserProfilePage = () => {
         currentPassword: formData.currentPassword,
         newPassword: formData.newPassword,
       });
-      notify('success', 'Din adgangskode er blevet ændret');
+      notify('success', 'Din adgangskode er blevet ændret. Log ind igen.');
+      requireNewLogin();
   };
 
   return (

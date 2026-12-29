@@ -106,7 +106,7 @@ const RegisterForm = ({ onSubmit, onCancel }) => {
           name="password"
           value={formData.password}
           onChange={handleChange}
-          placeholder="Minimum 8 tegn • 1 stort bogstav • 1 tal"
+          placeholder="Minimum 12 tegn, gerne flere ord"
           hasError={!!errors.password}
           errorMessage={errors.password}
           icon={<FiLock size={16} />}

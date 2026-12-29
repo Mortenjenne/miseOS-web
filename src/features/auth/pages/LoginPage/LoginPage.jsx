@@ -6,12 +6,8 @@ import LoginForm from '../../components/LoginForm/LoginForm';
 import Button from '../../../../components/ui/Button/Button';
 import Notification from '../../../../components/ui/Notification/Notification';
 import authService from '../../services/authService';
+import { translateAuthError } from '../../utils/errorTranslations';
 import styles from './LoginPage.module.css';
-
-const errorTranslations = {
-  'Invalid email or password': 'Email eller adgangskode er forkert.',
-  'Missing email or password': 'Du skal udfylde både email og adgangskode.',
-};
 
 const roleRoutes = {
   HEAD_CHEF: '/admin/dashboard',
@@ -32,7 +28,7 @@ const LoginPage = () => {
       saveSession(user, token);
       navigate(roleRoutes[user.userRole] || '/');
     } catch (error) {
-      setErrorMessage( errorTranslations[error.message] || 'Der opstod en fejl ved login.');
+      setErrorMessage(translateAuthError(error, 'Der opstod en fejl ved login.'));
     }
   };
 
